@@ -239,8 +239,15 @@ export const repo = {
     return consent;
   },
 
+  /** Consentimentos em ordem de aceite (o último vale). */
   async listConsents(): Promise<Consent[]> {
-    return (await getDB()).getAll('consents');
+    const all = await (await getDB()).getAll('consents');
+    return all.sort((a, b) => a.acceptedAt.localeCompare(b.acceptedAt));
+  },
+
+  /** Consentimento em vigor para a versão do termo (o mais recente). */
+  async currentConsent(version: string): Promise<Consent | null> {
+    return (await repo.listConsents()).filter((c) => c.version === version).at(-1) ?? null;
   },
 
   async listClassrooms(): Promise<Classroom[]> {

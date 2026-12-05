@@ -1,0 +1,61 @@
+# Privacidade e proteção de dados
+
+Base legal e referências: **LGPD (Lei 13.709/2018), art. 14** (dados de
+crianças: consentimento específico e em destaque de um dos pais ou
+responsável, no melhor interesse da criança) e **ECA Digital (Lei
+15.211/2025)** (produtos digitais acessados por crianças: proteção por padrão,
+sem publicidade direcionada, sem perfilamento comercial, mecanismos de
+supervisão pelos responsáveis).
+
+> Este documento descreve o que o app faz. Não substitui orientação jurídica
+> nem a aprovação do comitê de ética da pesquisa.
+
+## O que é coletado
+
+| Dado | Por quê | Onde |
+|---|---|---|
+| Apelido da criança (até 20 letras) | A voz chama a criança pelo apelido | Aparelho (e nuvem, se houver login) |
+| Avatar (desenho de bicho) | A criança se reconhece sem ler | Idem |
+| Faixa de idade (4–5, 6–7, 8–10, outra) | Painel e pesquisa | Idem |
+| Como a voz fala ("esperta"/"esperto"/neutro) | Concordância das frases | Idem |
+| Brincadeiras: atividade, resultado, tempo, nível de apoio | Adaptação e evolução | Idem |
+| Código pseudônimo (ex.: C-7F3K) | Substitui o apelido na pesquisa | Idem |
+| E-mail e senha do **adulto** (só com Supabase) | Login | Supabase Auth |
+| Aceite do termo (versão, data, sim/não para pesquisa) | Prova do consentimento | Aparelho (e nuvem) |
+
+**Não coletamos:** nome completo, foto, voz, vídeo, endereço, escola, CPF,
+localização, contatos, identificadores de publicidade, dados do aparelho para
+rastreamento.
+
+## Princípios aplicados no código
+
+- **Privacidade por padrão:** sem configuração o app é 100% local; nenhuma
+  requisição sai do aparelho (verificado no teste E2E).
+- **Zero terceiros:** sem anúncios, sem Meta Pixel, sem Google Analytics, sem
+  SDKs de propaganda, sem fontes ou scripts de CDN (fontes vêm do npm,
+  empacotadas no app).
+- **Portão parental:** a área do adulto exige segurar 3 s e resolver uma conta;
+  expira em 15 min sem uso.
+- **Consentimento antes de tudo:** o termo em linguagem simples aparece antes
+  do primeiro cadastro. A pesquisa é um aceite **separado e opcional**.
+- **Minimização:** só apelido, avatar e faixa de idade.
+- **Acesso mínimo na nuvem:** Row Level Security; o professor só lê crianças
+  que o responsável autorizou (ver `docs/supabase.md`).
+- **Direitos do titular, na prática:**
+  - ver e corrigir: painel e configurações da criança;
+  - portabilidade: "Baixar cópia" (JSON) em Conta e nuvem;
+  - eliminação: "Apagar todos os dados" (cascata no aparelho e na nuvem);
+  - revogar a pesquisa: botão em Privacidade, a qualquer momento.
+- **Pesquisa anônima:** o CSV não tem apelido nem e-mail; usa o código
+  pseudônimo e a faixa de idade; perfis marcados como demonstração e crianças
+  sem aceite de pesquisa ficam de fora (`docs/metricas.md`).
+
+## Na área da criança
+
+Não há links para fora, compras, chat, anúncios nem contato com outras
+pessoas. A criança não digita nada.
+
+## Versão do termo
+
+`src/features/adult/consentText.ts` (`CONSENT_VERSION`). Mudou o texto, mude a
+versão: o adulto vê e aceita de novo.

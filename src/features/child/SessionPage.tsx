@@ -12,6 +12,7 @@ import { ProgressFruits } from '@/components/child/ProgressFruits';
 import { TopBar } from '@/components/child/TopBar';
 import { activitiesOfTrail, getPhase, getTrail } from '@/content';
 import { takeNewAchievements } from '@/data/achievements';
+import { requestSync } from '@/store/syncStore';
 import { abandonSession, finishSession, recordAttempt, startSession } from '@/data/gameplay';
 import { repo } from '@/data/repo';
 import { isStreakCelebration, nextSuccessPhrase } from '@/engine/feedback';
@@ -87,6 +88,7 @@ export function SessionPage() {
     if (!s.session || !phase) return;
     const { newSticker } = await finishSession(s.session, phase);
     const fresh = await takeNewAchievements(s.session.childId);
+    requestSync();
     useSessionStore.getState().finish(
       newSticker,
       fresh.map((a) => a.id),

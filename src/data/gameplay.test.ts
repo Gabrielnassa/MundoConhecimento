@@ -133,3 +133,17 @@ describe('dados de jogo (IndexedDB)', () => {
     expect(await repo.getChild(other.id)).toBeDefined();
   });
 });
+
+describe('consentimento', () => {
+  it('o último aceite vale (mesmo com ids fora de ordem)', async () => {
+    await repo.addConsent({ guardianId: 'g', version: 'v1', research: false });
+    await new Promise((r) => setTimeout(r, 5));
+    await repo.addConsent({ guardianId: 'g', version: 'v1', research: true });
+    await new Promise((r) => setTimeout(r, 5));
+    await repo.addConsent({ guardianId: 'g', version: 'v1', research: false });
+    expect((await repo.currentConsent('v1'))?.research).toBe(false);
+    await new Promise((r) => setTimeout(r, 5));
+    await repo.addConsent({ guardianId: 'g', version: 'v1', research: true });
+    expect((await repo.currentConsent('v1'))?.research).toBe(true);
+  });
+});

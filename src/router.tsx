@@ -18,6 +18,15 @@ const AdultHomePage = lazy(() =>
 const ChildFormPage = lazy(() =>
   import('./features/adult/ChildFormPage').then((m) => ({ default: m.ChildFormPage })),
 );
+const ChildSettingsPage = lazy(() =>
+  import('./features/adult/ChildSettingsPage').then((m) => ({ default: m.ChildSettingsPage })),
+);
+const AccountPage = lazy(() =>
+  import('./features/adult/AccountPage').then((m) => ({ default: m.AccountPage })),
+);
+const PrivacyPage = lazy(() =>
+  import('./features/adult/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+);
 const DesignPage = lazy(() => import('./features/DesignPage').then((m) => ({ default: m.DesignPage })));
 
 const wait = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
@@ -41,6 +50,9 @@ export const router = createBrowserRouter([
       { index: true, element: wait(<AdultHomePage />) },
       { path: 'crianca/nova', element: wait(<ChildFormPage />) },
       { path: 'crianca/:childId/editar', element: wait(<ChildFormPage />) },
+      { path: 'crianca/:childId/config', element: wait(<ChildSettingsPage />) },
+      { path: 'conta', element: wait(<AccountPage />) },
+      { path: 'privacidade', element: wait(<PrivacyPage />) },
     ],
   },
   { path: '/design', element: wait(<DesignPage />) },

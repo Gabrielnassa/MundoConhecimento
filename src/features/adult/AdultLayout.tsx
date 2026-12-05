@@ -30,8 +30,7 @@ export function AdultLayout() {
   const guardian = useQuery({ queryKey: ['guardian'], queryFn: getGuardianId });
   const consent = useQuery({
     queryKey: ['consent'],
-    queryFn: async () =>
-      (await repo.listConsents()).filter((c) => c.version === CONSENT_VERSION).at(-1) ?? null,
+    queryFn: () => repo.currentConsent(CONSENT_VERSION),
   });
 
   const unlocked = adultUntil > now;

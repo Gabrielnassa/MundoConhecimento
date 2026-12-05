@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { loadAudioManifest } from './audio/voice';
 import './index.css';
+import { startAutoSync } from './store/syncStore';
 
 void loadAudioManifest();
+startAutoSync();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
