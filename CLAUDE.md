@@ -91,7 +91,8 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
 
 `docs/PLANO.md` (plano, perguntas em aberto), `docs/adaptacao.md`, `docs/metricas.md`,
 `docs/privacidade.md`, `docs/supabase.md`, `docs/pesquisa-atividades.md` (base pedagógica e fontes),
-`docs/voz.md` (voz sintética e gravação), `docs/MELHORIAS.md` (próximos passos), `ASSETS-PENDENTES.md` (gerado).
+`docs/voz.md` (voz sintética e gravação), `docs/MELHORIAS.md` (próximos passos), `docs/TCC.md` (material da banca: requisito → evidência),
+`ASSETS-PENDENTES.md` (gerado).
 
 - Imagens do conteúdo são strings: `emoji:🍎`, `shape:circulo:azul`, `face:feliz`, `money:nota-2`,
   `dots:3`, `text:A`, `color:azul`, `mascot:pingo`, `img:/arquivo.svg`, com `@0.5` para escala.
