@@ -140,14 +140,66 @@ Decisões de acessibilidade:
 - **A afirmação "música ativa os dois lados do cérebro"** não foi encontrada
   nas revisões lidas e não aparece no app nem no TCC.
 
+## Fala: o lugar "Vamos falar" (inspirado no SofiaFala)
+
+Pedido do usuário: um treino de fala como o **SofiaFala**, app criado na USP
+de Ribeirão Preto para crianças com síndrome de Down
+([Afya](https://portal.afya.com.br/saude/aplicativo-brasileiro-ajuda-a-treinar-fala-de-criancas-com-down),
+[AUSPIN/USP](https://auspin.usp.br/aplicativo-desenvolvido-na-usp-ajuda-a-treinar-fala-de-criancas-com-down/),
+[site do projeto](http://dcm.ffclrp.usp.br/sofiafala/)). Lá, a fonoaudióloga
+monta o treino de cada criança e acompanha os números, e o app capta a voz e a
+imagem da criança para comparar com um modelo de fala.
+
+| No SofiaFala                               | Aqui                                                                                                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A fono monta o treino de cada criança      | "Sons do treino" na área do adulto: a fono marca os sons (P, S, R…) e as fases do lugar "Vamos falar" mostram primeiro esses exercícios                       |
+| Capta voz e imagem e compara com um modelo | **Microfone opcional, só no aparelho**: mede se houve som ou sopro, quanto durou e quantos pedacinhos teve. Sem câmera, sem gravação, sem reconhecer palavras |
+| A fono acompanha a evolução                | Página "Fala" (por etapa, por som e últimas tentativas), "modo fono" com as notas Conseguiu / Com ajuda / Ainda não, e `fala.csv` na pesquisa                 |
+
+Por que sem câmera e sem reconhecimento: as regras do projeto (só apelido,
+avatar e faixa de idade; zero terceiros) e o acolhimento. Reconhecer a fala de
+criança pequena com SD sem internet exige um modelo grande que erra muito; com
+internet, a voz da criança iria para outra empresa. Por isso o app nunca diz
+"não entendi": quem avalia a palavra é o adulto.
+
+**Caminho do mais fácil para o mais difícil** (rotina sempre igual: o app
+mostra e fala → "Sua vez!" → o brinquedo comemora):
+
+1. **Boca esperta**: beijo, sorriso, língua para fora/cima/lados, bochechas
+   cheias, estalo e boca aberta, com um rosto que mostra o movimento.
+2. **Soprar**: vela, barquinho, bolhas, cata-vento e pena (só o sopro conta;
+   falar "aaa" não apaga a vela).
+3. **Sons compridos**: vogais e sons que dá para esticar (mmm, sss, fff, vvv,
+   zzz, xxx, rrr); o balão enche, o carro anda ou o foguete sobe enquanto o
+   som dura.
+4. **Sílabas**: o sapo pula a cada "pa", "ba", "ma"…
+5. **Palavras** do dia a dia que dão poder à criança (oi, tchau, mais, quero,
+   acabou, água, mamãe…).
+6. **Frases** de 2 a 3 palavras ("Quero água", "Mais bola"); as palavras
+   acendem enquanto a criança fala.
+
+O nível sobe com a **prática**, não com acerto: som mais comprido, mais
+sílabas, mais movimentos (`docs/adaptacao.md`).
+
+**"Agora fale!" nos outros lugares**: depois de acertar (escolher, contar,
+traçar…), a criança é convidada a dizer a palavra da comemoração ("Gato!",
+"A de abelha", "nariz"). É o último passo da sequência parear → apontar →
+falar do _See and Learn_ [4]. Nunca bloqueia: tem "Depois", segue sozinho e
+pode ser desligado nas configurações.
+
 ## Limitações
 
 - As imagens ainda são **emojis**. O _See and Learn_ recomenda fotos reais e
   personalizadas (a casa, a família, os brinquedos da criança) [4]; isso fica
   para as ilustrações próprias (`ASSETS-PENDENTES.md`) e, no futuro, para o
   responsável poder trocar a figura de uma palavra.
-- O app **não avalia a fala** — de propósito (privacidade e acolhimento). A
-  evolução da fala deve ser observada pelo adulto e pela fonoaudióloga.
+- O app **não avalia a fala** — de propósito (privacidade e acolhimento). O
+  microfone (opcional) só percebe que houve som, por quanto tempo e quantos
+  pedacinhos; se a palavra saiu certa, quem diz é o adulto (modo fono).
+- Exercícios de boca e sopro são comuns na clínica, mas, sozinhos, não
+  garantem uma fala melhor; por isso são curtos e o caminho segue rápido para
+  sons, sílabas e palavras. A sequência e os sons precisam ser revistos com
+  uma fonoaudióloga.
 - Faltam estudos que testem um app como este com crianças com SD; a pesquisa
   do TCC (SUS + métricas do painel) é a forma de medir isso.
 - O banco de palavras precisa ser revisto com a escola (palavras regionais,

@@ -23,7 +23,7 @@ Como os dados de uso viram resultados para o TCC. Código: `src/engine/research.
 | `faixa_idade`           | 4-5, 6-7, 8-10 ou outra                                                                                                                                             |
 | `sessao`                | S001, S002… (ordem de início, por criança)                                                                                                                          |
 | `data`                  | AAAA-MM-DD                                                                                                                                                          |
-| `trilha`                | nomes, primeiros-passos, letras, numeros, dia-a-dia, brincar                                                                                                        |
+| `trilha`                | falar, nomes, primeiros-passos, letras, numeros, dia-a-dia, brincar                                                                                                 |
 | `habilidade`            | ex.: cores, vogais, contar-ate-5                                                                                                                                    |
 | `atividade`             | id da atividade no conteúdo (`src/content/atividades/*.json`; `no-…` = trilha Nomes)                                                                                |
 | `tipo`                  | choose-image, match, count-tap, trace, drag-drop, sequence, emotion, word-read, free-tap, say-word, sort, memory, body-tap, puzzle, hide, clip, scene, dance, dress |
@@ -42,6 +42,28 @@ Como os dados de uso viram resultados para o TCC. Código: `src/engine/research.
 | `situacao`                                                      | `concluida`, `abandonada` (saiu pelo 🏠) ou `em_andamento` (app fechado) |
 | `parou_na_posicao` / `parou_na_atividade`                       | onde a criança parou, se abandonou                                       |
 | `duracao_min`                                                   | minutos (1 casa decimal)                                                 |
+
+### `fala.csv` (uma linha por tentativa de fala)
+
+Só números medidos no aparelho e a nota do adulto: **nenhum áudio**.
+
+| Coluna                                                                                              | Significado                                                                        |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `pseudonimo`, `faixa_idade`, `sessao`, `data`, `trilha`, `habilidade`, `atividade`, `nivel_suporte` | como acima (na fala, o nível vai de 1 a 4 e sobe com a prática)                    |
+| `tipo`                                                                                              | mouth, blow, sound, syllables, say-word, phrase ou `fale-agora` (depois do acerto) |
+| `alvo`                                                                                              | o que foi treinado ("aaa", "pa", "bola", "Quero água", "vela", "beijo+sorriso")    |
+| `sons`                                                                                              | sons em foco (ids de `src/content/sons.ts`; no "Agora fale!", o 1º som da palavra) |
+| `percebido_por`                                                                                     | `microfone` (o aparelho percebeu o som) ou `toque` ("Eu fiz!")                     |
+| `microfone_ligado`                                                                                  | 1 se o microfone estava ligado nas configurações                                   |
+| `som_ms` / `trecho_maior_ms` / `voz_ms`                                                             | tempo total de som, maior trecho sem parar e tempo com voz (vazio sem microfone)   |
+| `pedacinhos`                                                                                        | pedaços de som separados por pausa (≈ sílabas)                                     |
+| `nota_adulto`                                                                                       | `conseguiu`, `com_ajuda`, `ainda_nao` (modo fono) ou vazio                         |
+
+Métricas sugeridas: tempo máximo de fonação (`trecho_maior_ms` nos sons
+compridos) ao longo das semanas; proporção de `conseguiu` por som; quantas
+tentativas do "Agora fale!" foram percebidas pelo microfone (a criança tentou
+falar). O app não reconhece palavras: `percebido_por = microfone` quer dizer
+"houve fala", não "falou certo".
 
 ### `sus.csv`
 

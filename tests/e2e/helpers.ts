@@ -24,6 +24,8 @@ export const ACTIVITIES: Record<string, RawActivity> = Object.fromEntries(
   ].map((a) => [a.id, a]),
 );
 
+const FALA_TIPOS = new Set(['say-word', 'mouth', 'blow', 'sound', 'syllables', 'phrase']);
+
 /** Portão parental: segurar 3 s + conta fácil. */
 export async function passGate(page: Page) {
   const hold = page.getByRole('button', { name: 'Segure por 3 segundos' });
@@ -48,10 +50,9 @@ export async function solveCurrent(page: Page) {
     const n = await objs.count();
     for (let k = 0; k < n; k++) await objs.nth(k).click({ force: true });
   }
-  if (act.type === 'say-word') {
-    await page.getByTestId('eu-falei').click();
-  } else if (FALA_TIPOS.has(act.type)) {
-    // Sem microfone, "Eu fiz!" / "Eu falei!" (boca: um toque por movimento; sapo: um por pulo).
+  if (FALA_TIPOS.has(act.type)) {
+    // "Eu fiz!" / "Eu falei!" (boca: um toque por movimento; sapo: um por pulo).
+    // O microfone (se ligado) pode terminar antes: o botão some.
     const fiz = page.locator('[data-testid=eu-fiz], [data-testid=eu-falei]');
     for (let k = 0; k < 8 && (await fiz.count()); k++) {
       await fiz
@@ -60,6 +61,14 @@ export async function solveCurrent(page: Page) {
         .catch(() => {});
       await page.waitForTimeout(150);
     }
+    // O brinquedo comemora um instante antes da festa da sessão.
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-testid=fim-sessao]') ||
+        document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') !== 'jogando',
+      null,
+      { timeout: 15_000 },
+    );
   } else if (act.type === 'sort') {
     const objeto = page.getByTestId('objeto-separar');
     while (await objeto.count()) {
@@ -146,7 +155,6 @@ export async function solveCurrent(page: Page) {
   return act;
 }
 
-const FALA_TIPOS = new Set(['mouth', 'blow', 'sound', 'syllables', 'phrase']);
 
 /**
  * Depois do acerto: espera a próxima atividade (ou o fim). Se vier o
@@ -167,8 +175,12 @@ export async function afterSolve(page: Page, { pular = false } = {}) {
   const fale = page.getByTestId('fale-agora');
   const apareceu = (await fale.count()) > 0;
   if (apareceu) {
-    await fale.getByTestId(pular ? 'fale-depois' : 'eu-falei').click();
-    await fale.waitFor({ state: 'detached' });
+    // Com o microfone ligado, ele pode perceber a fala e fechar sozinho antes do toque.
+    await fale
+      .getByTestId(pular ? 'fale-depois' : 'eu-falei')
+      .click({ timeout: 5000 })
+      .catch(() => {});
+    await fale.waitFor({ state: 'detached', timeout: 15_000 });
     await pronto();
   }
   return apareceu;

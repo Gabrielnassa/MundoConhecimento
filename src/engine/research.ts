@@ -38,6 +38,26 @@ export type ResearchAttempt = {
   review: boolean;
   createdAt: string;
 };
+/** Tentativa de fala: alvo, números medidos no aparelho e a nota do adulto (sem áudio). */
+export type ResearchSpeech = {
+  sessionId: string;
+  childId: string;
+  activityId: string;
+  kind: string;
+  skill: string;
+  trail: string;
+  target: string;
+  phonemes: string[];
+  source: string;
+  micOn: boolean;
+  soundMs: number | null;
+  longestMs: number | null;
+  voicedMs: number | null;
+  bursts: number | null;
+  rating: string | null;
+  supportLevel: number;
+  createdAt: string;
+};
 export type ResearchSus = { respondentRole: string; answers: number[]; score: number; createdAt: string };
 
 export function csvCell(v: unknown): string {
@@ -64,6 +84,7 @@ export function buildResearchCsv(input: {
   children: ResearchChild[];
   sessions: ResearchSession[];
   attempts: ResearchAttempt[];
+  speech?: ResearchSpeech[];
   guardianId: string;
   researchConsent: boolean;
 }) {
@@ -157,7 +178,56 @@ export function buildResearchCsv(input: {
       ];
     }),
   );
-  return { sessoes, tentativas, criancas: kids.size, linhas: attempts.length };
+
+  const falas = (input.speech ?? [])
+    .filter((f) => kids.has(f.childId) && sessionCode.has(f.sessionId))
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  const fala = toCsv(
+    [
+      'pseudonimo',
+      'faixa_idade',
+      'sessao',
+      'data',
+      'trilha',
+      'habilidade',
+      'atividade',
+      'tipo',
+      'nivel_suporte',
+      'alvo',
+      'sons',
+      'percebido_por',
+      'microfone_ligado',
+      'som_ms',
+      'trecho_maior_ms',
+      'voz_ms',
+      'pedacinhos',
+      'nota_adulto',
+    ],
+    falas.map((f) => {
+      const c = kids.get(f.childId)!;
+      return [
+        c.pseudonym,
+        c.ageBand,
+        sessionCode.get(f.sessionId),
+        day(f.createdAt),
+        f.trail,
+        f.skill,
+        f.activityId,
+        f.kind,
+        f.supportLevel,
+        f.target,
+        f.phonemes.join(' '),
+        f.source,
+        f.micOn ? 1 : 0,
+        f.soundMs === null ? '' : Math.round(f.soundMs),
+        f.longestMs === null ? '' : Math.round(f.longestMs),
+        f.voicedMs === null ? '' : Math.round(f.voicedMs),
+        f.bursts ?? '',
+        f.rating ?? '',
+      ];
+    }),
+  );
+  return { sessoes, tentativas, fala, criancas: kids.size, linhas: attempts.length, linhasFala: falas.length };
 }
 
 export function buildSusCsv(rows: ResearchSus[]): string {

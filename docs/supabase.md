@@ -11,8 +11,9 @@ crianças da turma em outro aparelho.
 
 1. Crie um projeto em supabase.com (região São Paulo, `sa-east-1`, de
    preferência — dados no Brasil).
-2. No SQL Editor, rode `supabase/migrations/0001_schema.sql` inteiro
-   (ou `supabase db push` com a CLI).
+2. No SQL Editor, rode `supabase/migrations/0001_schema.sql` e depois
+   `0002_fala.sql` (tentativas de fala), cada um inteiro (ou `supabase db push`
+   com a CLI).
 3. Em _Authentication → URL Configuration_, coloque o endereço do app em
    _Site URL_ e em _Redirect URLs_ (`https://seu-endereco/adulto/conta`).
 4. Copie `.env.example` para `.env.local` e preencha:
@@ -38,6 +39,9 @@ de **Row Level Security** do SQL.
   `join_classroom`, que confere se quem chama é mesmo o responsável.
 - O professor **não consegue** alterar nem apagar a criança.
 - Apagar a criança apaga tudo dela em cascata.
+- Tentativas de fala (`speech_trials`, migração 0002) seguem a mesma regra das
+  brincadeiras: o responsável vê e apaga; o professor da turma lê e registra.
+  Não há áudio na tabela: só o alvo, durações em ms e a nota do adulto.
 
 As políticas são testadas num Postgres de verdade (PGlite) em
 `supabase/tests/rls.test.ts` (`npm run test`).

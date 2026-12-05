@@ -11,8 +11,8 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **594 de 1125** com arquivo: 0 gravados por pessoa, 594 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
-| Ilustrações | 158 emojis provisórios para trocar por desenhos próprios (SVG) |
+| Áudios | **594 de 1345** com arquivo: 0 gravados por pessoa, 594 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
 | Música de fundo | Sintetizada (`src/audio/music.ts`), desligada por padrão |
@@ -104,6 +104,34 @@ com licença clara e registrada.
 | 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
 | 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
+## Fala (exercícios de fala) (0/10)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Sua vez! | `fala/sua_vez.mp3` |  |
+| ⏳ | Estou ouvindo! | `fala/estou_ouvindo.mp3` |  |
+| ⏳ | Isso! Mais um pouquinho! | `fala/mais_um_pouco.mp3` |  |
+| ⏳ | Agora fale comigo! | `fala/agora_fale.mp3` |  |
+| ⏳ | Eu fiz! | `fala/eu_fiz.mp3` |  |
+| ⏳ | Eu falei! | `fala/eu_falei.mp3` |  |
+| ⏳ | Depois | `fala/depois.mp3` |  |
+| ⏳ | Conseguiu | `fala/conseguiu.mp3` |  |
+| ⏳ | Com ajuda | `fala/com_ajuda.mp3` |  |
+| ⏳ | Ainda não | `fala/ainda_nao.mp3` |  |
+
+## Fala (boca esperta) (0/8)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Beijo! | `fala/boca_beijo.mp3` |  |
+| ⏳ | Sorriso! | `fala/boca_sorriso.mp3` |  |
+| ⏳ | Língua para fora! | `fala/boca_lingua_fora.mp3` |  |
+| ⏳ | Língua para cima! | `fala/boca_lingua_cima.mp3` |  |
+| ⏳ | Língua para os lados! | `fala/boca_lingua_lados.mp3` |  |
+| ⏳ | Bochecha cheia de ar! | `fala/boca_bochecha.mp3` |  |
+| ⏳ | Cloc, cloc! | `fala/boca_estalo.mp3` |  |
+| ⏳ | Boca bem aberta! | `fala/boca_aberta.mp3` |  |
+
 ## Música e dança (movimentos) (7/7)
 
 | | Texto | Arquivo | Obs. |
@@ -167,10 +195,11 @@ com licença clara e registrada.
 | 🤖 | dezenove | `numeros/19.mp3` |  |
 | 🤖 | vinte | `numeros/20.mp3` |  |
 
-## Nomes dos lugares (6/6)
+## Nomes dos lugares (6/7)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
+| ⏳ | Vamos falar, com o Biju! | `trilhas/falar.mp3` |  |
 | 🤖 | Nomes das coisas, com o Leo! | `trilhas/nomes.mp3` |  |
 | 🤖 | Primeiros passos, com a Tuca! | `trilhas/primeiros-passos.mp3` |  |
 | 🤖 | Letras e palavras, com a Lila! | `trilhas/letras.mp3` |  |
@@ -178,10 +207,16 @@ com licença clara e registrada.
 | 🤖 | Meu dia a dia, com a Nina! | `trilhas/dia-a-dia.mp3` |  |
 | 🤖 | Brincar e pensar! Vamos jogar e dançar! | `trilhas/brincar.mp3` |  |
 
-## Nomes das fases (41/41)
+## Nomes das fases (41/47)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
+| ⏳ | Boca esperta | `fases/falar_boca-esperta.mp3` |  |
+| ⏳ | Soprar | `fases/falar_soprar.mp3` |  |
+| ⏳ | Sons compridos | `fases/falar_sons-compridos.mp3` |  |
+| ⏳ | Sílabas | `fases/falar_silabas.mp3` |  |
+| ⏳ | Palavras | `fases/falar_palavras.mp3` |  |
+| ⏳ | Frases | `fases/falar_frases.mp3` |  |
 | 🤖 | Bichos | `fases/nomes_bichos.mp3` |  |
 | 🤖 | Comidas | `fases/nomes_comidas.mp3` |  |
 | 🤖 | Minha casa | `fases/nomes_casa.mp3` |  |
@@ -224,10 +259,16 @@ com licença clara e registrada.
 | 🤖 | Música e dança | `fases/brincar_musica.mp3` |  |
 | 🤖 | Jogo da memória | `fases/brincar_memoria.mp3` |  |
 
-## Nomes das figurinhas (41/41)
+## Nomes das figurinhas (41/47)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
+| ⏳ | Beijinho | `figurinhas/fig-beijinho.mp3` |  |
+| ⏳ | Bolo | `figurinhas/fig-bolo.mp3` |  |
+| ⏳ | Foguetinho | `figurinhas/fig-foguetinho.mp3` |  |
+| ⏳ | Sapinho | `figurinhas/fig-sapinho.mp3` |  |
+| ⏳ | Papagaio | `figurinhas/fig-papagaio.mp3` |  |
+| ⏳ | Megafone | `figurinhas/fig-megafone.mp3` |  |
 | 🤖 | Cachorrinho | `figurinhas/fig-cachorro.mp3` |  |
 | 🤖 | Banana | `figurinhas/fig-banana.mp3` |  |
 | 🤖 | Casinha | `figurinhas/fig-casinha.mp3` |  |
@@ -270,10 +311,138 @@ com licença clara e registrada.
 | 🤖 | Tambor | `figurinhas/fig-tambor.mp3` |  |
 | 🤖 | Cartas | `figurinhas/fig-cartas.mp3` |  |
 
-## Palavras (vocabulário) (124/124)
+## Enunciados — falar (0/64)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
+| ⏳ | Mande um beijo! | `atividades/fa-boca-beijo.mp3` | fa-boca-beijo |
+| ⏳ | Faça um sorriso bem grande! | `atividades/fa-boca-sorriso.mp3` | fa-boca-sorriso |
+| ⏳ | Mostre a língua! | `atividades/fa-boca-lingua.mp3` | fa-boca-lingua |
+| ⏳ | Língua para um lado e para o outro! | `atividades/fa-boca-lados.mp3` | fa-boca-lados |
+| ⏳ | Encha as bochechas de ar! | `atividades/fa-boca-bochecha.mp3` | fa-boca-bochecha |
+| ⏳ | Estale a língua: cloc, cloc! | `atividades/fa-boca-estalo.mp3` | fa-boca-estalo |
+| ⏳ | Abra a boca bem grande! | `atividades/fa-boca-boca-aberta.mp3` | fa-boca-boca-aberta |
+| ⏳ | Sopre a vela! | `atividades/fa-sopro-vela.mp3` | fa-sopro-vela |
+| ⏳ | Sopre o barquinho! | `atividades/fa-sopro-barco.mp3` | fa-sopro-barco |
+| ⏳ | Sopre as bolhas! | `atividades/fa-sopro-bolhas.mp3` | fa-sopro-bolhas |
+| ⏳ | Sopre o catavento! | `atividades/fa-sopro-catavento.mp3` | fa-sopro-catavento |
+| ⏳ | Sopre a pena para cima! | `atividades/fa-sopro-pena.mp3` | fa-sopro-pena |
+| ⏳ | Abra a boca e faça: aaa! | `atividades/fa-som-a.mp3` | fa-som-a |
+| ⏳ | Boca de roda: ooo! | `atividades/fa-som-o.mp3` | fa-som-o |
+| ⏳ | Faça como o lobo: uuu! | `atividades/fa-som-u.mp3` | fa-som-u |
+| ⏳ | Sorria e faça: iii! | `atividades/fa-som-i.mp3` | fa-som-i |
+| ⏳ | Faça comigo: eee! | `atividades/fa-som-e.mp3` | fa-som-e |
+| ⏳ | Que gostoso! Faça: mmm! | `atividades/fa-som-m.mp3` | fa-som-m |
+| ⏳ | Faça como a abelha: zzz! | `atividades/fa-som-z.mp3` | fa-som-z |
+| ⏳ | Faça como a cobra: sss! | `atividades/fa-som-s.mp3` | fa-som-s |
+| ⏳ | Faça como o vento: fff! | `atividades/fa-som-f.mp3` | fa-som-f |
+| ⏳ | Faça como o avião: vvv! | `atividades/fa-som-v.mp3` | fa-som-v |
+| ⏳ | Peça silêncio: xxx! | `atividades/fa-som-x.mp3` | fa-som-x |
+| ⏳ | Faça como a moto: rrr! | `atividades/fa-som-r.mp3` | fa-som-r |
+| ⏳ | Pule com o sapo: pa, pa, pa! | `atividades/fa-silaba-pa.mp3` | fa-silaba-pa |
+| ⏳ | Pule com o sapo: ba, ba, ba! | `atividades/fa-silaba-ba.mp3` | fa-silaba-ba |
+| ⏳ | Pule com o sapo: ma, ma, ma! | `atividades/fa-silaba-ma.mp3` | fa-silaba-ma |
+| ⏳ | Pule com o sapo: mu, mu, mu! | `atividades/fa-silaba-mu.mp3` | fa-silaba-mu |
+| ⏳ | Pule com o sapo: piu, piu, piu! | `atividades/fa-silaba-piu.mp3` | fa-silaba-piu |
+| ⏳ | Pule com o sapo: bo, bo, bo! | `atividades/fa-silaba-bo.mp3` | fa-silaba-bo |
+| ⏳ | Pule com o sapo: to, to, to! | `atividades/fa-silaba-to.mp3` | fa-silaba-to |
+| ⏳ | Pule com o sapo: da, da, da! | `atividades/fa-silaba-da.mp3` | fa-silaba-da |
+| ⏳ | Pule com o sapo: na, na, na! | `atividades/fa-silaba-na.mp3` | fa-silaba-na |
+| ⏳ | Pule com o sapo: ca, ca, ca! | `atividades/fa-silaba-ca.mp3` | fa-silaba-ca |
+| ⏳ | Pule com o sapo: ga, ga, ga! | `atividades/fa-silaba-ga.mp3` | fa-silaba-ga |
+| ⏳ | Pule com o sapo: fa, fa, fa! | `atividades/fa-silaba-fa.mp3` | fa-silaba-fa |
+| ⏳ | Pule com o sapo: va, va, va! | `atividades/fa-silaba-va.mp3` | fa-silaba-va |
+| ⏳ | Pule com o sapo: la, la, la! | `atividades/fa-silaba-la.mp3` | fa-silaba-la |
+| ⏳ | Pule com o sapo: sa, sa, sa! | `atividades/fa-silaba-sa.mp3` | fa-silaba-sa |
+| ⏳ | Fale comigo: oi! | `atividades/fa-palavra-oi.mp3` | fa-palavra-oi |
+| ⏳ | Fale comigo: tchau! | `atividades/fa-palavra-tchau.mp3` | fa-palavra-tchau |
+| ⏳ | Fale comigo: mais! | `atividades/fa-palavra-mais.mp3` | fa-palavra-mais |
+| ⏳ | Fale comigo: quero! | `atividades/fa-palavra-quero.mp3` | fa-palavra-quero |
+| ⏳ | Fale comigo: dá! | `atividades/fa-palavra-da.mp3` | fa-palavra-da |
+| ⏳ | Fale comigo: acabou! | `atividades/fa-palavra-acabou.mp3` | fa-palavra-acabou |
+| ⏳ | Fale comigo: sim! | `atividades/fa-palavra-sim.mp3` | fa-palavra-sim |
+| ⏳ | Fale comigo: não! | `atividades/fa-palavra-nao.mp3` | fa-palavra-nao |
+| ⏳ | Fale comigo: água! | `atividades/fa-palavra-agua.mp3` | fa-palavra-agua |
+| ⏳ | Fale comigo: mamãe! | `atividades/fa-palavra-mamae.mp3` | fa-palavra-mamae |
+| ⏳ | Fale comigo: papai! | `atividades/fa-palavra-papai.mp3` | fa-palavra-papai |
+| ⏳ | Fale comigo: bola! | `atividades/fa-palavra-bola.mp3` | fa-palavra-bola |
+| ⏳ | Fale comigo: pão! | `atividades/fa-palavra-pao.mp3` | fa-palavra-pao |
+| ⏳ | Fale comigo: leite! | `atividades/fa-palavra-leite.mp3` | fa-palavra-leite |
+| ⏳ | Fale comigo: vovó! | `atividades/fa-palavra-vovo.mp3` | fa-palavra-vovo |
+| ⏳ | Fale comigo: Quero água! | `atividades/fa-frase-quero-agua.mp3` | fa-frase-quero-agua |
+| ⏳ | Fale comigo: Mais bola! | `atividades/fa-frase-mais-bola.mp3` | fa-frase-mais-bola |
+| ⏳ | Fale comigo: Oi, mamãe! | `atividades/fa-frase-oi-mamae.mp3` | fa-frase-oi-mamae |
+| ⏳ | Fale comigo: Tchau, papai! | `atividades/fa-frase-tchau-papai.mp3` | fa-frase-tchau-papai |
+| ⏳ | Fale comigo: Dá o carro! | `atividades/fa-frase-da-carro.mp3` | fa-frase-da-carro |
+| ⏳ | Fale comigo: Acabou o leite! | `atividades/fa-frase-acabou-leite.mp3` | fa-frase-acabou-leite |
+| ⏳ | Fale comigo: O gato dorme! | `atividades/fa-frase-gato-dorme.mp3` | fa-frase-gato-dorme |
+| ⏳ | Fale comigo: Eu quero mais! | `atividades/fa-frase-eu-quero-mais.mp3` | fa-frase-eu-quero-mais |
+| ⏳ | Fale comigo: Quero pão! | `atividades/fa-frase-quero-pao.mp3` | fa-frase-quero-pao |
+| ⏳ | Fale comigo: Cadê a bola? | `atividades/fa-frase-cade-bola.mp3` | fa-frase-cade-bola |
+
+## Comemorações — falar (0/39)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Que boca esperta! | `atividades/fa-boca-beijo_comemora.mp3` | fa-boca-beijo |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-sorriso_comemora.mp3` | fa-boca-sorriso |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-lingua_comemora.mp3` | fa-boca-lingua |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-lados_comemora.mp3` | fa-boca-lados |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-bochecha_comemora.mp3` | fa-boca-bochecha |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-estalo_comemora.mp3` | fa-boca-estalo |
+| ⏳ | Que boca esperta! | `atividades/fa-boca-boca-aberta_comemora.mp3` | fa-boca-boca-aberta |
+| ⏳ | Apagou! | `atividades/fa-sopro-vela_comemora.mp3` | fa-sopro-vela |
+| ⏳ | O barco andou! | `atividades/fa-sopro-barco_comemora.mp3` | fa-sopro-barco |
+| ⏳ | Quanta bolha! | `atividades/fa-sopro-bolhas_comemora.mp3` | fa-sopro-bolhas |
+| ⏳ | Girou! | `atividades/fa-sopro-catavento_comemora.mp3` | fa-sopro-catavento |
+| ⏳ | A pena voou! | `atividades/fa-sopro-pena_comemora.mp3` | fa-sopro-pena |
+| ⏳ | Que som comprido! | `atividades/fa-som-a_comemora.mp3` | fa-som-a |
+| ⏳ | Que som comprido! | `atividades/fa-som-o_comemora.mp3` | fa-som-o |
+| ⏳ | Que som comprido! | `atividades/fa-som-u_comemora.mp3` | fa-som-u |
+| ⏳ | Que som comprido! | `atividades/fa-som-i_comemora.mp3` | fa-som-i |
+| ⏳ | Que som comprido! | `atividades/fa-som-e_comemora.mp3` | fa-som-e |
+| ⏳ | Que som comprido! | `atividades/fa-som-m_comemora.mp3` | fa-som-m |
+| ⏳ | Que som comprido! | `atividades/fa-som-z_comemora.mp3` | fa-som-z |
+| ⏳ | Que som comprido! | `atividades/fa-som-s_comemora.mp3` | fa-som-s |
+| ⏳ | Que som comprido! | `atividades/fa-som-f_comemora.mp3` | fa-som-f |
+| ⏳ | Que som comprido! | `atividades/fa-som-v_comemora.mp3` | fa-som-v |
+| ⏳ | Que som comprido! | `atividades/fa-som-x_comemora.mp3` | fa-som-x |
+| ⏳ | Que som comprido! | `atividades/fa-som-r_comemora.mp3` | fa-som-r |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-pa_comemora.mp3` | fa-silaba-pa |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-ba_comemora.mp3` | fa-silaba-ba |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-ma_comemora.mp3` | fa-silaba-ma |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-mu_comemora.mp3` | fa-silaba-mu |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-piu_comemora.mp3` | fa-silaba-piu |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-bo_comemora.mp3` | fa-silaba-bo |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-to_comemora.mp3` | fa-silaba-to |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-da_comemora.mp3` | fa-silaba-da |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-na_comemora.mp3` | fa-silaba-na |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-ca_comemora.mp3` | fa-silaba-ca |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-ga_comemora.mp3` | fa-silaba-ga |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-fa_comemora.mp3` | fa-silaba-fa |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-va_comemora.mp3` | fa-silaba-va |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-la_comemora.mp3` | fa-silaba-la |
+| ⏳ | O sapo pulou! | `atividades/fa-silaba-sa_comemora.mp3` | fa-silaba-sa |
+
+## Palavras (vocabulário) (104/116)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Oi! | `palavras/oi.mp3` |  |
+| ⏳ | Tchau! | `palavras/tchau.mp3` |  |
+| ⏳ | Mais! | `palavras/mais.mp3` |  |
+| ⏳ | Quero! | `palavras/quero.mp3` |  |
+| ⏳ | Dá! | `palavras/da.mp3` |  |
+| ⏳ | Acabou! | `palavras/acabou.mp3` |  |
+| ⏳ | Sim! | `palavras/sim.mp3` |  |
+| ⏳ | Não! | `palavras/nao.mp3` |  |
+| ⏳ | Água! | `palavras/agua.mp3` |  |
+| ⏳ | Mamãe! | `palavras/mamae.mp3` |  |
+| ⏳ | Papai! | `palavras/papai.mp3` |  |
+| 🤖 | Bola! | `palavras/bola.mp3` |  |
+| 🤖 | Pão! | `palavras/pao.mp3` |  |
+| 🤖 | Leite! | `palavras/leite.mp3` |  |
+| ⏳ | Vovó! | `palavras/vovo.mp3` |  |
 | 🤖 | Cachorro! | `palavras/cachorro.mp3` |  |
 | 🤖 | Gato! | `palavras/gato.mp3` |  |
 | 🤖 | Peixe! | `palavras/peixe.mp3` |  |
@@ -287,12 +456,10 @@ com licença clara e registrada.
 | 🤖 | Sapo! | `palavras/sapo.mp3` |  |
 | 🤖 | Coelho! | `palavras/coelho.mp3` |  |
 | 🤖 | Banana! | `palavras/banana.mp3` |  |
-| 🤖 | Pão! | `palavras/pao.mp3` |  |
 | 🤖 | Maçã! | `palavras/maca.mp3` |  |
 | 🤖 | Uva! | `palavras/uva.mp3` |  |
 | 🤖 | Laranja! | `palavras/laranja.mp3` |  |
 | 🤖 | Melancia! | `palavras/melancia.mp3` |  |
-| 🤖 | Leite! | `palavras/leite.mp3` |  |
 | 🤖 | Ovo! | `palavras/ovo.mp3` |  |
 | 🤖 | Bolo! | `palavras/bolo.mp3` |  |
 | 🤖 | Biscoito! | `palavras/biscoito.mp3` |  |
@@ -325,7 +492,6 @@ com licença clara e registrada.
 | 🤖 | Óculos! | `palavras/oculos.mp3` |  |
 | 🤖 | Luva! | `palavras/luva.mp3` |  |
 | 🤖 | Shorts! | `palavras/shorts.mp3` |  |
-| 🤖 | Bola! | `palavras/bola.mp3` |  |
 | 🤖 | Ursinho! | `palavras/ursinho.mp3` |  |
 | 🤖 | Balão! | `palavras/balao.mp3` |  |
 | 🤖 | Pipa! | `palavras/pipa.mp3` |  |
@@ -363,36 +529,16 @@ com licença clara e registrada.
 | 🤖 | Xícara! | `palavras/xicara.mp3` |  |
 | 🤖 | Papel! | `palavras/papel.mp3` |  |
 | 🤖 | Elefante! | `palavras/elefante.mp3` |  |
-| 🤖 | Casa! | `palavras/casa.mp3` |  |
 | 🤖 | Borboleta! | `palavras/borboleta.mp3` |  |
 | 🤖 | Girafa! | `palavras/girafa.mp3` |  |
 | 🤖 | Foguete! | `palavras/foguete.mp3` |  |
 | 🤖 | Tartaruga! | `palavras/tartaruga.mp3` |  |
 | 🤖 | Tudo preso! | `atividades/pregador_tudo_preso.mp3` |  |
-| 🤖 | Azul! | `palavras/azul.mp3` |  |
-| 🤖 | Amarelo! | `palavras/amarelo.mp3` |  |
-| 🤖 | Vermelho! | `palavras/vermelho.mp3` |  |
 | 🤖 | Roxo! | `palavras/roxo.mp3` |  |
-| 🤖 | Verde! | `palavras/verde.mp3` |  |
 | 🤖 | Rosa! | `palavras/rosa.mp3` |  |
 | 🤖 | Marrom! | `palavras/marrom.mp3` |  |
-| 🤖 | Um! | `palavras/um.mp3` |  |
-| 🤖 | Dois! | `palavras/dois.mp3` |  |
-| 🤖 | Três! | `palavras/tres.mp3` |  |
-| 🤖 | Quatro! | `palavras/quatro.mp3` |  |
-| 🤖 | Cinco! | `palavras/cinco.mp3` |  |
-| 🤖 | A de abelha! | `palavras/a_de_abelha.mp3` |  |
-| 🤖 | B de bola! | `palavras/b_de_bola.mp3` |  |
-| 🤖 | C de casa! | `palavras/c_de_casa.mp3` |  |
-| 🤖 | D de dado! | `palavras/d_de_dado.mp3` |  |
-| 🤖 | E de elefante! | `palavras/e_de_elefante.mp3` |  |
-| 🤖 | O de ovo! | `palavras/o_de_ovo.mp3` |  |
-| 🤖 | U de uva! | `palavras/u_de_uva.mp3` |  |
 | 🤖 | Que dança linda! | `atividades/danca_linda.mp3` |  |
 | 🤖 | Círculo! | `palavras/circulo.mp3` |  |
-| 🤖 | Quadrado! | `palavras/quadrado.mp3` |  |
-| 🤖 | Triângulo! | `palavras/triangulo.mp3` |  |
-| 🤖 | Estrela! | `palavras/estrela.mp3` |  |
 | 🤖 | Feliz! | `palavras/feliz.mp3` |  |
 | 🤖 | Triste! | `palavras/triste.mp3` |  |
 | 🤖 | Bravo! | `palavras/bravo.mp3` |  |
@@ -856,6 +1002,108 @@ com licença clara e registrada.
 | ⏳ | Está chorando. Vamos dar um abraço? | `atividades/no-acoes-pergunta-5_comemora.mp3` | no-acoes-pergunta-5 |
 | ⏳ | Está rindo de alegria! | `atividades/no-acoes-pergunta-6_comemora.mp3` | no-acoes-pergunta-6 |
 
+## Palavras (Agora fale!) (20/97)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Bolo de festa! | `palavras/bolo_de_festa.mp3` |  |
+| ⏳ | Banho no chuveiro! | `palavras/banho_no_chuveiro.mp3` |  |
+| ⏳ | Com a escova! | `palavras/com_a_escova.mp3` |  |
+| ⏳ | Com o sabonete! | `palavras/com_o_sabonete.mp3` |  |
+| ⏳ | Com a colher! | `palavras/com_a_colher.mp3` |  |
+| ⏳ | Casaco no frio! | `palavras/casaco_no_frio.mp3` |  |
+| ⏳ | Com o lápis! | `palavras/com_o_lapis.mp3` |  |
+| ⏳ | Com a tesoura! | `palavras/com_a_tesoura.mp3` |  |
+| ⏳ | A pipa voa! | `palavras/a_pipa_voa.mp3` |  |
+| ⏳ | Na mochila! | `palavras/na_mochila.mp3` |  |
+| ⏳ | O avião voa! | `palavras/o_aviao_voa.mp3` |  |
+| ⏳ | O sol brilha! | `palavras/o_sol_brilha.mp3` |  |
+| ⏳ | Na árvore! | `palavras/na_arvore.mp3` |  |
+| 🤖 | Vermelho! | `palavras/vermelho.mp3` |  |
+| 🤖 | Azul! | `palavras/azul.mp3` |  |
+| 🤖 | Amarelo! | `palavras/amarelo.mp3` |  |
+| 🤖 | Verde! | `palavras/verde.mp3` |  |
+| 🤖 | Triângulo! | `palavras/triangulo.mp3` |  |
+| 🤖 | Quadrado! | `palavras/quadrado.mp3` |  |
+| 🤖 | Estrela! | `palavras/estrela.mp3` |  |
+| ⏳ | Coração! | `palavras/coracao.mp3` |  |
+| 🤖 | A de abelha! | `palavras/a_de_abelha.mp3` |  |
+| 🤖 | E de elefante! | `palavras/e_de_elefante.mp3` |  |
+| ⏳ | I de ilha! | `palavras/i_de_ilha.mp3` |  |
+| 🤖 | O de ovo! | `palavras/o_de_ovo.mp3` |  |
+| 🤖 | U de uva! | `palavras/u_de_uva.mp3` |  |
+| 🤖 | Casa! | `palavras/casa.mp3` |  |
+| ⏳ | Comer! | `palavras/comer.mp3` |  |
+| ⏳ | Dormir! | `palavras/dormir.mp3` |  |
+| ⏳ | Banho! | `palavras/banho.mp3` |  |
+| 🤖 | B de bola! | `palavras/b_de_bola.mp3` |  |
+| ⏳ | G de gato! | `palavras/g_de_gato.mp3` |  |
+| ⏳ | P de pato! | `palavras/p_de_pato.mp3` |  |
+| ⏳ | S de sol! | `palavras/s_de_sol.mp3` |  |
+| ⏳ | M de macaco! | `palavras/m_de_macaco.mp3` |  |
+| 🤖 | C de casa! | `palavras/c_de_casa.mp3` |  |
+| 🤖 | D de dado! | `palavras/d_de_dado.mp3` |  |
+| ⏳ | F de foca! | `palavras/f_de_foca.mp3` |  |
+| ⏳ | H de hipopótamo! | `palavras/h_de_hipopotamo.mp3` |  |
+| ⏳ | J de jacaré! | `palavras/j_de_jacare.mp3` |  |
+| ⏳ | K de kiwi! | `palavras/k_de_kiwi.mp3` |  |
+| ⏳ | L de leão! | `palavras/l_de_leao.mp3` |  |
+| ⏳ | N de navio! | `palavras/n_de_navio.mp3` |  |
+| ⏳ | Q de queijo! | `palavras/q_de_queijo.mp3` |  |
+| ⏳ | R de rato! | `palavras/r_de_rato.mp3` |  |
+| ⏳ | S de sapo! | `palavras/s_de_sapo.mp3` |  |
+| ⏳ | T de tomate! | `palavras/t_de_tomate.mp3` |  |
+| ⏳ | V de vaca! | `palavras/v_de_vaca.mp3` |  |
+| ⏳ | W de waffle! | `palavras/w_de_waffle.mp3` |  |
+| ⏳ | X de xícara! | `palavras/x_de_xicara.mp3` |  |
+| ⏳ | Y de yakisoba! | `palavras/y_de_yakisoba.mp3` |  |
+| ⏳ | Z de zebra! | `palavras/z_de_zebra.mp3` |  |
+| ⏳ | Três maçãs! | `palavras/tres_macas.mp3` |  |
+| ⏳ | Dois peixes! | `palavras/dois_peixes.mp3` |  |
+| ⏳ | Quatro estrelas! | `palavras/quatro_estrelas.mp3` |  |
+| ⏳ | Cinco patinhos! | `palavras/cinco_patinhos.mp3` |  |
+| ⏳ | Uma bola! | `palavras/uma_bola.mp3` |  |
+| ⏳ | Três carros! | `palavras/tres_carros.mp3` |  |
+| 🤖 | Três! | `palavras/tres.mp3` |  |
+| 🤖 | Dois! | `palavras/dois.mp3` |  |
+| 🤖 | Cinco! | `palavras/cinco.mp3` |  |
+| 🤖 | Quatro! | `palavras/quatro.mp3` |  |
+| ⏳ | Sete! | `palavras/sete.mp3` |  |
+| ⏳ | Zero! | `palavras/zero.mp3` |  |
+| 🤖 | Um! | `palavras/um.mp3` |  |
+| ⏳ | Seis! | `palavras/seis.mp3` |  |
+| ⏳ | Oito! | `palavras/oito.mp3` |  |
+| ⏳ | Nove! | `palavras/nove.mp3` |  |
+| ⏳ | Dez! | `palavras/dez.mp3` |  |
+| ⏳ | Seis peixinhos! | `palavras/seis_peixinhos.mp3` |  |
+| ⏳ | Oito balões! | `palavras/oito_baloes.mp3` |  |
+| ⏳ | Dez flores! | `palavras/dez_flores.mp3` |  |
+| ⏳ | Sete joaninhas! | `palavras/sete_joaninhas.mp3` |  |
+| ⏳ | Cinco carros! | `palavras/cinco_carros.mp3` |  |
+| ⏳ | Sete estrelas! | `palavras/sete_estrelas.mp3` |  |
+| ⏳ | Dois patos! | `palavras/dois_patos.mp3` |  |
+| ⏳ | Ficaram dois! | `palavras/ficaram_dois.mp3` |  |
+| ⏳ | Ficaram quatro! | `palavras/ficaram_quatro.mp3` |  |
+| ⏳ | Ficou uma! | `palavras/ficou_uma.mp3` |  |
+| ⏳ | Nariz! | `palavras/nariz.mp3` |  |
+| ⏳ | Orelha! | `palavras/orelha.mp3` |  |
+| ⏳ | Mão! | `palavras/mao.mp3` |  |
+| ⏳ | Pé! | `palavras/pe.mp3` |  |
+| ⏳ | Olho! | `palavras/olho.mp3` |  |
+| ⏳ | Olhos! | `palavras/olhos.mp3` |  |
+| ⏳ | Boca! | `palavras/boca.mp3` |  |
+| ⏳ | Cabelo! | `palavras/cabelo.mp3` |  |
+| ⏳ | Barriga! | `palavras/barriga.mp3` |  |
+| ⏳ | Cabeça! | `palavras/cabeca.mp3` |  |
+| ⏳ | Braço! | `palavras/braco.mp3` |  |
+| ⏳ | Perna! | `palavras/perna.mp3` |  |
+| ⏳ | Escova de dente! | `palavras/escova_de_dente.mp3` |  |
+| ⏳ | Vem a flor! | `palavras/vem_a_flor.mp3` |  |
+| ⏳ | Um real! | `palavras/um_real.mp3` |  |
+| ⏳ | Dois reais! | `palavras/dois_reais.mp3` |  |
+| ⏳ | Dinheiro! | `palavras/dinheiro.mp3` |  |
+| ⏳ | No mercado! | `palavras/no_mercado.mp3` |  |
+
 ## Enunciados — primeiros-passos (28/28)
 
 | | Texto | Arquivo | Obs. |
@@ -1159,18 +1407,15 @@ com licença clara e registrada.
 | 🤖 | Arrume o quarto! | `atividades/dd-arrumar-001.mp3` | dd-arrumar-001 |
 | 🤖 | Cozinha ou banheiro? | `atividades/dd-arrumar-002.mp3` | dd-arrumar-002 |
 
-## Palavras (sequências) (0/11)
+## Palavras (sequências) (0/8)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
 | ⏳ | acordar | `palavras/acordar.mp3` |  |
 | ⏳ | escovar | `palavras/escovar.mp3` |  |
 | ⏳ | café | `palavras/cafe.mp3` |  |
-| ⏳ | banho | `palavras/banho.mp3` |  |
 | ⏳ | vestir | `palavras/vestir.mp3` |  |
-| ⏳ | dormir | `palavras/dormir.mp3` |  |
 | ⏳ | lavar as mãos | `palavras/lavar_as_maos.mp3` |  |
-| ⏳ | comer | `palavras/comer.mp3` |  |
 | ⏳ | semente | `palavras/semente.mp3` |  |
 | ⏳ | broto | `palavras/broto.mp3` |  |
 | ⏳ | pintinho | `palavras/pintinho.mp3` |  |
@@ -1288,17 +1533,19 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 
 | Emoji | Usado em |
 |---|---|
-| ⚽ | brincar, dia-a-dia, letras, letras (figurinha), nomes, numeros, primeiros-passos |
+| ⚽ | brincar, dia-a-dia, falar, letras, letras (figurinha), nomes, numeros, primeiros-passos |
 | ☀️ | brincar, dia-a-dia, dia-a-dia (figurinha), letras, nomes, primeiros-passos |
+| 🥛 | brincar, dia-a-dia, falar, letras, nomes |
+| 🐸 | falar, falar (figurinha), letras, nomes, primeiros-passos |
 | 🥚 | brincar, dia-a-dia, letras, nomes, numeros |
 | 🍌 | brincar, dia-a-dia, nomes, nomes (figurinha), primeiros-passos |
 | 🍇 | brincar, dia-a-dia, letras, nomes, primeiros-passos |
+| 🍞 | dia-a-dia, falar, letras, nomes |
 | 🐶 | brincar, letras, nomes, primeiros-passos |
 | 🐱 | brincar, letras, nomes, primeiros-passos |
 | 🐟 | brincar, nomes, numeros, primeiros-passos |
 | 🍎 | brincar, dia-a-dia, nomes, primeiros-passos |
 | 🍉 | brincar, dia-a-dia (figurinha), nomes, primeiros-passos |
-| 🥛 | brincar, dia-a-dia, letras, nomes |
 | 🍪 | dia-a-dia, nomes, numeros, numeros (figurinha) |
 | ✏️ | dia-a-dia, letras, letras (figurinha), nomes |
 | 🚗 | dia-a-dia, letras, nomes, primeiros-passos |
@@ -1306,11 +1553,14 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🧦 | dia-a-dia, nomes, primeiros-passos, primeiros-passos (figurinha) |
 | 🧸 | brincar, dia-a-dia, nomes, nomes (figurinha) |
 | 🌙 | brincar, dia-a-dia, dia-a-dia (figurinha), primeiros-passos |
+| 🐴 | brincar, falar, nomes |
+| 🐝 | falar, letras, letras (figurinha) |
+| 🍽️ | dia-a-dia, falar, letras |
+| 💧 | falar, letras, primeiros-passos |
 | 🐦 | brincar, nomes, numeros (figurinha) |
 | 🐔 | brincar, dia-a-dia, nomes |
 | 🐷 | brincar, dia-a-dia (figurinha), nomes |
-| 🐸 | letras, nomes, primeiros-passos |
-| 🍞 | dia-a-dia, letras, nomes |
+| 🎂 | brincar, falar (figurinha), nomes |
 | 👕 | dia-a-dia, dia-a-dia (figurinha), nomes |
 | 🎈 | nomes, numeros (figurinha), primeiros-passos |
 | 🌳 | brincar, nomes, primeiros-passos |
@@ -1324,11 +1574,17 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🏠 | letras, nomes, primeiros-passos |
 | 🐘 | letras, primeiros-passos, primeiros-passos (figurinha) |
 | 🛁 | dia-a-dia, dia-a-dia (figurinha), letras |
-| 🐴 | brincar, nomes |
+| 😘 | falar, falar (figurinha) |
+| 🦁 | falar, letras |
+| 😋 | falar, nomes |
+| 🍃 | dia-a-dia, falar |
+| ✈️ | falar, nomes |
+| 🏍️ | falar, nomes |
+| 👩 | falar, letras |
+| 👨 | falar, letras |
 | 🦆 | letras, nomes |
 | 🐵 | letras, nomes |
 | 🐰 | nomes, primeiros-passos |
-| 🎂 | brincar, nomes |
 | 🧀 | letras, nomes |
 | 🌽 | brincar, nomes |
 | 🪥 | dia-a-dia, nomes |
@@ -1341,20 +1597,34 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | ⛵ | brincar, nomes |
 | 💃 | nomes, nomes (figurinha) |
 | 🫧 | primeiros-passos, primeiros-passos (figurinha) |
-| 💧 | letras, primeiros-passos |
 | 🍓 | numeros, primeiros-passos |
-| 🐝 | letras, letras (figurinha) |
-| 🍽️ | dia-a-dia, letras |
 | 🎲 | letras, numeros (figurinha) |
 | 🐄 | brincar, letras |
 | ☕ | dia-a-dia, letras |
 | 🌻 | brincar, dia-a-dia |
 | 📕 | brincar, dia-a-dia |
 | 🛒 | dia-a-dia, dia-a-dia (figurinha) |
+| 🚀 | falar (figurinha), letras (figurinha) |
+| 📣 | falar, falar (figurinha) |
 | 🏡 | letras (figurinha), nomes (figurinha) |
 | 🖐️ | dia-a-dia, dia-a-dia (figurinha) |
 | 🧹 | dia-a-dia, dia-a-dia (figurinha) |
 | 🙈 | brincar, brincar (figurinha) |
+| 😁 | falar |
+| 😛 | falar |
+| 👅 | falar |
+| 🐡 | falar |
+| 🐺 | falar |
+| 🐍 | falar |
+| 🤫 | falar |
+| 👋 | falar |
+| 🙋 | falar |
+| ➕ | falar |
+| 🤲 | falar |
+| 🎁 | falar |
+| 👍 | falar |
+| 🙅 | falar |
+| 👵 | falar |
 | 🐮 | nomes |
 | 👗 | nomes |
 | 📺 | nomes |
@@ -1371,7 +1641,6 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🥄 | nomes |
 | 🔑 | nomes |
 | ⏰ | nomes |
-| ✈️ | nomes |
 | 🚂 | nomes |
 | 👖 | nomes |
 | 🧥 | nomes |
@@ -1380,10 +1649,8 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🩳 | nomes |
 | 🎒 | nomes |
 | ✂️ | nomes |
-| 🏍️ | nomes |
 | 🚑 | nomes |
 | 🏃 | nomes |
-| 😋 | nomes |
 | 😂 | nomes |
 | 🚴 | nomes |
 | 😢 | nomes |
@@ -1394,13 +1661,10 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🐥 | primeiros-passos |
 | 🍐 | primeiros-passos |
 | 🏝️ | letras |
-| 👩 | letras |
-| 👨 | letras |
 | 🦭 | letras |
 | 🦛 | letras |
 | 🐊 | letras |
 | 🥝 | letras |
-| 🦁 | letras |
 | 🚢 | letras |
 | 🐭 | letras |
 | 🍅 | letras |
@@ -1423,7 +1687,6 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🧺 | dia-a-dia |
 | 👞 | dia-a-dia |
 | 🏖️ | dia-a-dia |
-| 🍃 | dia-a-dia |
 | 📄 | dia-a-dia |
 | 🍬 | dia-a-dia |
 | 🍦 | dia-a-dia |
@@ -1436,12 +1699,14 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🐚 | brincar |
 | 🦀 | brincar |
 | 🍳 | brincar |
+| 🕯️ | falar |
+| 💬 | falar |
+| 🦜 | falar (figurinha) |
 | 🐕 | nomes (figurinha) |
 | ✨ | primeiros-passos |
 | 🌈 | primeiros-passos (figurinha) |
 | 💛 | primeiros-passos (figurinha) |
 | 🐈 | letras (figurinha) |
-| 🚀 | letras (figurinha) |
 | 🐙 | numeros (figurinha) |
 | 🐠 | numeros (figurinha) |
 | 📚 | brincar (figurinha) |

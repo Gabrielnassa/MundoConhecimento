@@ -37,10 +37,15 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   A trilha "Nomes das coisas" é montada em `content/nomes.ts` a partir do banco `vocabulario.json`
   (palavra/tema novo = editar o banco). Tipos: choose-image, match, word-read, count-tap, trace,
   drag-drop, sequence, emotion, free-tap, say-word, sort, memory, body-tap,
-  puzzle, hide, clip, scene, dance, dress. Roupas e ordem de vestir em `content/roupas.ts` (sem imports).
+  puzzle, hide, clip, scene, dance, dress e, no lugar "Vamos falar" (`falar.json`), mouth, blow, sound,
+  syllables, phrase. Roupas e ordem de vestir em `content/roupas.ts` (sem imports).
+  Sons da fala (ids para `phonemes` e para a fono) em `content/sons.ts`; a palavra do "Agora fale!"
+  sai da comemoração em `content/falaAlvo.ts` (ambos sem imports).
 - `src/engine/`: lógica pura e testada (frases sem repetir, escada de erro, sessão, adaptação).
   Sessão de vocabulário: 1–3 palavras em foco, passos por nível (`PASSOS_PALAVRA`), fecha com um jogo.
-  `say-word`, `memory` e `dance` não são avaliados (`isScored`): não mudam nível nem percentuais.
+  `say-word`, `memory`, `dance` e os tipos de fala não são avaliados (`isScored`): não mudam nível nem percentuais.
+  Fala: `engine/speech.ts` (detectores puros: som comprido, sopro, sílabas, fim de fala; `speechLevels` = nível
+  pela prática) e `engine/speechReport.ts` (página da fono).
   `usePlacement` (uma peça por vez no alvo certo, com a escada de erro) serve quebra-cabeça, esconde e pregadores;
   `useDragPiece` faz o arrastar opcional (solta sobre `[data-drop]`).
 - `src/activities/`: um componente por tipo; `ActivityRenderer` escolhe pelo `type`.
@@ -49,15 +54,21 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   `public/audio/manifest.json`) ou TTS pt-BR (vozes naturais primeiro, Google por último). Nunca rejeita.
   Arquivos 🤖 sintéticos (OmniVoice, offline) estão em `public/audio/sinteticos.json`; gravação humana
   no mesmo caminho os substitui.
+- `src/audio/mic.ts`: microfone **opcional e só no aparelho** (o adulto liga em Configurações → Fala).
+  Quadros de 40 ms viram dB + clareza + tom e são descartados; nada é gravado nem enviado; mudo enquanto o
+  app fala. Atividades escutam por `useListen`/`useSustainListen`/`useUtteranceListen`; o turno de fala
+  (modelo → vez → feito, "Eu fiz!" sempre disponível, notas no modo fono) é `useSpeechTurn` + `SpeakControls`.
+  "Agora fale!" depois do acerto: `features/child/FaleAgora.tsx`, aberto pela `SessionPage`.
 - `src/audio/recordings.ts`: caminho da gravação de falas que vêm do conteúdo (lugares, fases,
   figurinhas, comemorações, palavras). Sem imports: `scripts/lista-assets.mjs` importa direto no Node.
   Fala nova no app = frase no catálogo (`phrases.ts`) ou função aqui, nunca string solta.
-- `src/data/`: IndexedDB é a fonte principal (offline-first). Supabase é opcional (env `VITE_SUPABASE_*`),
+- `src/data/`: IndexedDB é a fonte principal (offline-first; versão 2 tem o store `speech` de tentativas de fala). Supabase é opcional (env `VITE_SUPABASE_*`),
   carregado só se configurado. `sync.ts` envia o que tem `synced = 0` e baixa o resto
-  (detalhes em `docs/supabase.md`). RLS em `supabase/migrations/0001_schema.sql`, testada com PGlite
+  (detalhes em `docs/supabase.md`). RLS em `supabase/migrations/0001_schema.sql` e `0002_fala.sql`, testada com PGlite
   em `supabase/tests/rls.test.ts`.
 - `src/engine/report.ts` (painel) e `src/engine/research.ts` (CSV anônimo + SUS): puros e testados.
 - Área do adulto em `src/features/adult/` (rotas lazy). Portão parental expira em 15 min e some ao recarregar.
+  Página da fono: `/adulto/crianca/:id/fala` (sons do treino = `settings.speechTargets`, só filtra o lugar "Falar").
 
 ## Documentos
 
@@ -78,5 +89,6 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   sumir para cima da área de rolagem). Ícones de tamanho fixo usam `rem`, não `em`.
 - E2E: `npm run e2e` faz o build e sobe `vite preview` na porta 4173; falha se houver qualquer
   requisição para fora de localhost ou alvo de toque < 64 px na área da criança.
+  `tests/e2e/fala.spec.ts` usa o microfone falso do Chromium; `afterSolve` (helpers) responde o "Agora fale!".
 - Termos do domínio: "acerto sem ajuda" = `correct` (0 erros); "acerto com ajuda" = `correct_with_hint`
   (1–2 erros); "demonstrado" = `demonstrated` (3º erro, mãozinha mostrou).

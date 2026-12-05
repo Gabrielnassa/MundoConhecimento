@@ -19,11 +19,12 @@ supervisão pelos responsáveis).
 | Faixa de idade (4–5, 6–7, 8–10, outra)                    | Painel e pesquisa                  | Idem                                |
 | Como a voz fala ("esperta"/"esperto"/neutro)              | Concordância das frases            | Idem                                |
 | Brincadeiras: atividade, resultado, tempo, nível de apoio | Adaptação e evolução               | Idem                                |
+| Fala: alvo treinado, duração do som (ms), nota do adulto  | Evolução da fala (fono)            | Idem                                |
 | Código pseudônimo (ex.: C-7F3K)                           | Substitui o apelido na pesquisa    | Idem                                |
 | E-mail e senha do **adulto** (só com Supabase)            | Login                              | Supabase Auth                       |
 | Aceite do termo (versão, data, sim/não para pesquisa)     | Prova do consentimento             | Aparelho (e nuvem)                  |
 
-**Não coletamos:** nome completo, foto, voz, vídeo, endereço, escola, CPF,
+**Não coletamos:** nome completo, foto, gravação de voz, vídeo, endereço, escola, CPF,
 localização, contatos, identificadores de publicidade, dados do aparelho para
 rastreamento.
 
@@ -55,9 +56,22 @@ rastreamento.
 Não há links para fora, compras, chat, anúncios nem contato com outras
 pessoas. A criança não digita nada.
 
-O app **não usa microfone nem câmera**. No "Fale comigo" a criança fala para
-o adulto ao lado; nada é gravado nem analisado — quem toca em "Eu falei!" é
-a própria criança ou o adulto.
+O app **não usa a câmera**. O **microfone é opcional** e vem desligado: só
+o adulto liga, nas configurações da criança (o navegador pede a permissão
+nesse toque). Quando ligado, nos exercícios de fala:
+
+- o som é lido em pedaços de 40 ms **só na memória do aparelho** e descartado
+  na hora; de cada pedaço sobram três números (volume em dB, "clareza" de voz
+  e tom), usados para encher o balão, apagar a vela ou fazer o sapo pular;
+- **nada é gravado, guardado nem enviado**: não há arquivo de áudio, nem
+  reconhecimento de fala, nem serviço na internet (`src/audio/mic.ts`);
+- o que fica guardado da tentativa é o alvo ("pa", "bola"), quanto tempo o som
+  durou e, no modo fono, a nota do adulto (`speech_trials`);
+- enquanto o app fala, o microfone é ignorado; ele é solto 4 s depois da
+  última escuta e desligado ao trocar de criança.
+
+Sem microfone, tudo funciona: a criança ou o adulto toca em "Eu fiz!" /
+"Eu falei!". O app não entende palavras; quem diz como foi é o adulto.
 
 A voz do app são arquivos de áudio que vêm junto com o app (`docs/voz.md`):
 nenhum texto é enviado a serviço de voz na internet.

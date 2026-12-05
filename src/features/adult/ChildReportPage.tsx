@@ -67,6 +67,9 @@ export function ChildReportPage() {
           <h1 className="text-2xl font-extrabold">Evolução de {child.nickname}</h1>
           <p className="text-base text-tinta-suave">{FAIXAS[child.ageBand]}</p>
         </div>
+        <Button variant="secondary" onClick={() => navigate(`/adulto/crianca/${child.id}/fala`)}>
+          🗣️ Fala
+        </Button>
         <Button variant="secondary" onClick={() => navigate(`/adulto/crianca/${child.id}/config`)}>
           ⚙️ Configurações
         </Button>

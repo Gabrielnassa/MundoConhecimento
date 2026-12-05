@@ -30,6 +30,7 @@ const PrivacyPage = lazy(() =>
 const ChildReportPage = lazy(() =>
   import('./features/adult/ChildReportPage').then((m) => ({ default: m.ChildReportPage })),
 );
+const SpeechPage = lazy(() => import('./features/adult/SpeechPage').then((m) => ({ default: m.SpeechPage })));
 const ClassroomsPage = lazy(() =>
   import('./features/adult/ClassroomsPage').then((m) => ({ default: m.ClassroomsPage })),
 );
@@ -60,6 +61,7 @@ const routes: RouteObject[] = [
       { path: 'crianca/nova', element: wait(<ChildFormPage />) },
       { path: 'crianca/:childId/editar', element: wait(<ChildFormPage />) },
       { path: 'crianca/:childId/config', element: wait(<ChildSettingsPage />) },
+      { path: 'crianca/:childId/fala', element: wait(<SpeechPage />) },
       { path: 'crianca/:childId', element: wait(<ChildReportPage />) },
       { path: 'turmas', element: wait(<ClassroomsPage />) },
       { path: 'pesquisa', element: wait(<ResearchPage />) },

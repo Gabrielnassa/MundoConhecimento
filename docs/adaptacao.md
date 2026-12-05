@@ -79,9 +79,31 @@ duas vezes seguidas; se a fase tem poucas atividades, elas voltam com as opçõe
 em outra ordem. Atividades com `minSupportLevel` acima do nível atual ficam de
 fora até a criança chegar lá.
 
-## 7. O que é registrado (para o painel e a pesquisa)
+## 7. Fala: nível pela prática
+
+Nos exercícios de fala (lugar "Vamos falar") não existe erro: toda tentativa
+termina em festa. Por isso o nível não usa acertos, e sim a **prática**
+(`speechLevels` em `src/engine/speech.ts`): nas 9 últimas tentativas de cada
+etapa, sobe um nível a cada 3 (até 4). "Ainda não", marcado pelo adulto no
+modo fono, não conta, e assim o nível volta a ficar mais fácil.
+
+| Nível | Som comprido | Sopro | Sílabas | Movimentos da boca |
+| ----- | ------------ | ----- | ------- | ------------------ |
+| 1     | 1 s          | 0,6 s | 2       | 1                  |
+| 2     | 1,5 s        | 0,9 s | 2       | 2                  |
+| 3     | 2 s          | 1,2 s | 3       | 3                  |
+| 4     | 3 s          | 1,6 s | 4       | 3                  |
+
+Frases de 3 palavras só aparecem a partir do nível 3. Se a fono marcou sons
+do treino, cada fase mostra primeiro os exercícios desses sons; se nenhum
+exercício da fase tem o som, a fase segue normal. A fala não muda os
+percentuais do painel (como "Fale comigo", memória e dança).
+
+## 8. O que é registrado (para o painel e a pesquisa)
 
 Cada tentativa guarda: atividade, tipo, habilidade, trilha, nível de suporte,
 resultado, nº de erros antes do acerto, tempo de resposta (ms) e se era
 revisão. Cada sessão guarda início, fim, quantas atividades foram planejadas e
-feitas e, se abandonada, em qual atividade (seção 11 do SPEC).
+feitas e, se abandonada, em qual atividade (seção 11 do SPEC). Cada tentativa
+de fala guarda o alvo, os sons em foco, quem percebeu (microfone ou toque), as
+durações medidas e a nota do adulto (`docs/metricas.md`, `fala.csv`).

@@ -116,7 +116,7 @@ export function FaleAgora({ alvo, fonoMode, onDone }: Props) {
 
   return (
     <motion.div
-      className="absolute inset-0 z-30 flex flex-col items-center justify-center-safe gap-4 overflow-y-auto bg-fundo/95 p-4"
+      className="absolute inset-0 z-30 flex flex-col items-center justify-center-safe gap-4 overflow-y-auto bg-fundo p-4"
       data-testid="fale-agora"
       data-fase={fase}
       initial={{ opacity: 0 }}

@@ -38,17 +38,18 @@ function ExportCard() {
   const { data } = useQuery({
     queryKey: ['pesquisa'],
     queryFn: async () => {
-      const [children, sessions, attempts, guardianId, consent] = await Promise.all([
+      const [children, sessions, attempts, speech, guardianId, consent] = await Promise.all([
         repo.listChildren(),
         repo.listAllSessions(),
         repo.listAllAttempts(),
+        repo.listAllSpeechTrials(),
         getGuardianId(),
         repo.currentConsent(CONSENT_VERSION),
       ]);
       const research = consent?.research ?? false;
       return {
         research,
-        ...buildResearchCsv({ children, sessions, attempts, guardianId, researchConsent: research }),
+        ...buildResearchCsv({ children, sessions, attempts, speech, guardianId, researchConsent: research }),
       };
     },
     staleTime: 0,
@@ -70,7 +71,7 @@ function ExportCard() {
       ) : (
         <>
           <CardDescription>
-            {data.criancas} criança(s) e {data.linhas} atividade(s). Sem apelido e sem e-mail: cada criança
+            {data.criancas} criança(s), {data.linhas} atividade(s) e {data.linhasFala} tentativa(s) de fala. Sem apelido e sem e-mail: cada criança
             vira um código (ex.: C-7F3K) com a faixa de idade. Perfis de demonstração ficam de fora.
           </CardDescription>
           <div className="flex flex-wrap gap-3">
@@ -83,6 +84,13 @@ function ExportCard() {
               disabled={!data.criancas}
             >
               ⬇️ sessoes.csv
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => baixar(`fala-${hoje}.csv`, data.fala)}
+              disabled={!data.linhasFala}
+            >
+              ⬇️ fala.csv
             </Button>
           </div>
         </>

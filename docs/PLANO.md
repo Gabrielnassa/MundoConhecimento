@@ -119,6 +119,7 @@ Sem vermelho na interface da criança: cor nunca sinaliza erro. Cor também nunc
 - **Letra "Maior"**: com a maior escala de letra, a tela rola e nada fica cortado em cima (centralização segura em vez de centralização comum).
 - **"Fale comigo" sem microfone**: o app não ouve nem grava a criança (privacidade e nada de "não entendi"). Toda tentativa vale: o adulto ou a criança toca em "Eu falei!". Por isso esse tipo, e o jogo da memória, não entram nos percentuais do painel.
 - **Brincar e pensar**: quebra-cabeça, pregadores e Vista-se aceitam tocar em vez de arrastar. O quebra-cabeça é de encaixe por lugar (sem girar peça). O esconde-esconde não tem tempo limite e o copo vazio só sobe e mostra que está vazio.
+- **Fala sem câmera e sem reconhecimento** (lugar "Vamos falar" e "Agora fale!"): o SofiaFala, que inspirou o lugar, capta voz e imagem; aqui o microfone é opcional, ligado pelo adulto, e só mede no aparelho se houve som, quanto durou e quantos pedacinhos teve. Nada é gravado nem enviado. Toda tentativa termina em festa; sem microfone, "Eu fiz!" funciona igual. O "Agora fale!" nunca prende a criança: tem "Depois" e segue sozinho (sem contagem na tela).
 - **Dança sem câmera**: a criança dança e toca em "Eu fiz!"; o app não filma nem avalia o movimento, e a dança não entra nos percentuais. A voz sintética não canta: há só uma batida suave, que pausa quando a voz fala.
 - **Esquema corporal**: as áreas de toque da figura têm no mínimo 64 px; em tela muito baixa a página rola em vez de encolher a figura.
 
@@ -140,9 +141,17 @@ baseados em pesquisa):
   a dia": Vista-se, No mercado e Arrumar a casa. Mapa da lista para os tipos
   e fontes em `docs/pesquisa-atividades.md`.
 
+- **Lugar "Vamos falar"** (inspirado no SofiaFala/USP): boca esperta,
+  soprar, sons compridos, sílabas, palavras e frases, com microfone opcional
+  que só mede no aparelho. "Agora fale!" depois dos acertos nos outros
+  lugares, modo fono e página "Fala" na área do adulto (sons do treino e
+  evolução por som). Detalhes em `docs/pesquisa-atividades.md` e
+  `docs/privacidade.md`.
+
 O que falta não é código:
 
 - **Gravar os áudios com voz humana** (hoje a voz sintética provisória ou a do aparelho fala no lugar): lista e guia de gravação em `ASSETS-PENDENTES.md`. Depois de gravar, `npm run audio:manifest`.
+- **Revisar o treino de fala com uma fonoaudióloga** (ordem, sons, palavras e frases de `src/content/atividades/falar.json`) e testar o microfone em aparelhos reais (tablets baratos têm microfones diferentes).
 - **Revisar o banco de palavras com a escola** (palavras regionais, sílabas, ordem) e ouvir os áudios marcados para revisão em `public/audio/sinteticos.json`.
 - **Ilustrações próprias** no lugar dos emojis provisórios (mesma lista).
 - **Projeto no Supabase**, se quiserem a nuvem: passo a passo em `docs/supabase.md`. Sem ele o app funciona só no aparelho.
