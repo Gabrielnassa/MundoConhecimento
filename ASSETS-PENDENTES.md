@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **594 de 1345** com arquivo: 0 gravados por pessoa, 594 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **597 de 1345** com arquivo: 0 gravados por pessoa, 597 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -62,7 +62,7 @@ com licença clara e registrada.
 | 🤖 | Hmm, olha de novo com calma. | `feedback/quase_04.mp3` |  |
 | 🤖 | Errar faz parte! Tenta de novo. | `feedback/quase_05.mp3` |  |
 
-## Frases do app (35/37)
+## Frases do app (37/37)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -82,8 +82,8 @@ com licença clara e registrada.
 | 🤖 | Jogar mais | `sessao/jogar_mais.mp3` |  |
 | 🤖 | Descansar | `sessao/descansar.mp3` |  |
 | 🤖 | Hora de descansar! Até amanhã! | `sessao/hora_descansar.mp3` |  |
-| ⏳ | Que bom brincar com você! Até logo! | `sessao/ate_logo.mp3` |  |
-| ⏳ | Voltar ao mundo | `sessao/voltar_mundo.mp3` |  |
+| 🤖 | Que bom brincar com você! Até logo! | `sessao/ate_logo.mp3` |  |
+| 🤖 | Voltar ao mundo | `sessao/voltar_mundo.mp3` |  |
 | 🤖 | Minha coleção de figurinhas! | `colecao/minha_colecao.mp3` |  |
 | 🤖 | Os dias em que eu brinquei! | `colecao/dias_brinquei.mp3` |  |
 | 🤖 | Comece na bolinha verde. | `atividades/tracar_comece.mp3` |  |
@@ -104,11 +104,11 @@ com licença clara e registrada.
 | 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
 | 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
-## Fala (exercícios de fala) (0/10)
+## Fala (exercícios de fala) (1/10)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Sua vez! | `fala/sua_vez.mp3` |  |
+| 🤖 | Sua vez! | `fala/sua_vez.mp3` |  |
 | ⏳ | Estou ouvindo! | `fala/estou_ouvindo.mp3` |  |
 | ⏳ | Isso! Mais um pouquinho! | `fala/mais_um_pouco.mp3` |  |
 | ⏳ | Agora fale comigo! | `fala/agora_fale.mp3` |  |
