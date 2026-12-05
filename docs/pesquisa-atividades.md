@@ -107,6 +107,39 @@ O que sobra da sessão vai para uma brincadeira do tema, e **a última é sempre
 um jogo** (memória; separar a partir do nível 2). A revisão espaçada continua
 igual às outras trilhas.
 
+## Brincar e pensar: estimulação cognitiva e vida prática
+
+Uma segunda lista de atividades (estimulação cognitiva para pessoas com SD)
+virou o lugar **"Brincar e pensar"** (mascote Bia, a abelha, cor amarela) e
+três fases novas em "Meu dia a dia". A lista citava NeuronUP [22], Método
+Supera [23] e vídeos/post de redes sociais [30]. As duas páginas foram lidas,
+mas são **material de divulgação**, não estudos. Por isso cada item também foi
+conferido na literatura.
+
+| Atividade da lista                     | No app                                                                                                                                                     | Tipo                | Base                                                                                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jogo da memória                        | Fase "Memória": cores, formas, emoções, bichos, frutas, transportes                                                                                        | `memory`            | Exercícios de memória e quebra-cabeças em Baraldi et al. (2022), citado pelo Supera [23][24]                                                                                                                    |
+| Quebra-cabeças                         | A figura vem em 2, 3 ou 4 peças, conforme o nível. Uma peça por vez: tocar no lugar ou arrastar. Nos níveis baixos, a figura aparece clarinha como modelo. | `puzzle`            | Habilidades visuoespaciais costumam ser um ponto relativamente forte na SD, mas não em todas as tarefas [25][26]                                                                                                |
+| Esconde-esconde / ocultar objetos      | O bicho aparece, um copo desce sobre ele e a criança mostra onde ele está. 2 copos; 3 copos; no nível 4 dois copos trocam de lugar devagar.                | `hide`              | Permanência do objeto em crianças pequenas com SD [27][28]. Wishart descreve conquistas instáveis e o hábito de evitar a tarefa difícil, por isso o copo vazio só sobe e diz "Aqui não está. Tente outro!" [28] |
+| Pareamento com pregadores              | Prender o pregador colorido no cartão certo: cor ↔ cor, número ↔ quantidade (bolinhas), letra ↔ figura ("A de abelha")                                     | `clip`              | Pareamento e correspondência termo a termo, como em `match`. Na tela não há o movimento de pinça: o pregador de verdade continua sendo indicado em casa.                                                        |
+| Nomeação de figuras e leitura de livro | "Livrinho": uma página com cenário, frase curta lida em voz alta e a pergunta "Cadê a vaca?"                                                               | `scene`             | Leitura compartilhada e palavras com figura [4][8]                                                                                                                                                              |
+| Vida prática: "Vista-se"               | Vestir a criança na ordem: a meia antes do sapato, a camiseta antes do casaco. Peça fora de ordem: "Hmm, antes vem outra roupa."                           | `dress`             | Atividade "Vista-se" do NeuronUP: memória procedimental, esquema corporal, planejamento [22]                                                                                                                    |
+| Vida prática: compras e organizar      | "No mercado": pôr no carrinho o que pede a lista. "Arrumar a casa": cada coisa no seu cômodo.                                                              | `drag-drop`, `sort` | "Oficinas práticas que simulam situações do cotidiano" [23]                                                                                                                                                     |
+| Música e dança                         | "Dance com a Bia!": batida suave, a Bia mostra o movimento ("Bata palmas!", "Mãos para cima!") e a criança toca em "Eu fiz!"                               | `dance`             | Revisão sistemática: efeitos positivos da música nas áreas motora, comunicativa, cognitiva e socioemocional, mas com métodos pouco detalhados [29]. Ligações entre motricidade e linguagem na SD [31].          |
+
+Decisões de acessibilidade:
+
+- **Arrastar é opcional.** Quebra-cabeça, pregadores e Vista-se aceitam
+  tocar na peça ou no lugar. Arrastar exige um controle motor fino que
+  muitas crianças com SD ainda não têm.
+- **A dança não usa câmera** e não avalia o movimento (privacidade). Por isso
+  ela não entra nos percentuais do painel, como "Fale comigo" e a memória.
+- **A voz não canta.** A voz sintética offline não canta bem, então a dança tem
+  uma batida (bumbo e palma sintetizados no aparelho) que se cala quando a voz
+  fala. Canções próprias, cantadas por pessoa, estão na lista de `ASSETS-PENDENTES.md`.
+- **A afirmação "música ativa os dois lados do cérebro"** não foi encontrada
+  nas revisões lidas e não aparece no app nem no TCC.
+
 ## Limitações
 
 - As imagens ainda são **emojis**. O _See and Learn_ recomenda fotos reais e
@@ -164,3 +197,24 @@ igual às outras trilhas.
     [PDF](https://transforma.fbb.org.br/storage/socialtecnologies/415/files/Guia%20de%20Estimulacao%202016.pdf)
 21. UFU — guia de atividades:
     [PDF](https://repositorio.ufu.br/bitstream/123456789/38356/1/Elabora%c3%a7%c3%a3oGuiaAtividades.pdf)
+22. NeuronUP (2022) — 5 atividades de estimulação cognitiva na SD (inclui "Vista-se"; material de divulgação):
+    [neuronup.com](https://neuronup.com/br/atividades-de-neurorreabilitacao/para-sindrome-down/5-atividades-de-estimulacao-cognitiva-para-pessoas-com-sindrome-de-down/)
+23. Método Supera (2024) — como a estimulação cognitiva pode auxiliar pessoas com SD (material de divulgação):
+    [metodosupera.com.br](https://metodosupera.com.br/como-a-estimulacao-cognitiva-pode-auxiliar-pessoas-com-sindrome-de-down/)
+24. Baraldi, N. R. et al. (2022) — Abordagem cognitiva em população com Síndrome de Down. Revista Internacional
+    de Extensão da UNICAMP, 3, e022005: [doi:10.20396/ijoce.v3i00.16090](https://doi.org/10.20396/ijoce.v3i00.16090)
+25. Doerr et al. (2021), Brain Sciences — habilidades visuoespaciais na SD:
+    [PDF](https://research.unipd.it/retrieve/e14fb26e-c9b5-3de1-e053-1705fe0ac030/Doerr_et_al_2021.pdf)
+26. Trajetórias de visualização espacial e rotação mental na SD:
+    [PMC8150385](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8150385/)
+27. Rast & Meltzoff — memória e representação em crianças pequenas com SD (imitação diferida e permanência do objeto):
+    [Development and Psychopathology](https://www.cambridge.org/core/journals/development-and-psychopathology/article/memory-and-representation-in-young-children-with-down-syndrome-exploring-deferred-imitation-and-object-permanence/48B0088E657C0E39F327A2FF0DC4DD71)
+28. Wishart (1993) — _Learning the hard way: avoidance strategies in young children with Down syndrome_:
+    [down-syndrome.org](https://www.down-syndrome.org/reviews/10)
+29. Gemma, Pablo & Cabedo-Mas (2020) — _The role of music in the development of children with Down syndrome:
+    a systematic review_, Interdisciplinary Science Reviews: [doi:10.1080/03080188.2020.1755556](https://doi.org/10.1080/03080188.2020.1755556)
+30. Vídeos e post indicados junto com a lista (não analisados aqui):
+    [vídeo 1](https://www.youtube.com/watch?v=0vUiZ3BQ6T0), [vídeo 2](https://www.youtube.com/watch?v=O1AlD20vWxQ),
+    [vídeo 3](https://www.youtube.com/watch?v=Kf2fqxFBaks), [post](https://www.instagram.com/p/CMrd2pypI07/)
+31. Karimi & Nelson (2023), Frontiers in Psychology — ligações entre motricidade e linguagem na SD:
+    [PMC10577202](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10577202/)

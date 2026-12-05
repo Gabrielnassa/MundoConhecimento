@@ -91,7 +91,7 @@ Os "dias em que eu brinquei" são derivados das sessões (datas distintas), ent�
 2. **Passinhos** — "cada passinho conta"; reforça aprender no próprio tempo.
 3. **Trilha Amiga** — destaca o mapa com mascotes e o acolhimento.
 
-Mascotes: **Leo** (leão, guia — vem do protótipo; também da trilha Nomes das coisas), **Tuca** (tartaruga, Primeiros passos — "no seu tempo"), **Lila** (coruja, Letras e palavras), **Pingo** (polvo, Números — 8 braços para contar), **Nina** (gatinha, Meu dia a dia).
+Mascotes: **Leo** (leão, guia — vem do protótipo; também da trilha Nomes das coisas), **Tuca** (tartaruga, Primeiros passos — "no seu tempo"), **Lila** (coruja, Letras e palavras), **Pingo** (polvo, Números — 8 braços para contar), **Nina** (gatinha, Meu dia a dia), **Bia** (abelha, Brincar e pensar — "vai de flor em flor", animada para dançar).
 
 ## 7. Paleta (seção 14)
 
@@ -104,6 +104,7 @@ Mascotes: **Leo** (leão, guia — vem do protótipo; também da trilha Nomes da
 | Letras           | `#E9E4FB` / `#5A44C2`  | Lilás.                                                                                 |
 | Números          | `#FFE6CC` / `#A35200`  | Pêssego.                                                                               |
 | Dia a dia        | `#DCEEFB` / `#1F6FB2`  | Azul.                                                                                  |
+| Brincar e pensar | `#FFF3C4` / `#8A5A00`  | Amarelo (contraste 5,3:1 do texto escuro sobre o claro).                               |
 | Recompensa       | `#F2B705` estrela      | Dourado só para conquistas.                                                            |
 | Dica             | `#FFE27A` brilho       | Brilho suave (bem abaixo de 3 flashes/s).                                              |
 
@@ -117,6 +118,8 @@ Sem vermelho na interface da criança: cor nunca sinaliza erro. Cor também nunc
 - **Mascote no celular**: em telas pequenas o mascote some durante a atividade, para não cobrir as opções. No tablet ele continua.
 - **Letra "Maior"**: com a maior escala de letra, a tela rola e nada fica cortado em cima (centralização segura em vez de centralização comum).
 - **"Fale comigo" sem microfone**: o app não ouve nem grava a criança (privacidade e nada de "não entendi"). Toda tentativa vale: o adulto ou a criança toca em "Eu falei!". Por isso esse tipo, e o jogo da memória, não entram nos percentuais do painel.
+- **Brincar e pensar**: quebra-cabeça, pregadores e Vista-se aceitam tocar em vez de arrastar. O quebra-cabeça é de encaixe por lugar (sem girar peça). O esconde-esconde não tem tempo limite e o copo vazio só sobe e mostra que está vazio.
+- **Dança sem câmera**: a criança dança e toca em "Eu fiz!"; o app não filma nem avalia o movimento, e a dança não entra nos percentuais. A voz sintética não canta: há só uma batida suave, que pausa quando a voz fala.
 - **Esquema corporal**: as áreas de toque da figura têm no mínimo 64 px; em tela muito baixa a página rola em vez de encolher a figura.
 
 ## 9. Situação
@@ -132,6 +135,10 @@ baseados em pesquisa):
   Pesquisa e fontes em `docs/pesquisa-atividades.md`.
 - **Voz sintética neural** (OmniVoice BR-PT, offline, uma voz feminina) no
   lugar da voz do aparelho; a do Google virou a última opção (`docs/voz.md`).
+- **Lugar "Brincar e pensar"** (estimulação cognitiva): quebra-cabeça,
+  esconde-esconde, pregadores, livrinho, música e dança, memória. Em "Meu dia
+  a dia": Vista-se, No mercado e Arrumar a casa. Mapa da lista para os tipos
+  e fontes em `docs/pesquisa-atividades.md`.
 
 O que falta não é código:
 

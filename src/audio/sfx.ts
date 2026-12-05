@@ -7,7 +7,17 @@
  */
 import { audioSettings, getAudioContext } from './context';
 
-export type SfxName = 'acerto' | 'bloop' | 'fanfarra' | 'pop' | 'conta' | 'estrela' | 'festa';
+export type SfxName =
+  | 'acerto'
+  | 'bloop'
+  | 'fanfarra'
+  | 'pop'
+  | 'conta'
+  | 'estrela'
+  | 'festa'
+  | 'tum'
+  | 'tac'
+  | 'woosh';
 
 type Note = {
   freq: number;
@@ -71,6 +81,11 @@ const SONS: Record<SfxName, Note[]> = {
     { freq: 660, at: 0, dur: 0.25, gain: 0.06, glideTo: 990 },
     { freq: 990, at: 0.18, dur: 0.25, gain: 0.05 },
   ],
+  // Batida da dança: tambor grave e macio ("tum") e um toque leve ("tac").
+  tum: [{ freq: 150, at: 0, dur: 0.28, gain: 0.22, glideTo: 55 }],
+  tac: [{ freq: 520, at: 0, dur: 0.06, gain: 0.05, type: 'triangle', glideTo: 380 }],
+  // Copo descendo / objeto se escondendo.
+  woosh: [{ freq: 300, at: 0, dur: 0.35, gain: 0.06, type: 'triangle', glideTo: 160 }],
   // Festa a cada 3 acertos seguidos.
   festa: [
     { freq: 523, at: 0, dur: 0.12, type: 'triangle', gain: 0.1 },

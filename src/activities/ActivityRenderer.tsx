@@ -2,11 +2,17 @@ import type { ComponentType } from 'react';
 import type { ActivityType } from '@/content/schema';
 import { BodyTapActivity } from './BodyTapActivity';
 import { ChooseActivity } from './ChooseActivity';
+import { ClipActivity } from './ClipActivity';
 import { CountTapActivity } from './CountTapActivity';
+import { DanceActivity } from './DanceActivity';
 import { DragDropActivity } from './DragDropActivity';
+import { DressActivity } from './DressActivity';
 import { FreeTapActivity } from './FreeTapActivity';
+import { HideActivity } from './HideActivity';
 import { MemoryActivity } from './MemoryActivity';
+import { PuzzleActivity } from './PuzzleActivity';
 import { SayWordActivity } from './SayWordActivity';
+import { SceneActivity } from './SceneActivity';
 import { SequenceActivity } from './SequenceActivity';
 import { SortActivity } from './SortActivity';
 import { TraceActivity } from './trace/TraceActivity';
@@ -30,6 +36,12 @@ const REGISTRY: Partial<Record<ActivityType, ComponentType<ActivityProps>>> = {
   sort: SortActivity as ComponentType<ActivityProps>,
   memory: MemoryActivity as ComponentType<ActivityProps>,
   'body-tap': BodyTapActivity as ComponentType<ActivityProps>,
+  puzzle: PuzzleActivity as ComponentType<ActivityProps>,
+  hide: HideActivity as ComponentType<ActivityProps>,
+  clip: ClipActivity as ComponentType<ActivityProps>,
+  scene: SceneActivity as ComponentType<ActivityProps>,
+  dance: DanceActivity as ComponentType<ActivityProps>,
+  dress: DressActivity as ComponentType<ActivityProps>,
 };
 
 export function ActivityRenderer(props: ActivityProps) {

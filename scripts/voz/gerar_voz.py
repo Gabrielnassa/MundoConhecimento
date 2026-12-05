@@ -132,12 +132,16 @@ def main() -> None:
     ouvinte = WhisperModel("medium", device="cpu", compute_type="int8")
     sr = modelo.sampling_rate
 
+    # Ao refazer a lista "revisar", outras sementes e mais tentativas (as
+    # primeiras já deram a fala que ficou em dúvida).
+    semente = 5000 if args.revisar else 1000
+    tentativas = 6 if args.revisar else TENTATIVAS
     inicio = time.time()
     for n, r in enumerate(pendentes, 1):
         texto = para_falar(r["text"])
         melhor = (-1.0, None, "")
-        for tentativa in range(TENTATIVAS):
-            torch.manual_seed(1000 + tentativa)
+        for tentativa in range(tentativas):
+            torch.manual_seed(semente + tentativa)
             wav = modelo.generate(text=texto, language="pt", voice_clone_prompt=prompt,
                                   speed=VELOCIDADE, num_step=PASSOS)[0]
             wav16 = AF.resample(torch.from_numpy(np.asarray(wav, dtype=np.float32)), sr, 16000).numpy()

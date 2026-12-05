@@ -912,5 +912,380 @@
     ],
     "answer": "sorvete",
     "celebrate": "Dá para comprar o sorvete!"
+  },
+  {
+    "id": "dd-vestir-001",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Vamos vestir para brincar!"
+    },
+    "dress": {
+      "pieces": ["camiseta", "bermuda", "meia", "sapato"]
+    },
+    "celebrate": "Pronto para brincar!"
+  },
+  {
+    "id": "dd-vestir-002",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Está frio! Vamos vestir."
+    },
+    "dress": {
+      "pieces": ["camiseta", "calca", "meia", "sapato", "casaco"]
+    },
+    "celebrate": "Bem quentinho!"
+  },
+  {
+    "id": "dd-vestir-003",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Dia de sol! Vamos vestir."
+    },
+    "dress": {
+      "pieces": ["camiseta", "bermuda", "meia", "sapato", "bone"]
+    },
+    "celebrate": "Pronto para o sol!"
+  },
+  {
+    "id": "dd-vestir-004",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Vamos vestir para a festa!"
+    },
+    "dress": {
+      "pieces": ["vestido", "meia", "sapato"]
+    },
+    "celebrate": "Pronta para a festa!"
+  },
+  {
+    "id": "dd-vestir-005",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Vamos vestir para a escola!"
+    },
+    "dress": {
+      "pieces": ["camiseta", "calca", "meia", "sapato"]
+    },
+    "celebrate": "Pronto para a escola!"
+  },
+  {
+    "id": "dd-vestir-006",
+    "trail": "dia-a-dia",
+    "skill": "vestir",
+    "type": "dress",
+    "prompt": {
+      "text": "Vamos vestir para passear!"
+    },
+    "dress": {
+      "pieces": ["vestido", "meia", "sapato", "casaco"]
+    },
+    "celebrate": "Pronta para passear!"
+  },
+  {
+    "id": "dd-mercado-001",
+    "trail": "dia-a-dia",
+    "skill": "mercado",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Coloque o pão no carrinho."
+    },
+    "options": [
+      {
+        "id": "pao",
+        "image": "emoji:🍞"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      },
+      {
+        "id": "livro",
+        "image": "emoji:📕"
+      },
+      {
+        "id": "meia",
+        "image": "emoji:🧦"
+      }
+    ],
+    "answer": "pao",
+    "target": {
+      "image": "emoji:🛒",
+      "text": "carrinho"
+    },
+    "celebrate": "Pão no carrinho!"
+  },
+  {
+    "id": "dd-mercado-002",
+    "trail": "dia-a-dia",
+    "skill": "mercado",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Coloque o leite no carrinho."
+    },
+    "options": [
+      {
+        "id": "leite",
+        "image": "emoji:🥛"
+      },
+      {
+        "id": "bola",
+        "image": "emoji:⚽"
+      },
+      {
+        "id": "sapato",
+        "image": "emoji:👟"
+      },
+      {
+        "id": "lapis",
+        "image": "emoji:✏️"
+      }
+    ],
+    "answer": "leite",
+    "target": {
+      "image": "emoji:🛒",
+      "text": "carrinho"
+    },
+    "celebrate": "Leite no carrinho!"
+  },
+  {
+    "id": "dd-mercado-003",
+    "trail": "dia-a-dia",
+    "skill": "mercado",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Coloque as frutas no carrinho."
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "banana",
+        "image": "emoji:🍌"
+      },
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      },
+      {
+        "id": "meia",
+        "image": "emoji:🧦"
+      },
+      {
+        "id": "livro",
+        "image": "emoji:📕"
+      }
+    ],
+    "answer": ["maca", "banana"],
+    "target": {
+      "image": "emoji:🛒",
+      "text": "carrinho"
+    },
+    "celebrate": "Frutas no carrinho!"
+  },
+  {
+    "id": "dd-mercado-004",
+    "trail": "dia-a-dia",
+    "skill": "mercado",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Compre pão e leite."
+    },
+    "options": [
+      {
+        "id": "pao",
+        "image": "emoji:🍞"
+      },
+      {
+        "id": "leite",
+        "image": "emoji:🥛"
+      },
+      {
+        "id": "bola",
+        "image": "emoji:⚽"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      },
+      {
+        "id": "sapato",
+        "image": "emoji:👟"
+      }
+    ],
+    "answer": ["pao", "leite"],
+    "target": {
+      "image": "emoji:🛒",
+      "text": "carrinho"
+    },
+    "celebrate": "Compras feitas!"
+  },
+  {
+    "id": "dd-mercado-005",
+    "trail": "dia-a-dia",
+    "skill": "mercado",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde a gente compra comida?"
+    },
+    "options": [
+      {
+        "id": "mercado",
+        "image": "emoji:🏪",
+        "text": "mercado"
+      },
+      {
+        "id": "escola",
+        "image": "emoji:🏫",
+        "text": "escola"
+      },
+      {
+        "id": "parque",
+        "image": "emoji:🎠",
+        "text": "parque"
+      },
+      {
+        "id": "hospital",
+        "image": "emoji:🏥",
+        "text": "hospital"
+      }
+    ],
+    "answer": "mercado",
+    "celebrate": "No mercado!"
+  },
+  {
+    "id": "dd-arrumar-001",
+    "trail": "dia-a-dia",
+    "skill": "arrumar",
+    "type": "sort",
+    "prompt": {
+      "text": "Arrume o quarto!"
+    },
+    "sort": {
+      "groups": [
+        {
+          "id": "brinquedos",
+          "label": "brinquedos",
+          "image": "emoji:📦"
+        },
+        {
+          "id": "roupas",
+          "label": "roupas",
+          "image": "emoji:🧺"
+        }
+      ],
+      "items": [
+        {
+          "id": "bola",
+          "image": "emoji:⚽",
+          "text": "bola",
+          "group": "brinquedos"
+        },
+        {
+          "id": "camiseta",
+          "image": "emoji:👕",
+          "text": "camiseta",
+          "group": "roupas"
+        },
+        {
+          "id": "urso",
+          "image": "emoji:🧸",
+          "text": "ursinho",
+          "group": "brinquedos"
+        },
+        {
+          "id": "meia",
+          "image": "emoji:🧦",
+          "text": "meia",
+          "group": "roupas"
+        },
+        {
+          "id": "carro",
+          "image": "emoji:🚗",
+          "text": "carrinho",
+          "group": "brinquedos"
+        },
+        {
+          "id": "calca",
+          "image": "emoji:👖",
+          "text": "calça",
+          "group": "roupas"
+        }
+      ]
+    },
+    "celebrate": "Quarto arrumado!"
+  },
+  {
+    "id": "dd-arrumar-002",
+    "trail": "dia-a-dia",
+    "skill": "arrumar",
+    "type": "sort",
+    "prompt": {
+      "text": "Cozinha ou banheiro?"
+    },
+    "sort": {
+      "groups": [
+        {
+          "id": "cozinha",
+          "label": "cozinha",
+          "image": "emoji:🍳"
+        },
+        {
+          "id": "banheiro",
+          "label": "banheiro",
+          "image": "emoji:🛁"
+        }
+      ],
+      "items": [
+        {
+          "id": "colher",
+          "image": "emoji:🥄",
+          "text": "colher",
+          "group": "cozinha"
+        },
+        {
+          "id": "escova",
+          "image": "emoji:🪥",
+          "text": "escova",
+          "group": "banheiro"
+        },
+        {
+          "id": "prato",
+          "image": "emoji:🍽️",
+          "text": "prato",
+          "group": "cozinha"
+        },
+        {
+          "id": "sabonete",
+          "image": "emoji:🧼",
+          "text": "sabonete",
+          "group": "banheiro"
+        },
+        {
+          "id": "xicara",
+          "image": "emoji:☕",
+          "text": "xícara",
+          "group": "cozinha"
+        },
+        {
+          "id": "papel",
+          "image": "emoji:🧻",
+          "text": "papel",
+          "group": "banheiro"
+        }
+      ]
+    },
+    "celebrate": "Tudo no lugar!"
   }
 ]

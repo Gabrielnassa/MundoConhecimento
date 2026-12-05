@@ -36,10 +36,11 @@ export type { SupportLevel };
 
 /**
  * Tipos que não medem acerto: "Fale comigo" (o app não ouve a criança; o adulto
- * e a criança conferem juntos) e o jogo da memória (sempre termina em festa).
+ * e a criança conferem juntos), o jogo da memória (sempre termina em festa) e
+ * a dança (a criança imita os movimentos; o app não vê).
  * São gravados como tentativa, mas não mudam o nível nem os percentuais.
  */
-const NAO_AVALIADOS: ReadonlySet<string> = new Set<ActivityType>(['say-word', 'memory']);
+const NAO_AVALIADOS: ReadonlySet<string> = new Set<ActivityType>(['say-word', 'memory', 'dance']);
 
 export function isScored(type: string | undefined): boolean {
   return !type || !NAO_AVALIADOS.has(type);

@@ -74,9 +74,28 @@ export const FRASES = {
   memoriaPar: p('Achou o par!', 'atividades/memoria_par.mp3'),
   memoriaDiferentes: p('São diferentes! Tente outra.', 'atividades/memoria_diferentes.mp3'),
   separarQualCesta: p('Em qual cesta?', 'atividades/separar_qual_cesta.mp3'),
+
+  quebraCabecaOnde: p('Onde fica esta peça?', 'atividades/quebra_cabeca_onde.mp3'),
+  escondeOlha: p('Olha quem está aqui!', 'atividades/esconde_olha.mp3'),
+  escondeVai: p('Vai se esconder!', 'atividades/esconde_vai.mp3'),
+  escondeTrocou: p('Olha! Trocaram de lugar!', 'atividades/esconde_trocou.mp3'),
+  escondeAquiNao: p('Aqui não está. Tente outro!', 'atividades/esconde_aqui_nao.mp3'),
+  pregadorOnde: p('Onde prende este pregador?', 'atividades/pregador_onde.mp3'),
+  vestirAntes: p('Hmm, antes vem outra roupa.', 'atividades/vestir_antes.mp3'),
 } as const satisfies Record<string, Phrase>;
 
 export type PhraseKey = keyof typeof FRASES;
+
+/** Movimentos da música e dança (a criança imita o que a Bia faz). */
+export const DANCA = {
+  palmas: p('Bata palmas!', 'atividades/danca_palmas.mp3'),
+  bracos: p('Mãos para cima!', 'atividades/danca_bracos.mp3'),
+  pular: p('Pule bem alto!', 'atividades/danca_pular.mp3'),
+  girar: p('Dê uma voltinha!', 'atividades/danca_girar.mp3'),
+  pe: p('Bata o pé!', 'atividades/danca_pe.mp3'),
+  cabeca: p('Balance a cabeça!', 'atividades/danca_cabeca.mp3'),
+  barriga: p('Mexa a barriguinha!', 'atividades/danca_barriga.mp3'),
+} as const satisfies Record<string, Phrase>;
 
 /** Conquistas: só positivas, nunca se perdem (ver src/engine/achievements.ts). */
 export const CONQUISTAS = {

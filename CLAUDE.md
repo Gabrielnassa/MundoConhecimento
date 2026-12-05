@@ -36,10 +36,13 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
 - `src/content/*.json` + `schema.ts` (Zod): atividades e trilhas. Novas atividades = editar JSON.
   A trilha "Nomes das coisas" é montada em `content/nomes.ts` a partir do banco `vocabulario.json`
   (palavra/tema novo = editar o banco). Tipos: choose-image, match, word-read, count-tap, trace,
-  drag-drop, sequence, emotion, free-tap, say-word, sort, memory, body-tap.
+  drag-drop, sequence, emotion, free-tap, say-word, sort, memory, body-tap,
+  puzzle, hide, clip, scene, dance, dress. Roupas e ordem de vestir em `content/roupas.ts` (sem imports).
 - `src/engine/`: lógica pura e testada (frases sem repetir, escada de erro, sessão, adaptação).
   Sessão de vocabulário: 1–3 palavras em foco, passos por nível (`PASSOS_PALAVRA`), fecha com um jogo.
-  `say-word` e `memory` não são avaliados (`isScored`): não mudam nível nem percentuais.
+  `say-word`, `memory` e `dance` não são avaliados (`isScored`): não mudam nível nem percentuais.
+  `usePlacement` (uma peça por vez no alvo certo, com a escada de erro) serve quebra-cabeça, esconde e pregadores;
+  `useDragPiece` faz o arrastar opcional (solta sobre `[data-drop]`).
 - `src/activities/`: um componente por tipo; `ActivityRenderer` escolhe pelo `type`.
   Atividades de escolha usam o hook `useChoiceFeedback` (1º erro acolhe, 2º reduz e brilha, 3º demonstra).
 - `src/audio/voice.ts`: `voice.speak(frase | texto)` → arquivo de voz (se listado em

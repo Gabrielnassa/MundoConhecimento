@@ -1,5 +1,5 @@
 import { activitiesOfTrail, getPhase } from '@/content';
-import type { SupportLevel } from '@/content/schema';
+import { TRAIL_IDS, type SupportLevel } from '@/content/schema';
 import { migrateSettings } from '@/data/types';
 import { seeded } from '@/lib/random';
 import { newSkillProgress } from './adaptation';
@@ -72,6 +72,9 @@ describe('tipos não avaliados', () => {
   it('"Fale comigo" e memória não entram no %; os outros entram', () => {
     expect(isScored('say-word')).toBe(false);
     expect(isScored('memory')).toBe(false);
+    expect(isScored('dance')).toBe(false);
+    expect(isScored('puzzle')).toBe(true);
+    expect(isScored('hide')).toBe(true);
     expect(isScored('sort')).toBe(true);
     expect(isScored('body-tap')).toBe(true);
     expect(isScored(undefined)).toBe(true);
@@ -100,19 +103,24 @@ describe('tipos não avaliados', () => {
 describe('configurações de versões antigas', () => {
   it('trilha nova entra ligada; as desligadas pelo adulto continuam desligadas', () => {
     const s = migrateSettings('c', { trailsEnabled: ['letras', 'numeros'] });
-    expect(s.trailsEnabled).toEqual(['nomes', 'letras', 'numeros']);
+    expect(s.trailsEnabled).toEqual(['nomes', 'letras', 'numeros', 'brincar']);
     expect(s.trailsKnown).toContain('nomes');
   });
 
-  it('depois de conhecer a trilha, desligar vale', () => {
+  it('quem já tinha "Nomes das coisas" ganha "Brincadeiras" ligada', () => {
     const s = migrateSettings('c', {
       trailsEnabled: ['letras'],
       trailsKnown: ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia'],
     });
+    expect(s.trailsEnabled).toEqual(['letras', 'brincar']);
+  });
+
+  it('depois de conhecer a trilha, desligar vale', () => {
+    const s = migrateSettings('c', { trailsEnabled: ['letras'], trailsKnown: [...TRAIL_IDS] });
     expect(s.trailsEnabled).toEqual(['letras']);
   });
 
   it('criança nova: todas as trilhas', () => {
-    expect(migrateSettings('c').trailsEnabled).toHaveLength(5);
+    expect(migrateSettings('c').trailsEnabled).toEqual([...TRAIL_IDS]);
   });
 });

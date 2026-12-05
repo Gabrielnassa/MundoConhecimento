@@ -75,3 +75,19 @@ export const MEMORY_PAIRS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2,
 
 /** Esquema corporal: quantas partes ficam "tocáveis" (marcadas) por nível; 0 = todas, sem marca. */
 export const BODY_TARGETS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 0 };
+
+/** Quebra-cabeça: em quantas peças a figura é cortada. */
+export const PUZZLE_PIECES_BY_LEVEL: Record<SupportLevel, 2 | 3 | 4> = { 1: 2, 2: 2, 3: 3, 4: 4 };
+
+/** Esconde-esconde: quantos copos; no nível 4 dois copos trocam de lugar devagar (uma vez). */
+export const HIDE_COVERS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 3 };
+export const HIDE_SWAP_BY_LEVEL: Record<SupportLevel, boolean> = { 1: false, 2: false, 3: false, 4: true };
+
+/** Pregadores: quantos pares (pregador + cartão) por nível. */
+export const CLIP_PAIRS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 4 };
+
+/** Música e dança: quantos movimentos por nível. */
+export const DANCE_MOVES_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 4 };
+
+/** Vista-se: quantas peças aparecem para escolher de cada vez (0 = todas as que faltam). */
+export const DRESS_CHOICES_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 0 };

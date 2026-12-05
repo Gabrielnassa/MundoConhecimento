@@ -113,6 +113,42 @@ test.describe('Mundo do Conhecimento', () => {
     for (const t of ['match', 'choose-image', 'say-word']) expect(tipos, t).toContain(t);
   });
 
+  test('Brincar e pensar + Vista-se: cada brincadeira com alvos grandes', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.goto('/');
+    await page.getByRole('button', { name: /Sou adulto/ }).click();
+    await passGate(page);
+    await page.getByText('Sou o responsável').click();
+    await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
+    await page.fill('#apelido', 'Lia');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await page.getByRole('button', { name: /Jogar agora/ }).click();
+    await expect(page.getByTestId('trilha-brincar')).toBeVisible();
+
+    const tipos = new Set<string>();
+    const fases = ['quebra-cabeca', 'esconde', 'pregadores', 'livrinho', 'musica', 'memoria'].map(
+      (f) => `/jogar/brincar/${f}`,
+    );
+    for (const url of [...fases, '/jogar/dia-a-dia/vestir']) {
+      await page.goto(url);
+      // Duas atividades de cada fase.
+      for (let i = 0; i < 2 && !(await page.getByTestId('fim-sessao').count()); i++) {
+        await page.locator('[data-activity]').waitFor();
+        expect(await smallTargets(page), `${url}: alvos de toque < 64 px`).toEqual([]);
+        await expect(page.locator('body')).not.toContainText(/errad|incorret/i);
+        tipos.add((await solveCurrent(page)).type);
+        await page.waitForFunction(
+          () =>
+            document.querySelector('[data-testid=fim-sessao]') ||
+            document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
+          null,
+          { timeout: 20_000 },
+        );
+      }
+    }
+    for (const t of ['puzzle', 'hide', 'clip', 'scene', 'dance', 'memory', 'dress']) expect(tipos, t).toContain(t);
+  });
+
   test('sem nenhum script, fonte ou estilo de outro site', async ({ page }) => {
     await page.goto('/');
     const foreign = await page.evaluate(() =>

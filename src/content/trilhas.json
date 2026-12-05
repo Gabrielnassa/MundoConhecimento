@@ -278,6 +278,17 @@
         }
       },
       {
+        "id": "vestir",
+        "name": "Vista-se",
+        "icon": "emoji:👕",
+        "skills": ["vestir"],
+        "sticker": {
+          "id": "fig-camiseta",
+          "image": "emoji:👕",
+          "name": "Camiseta"
+        }
+      },
+      {
         "id": "higiene",
         "name": "Cuidar de mim",
         "icon": "emoji:🧼",
@@ -319,6 +330,104 @@
           "id": "fig-cofrinho",
           "image": "emoji:🐷",
           "name": "Cofrinho"
+        }
+      },
+      {
+        "id": "mercado",
+        "name": "No mercado",
+        "icon": "emoji:🛒",
+        "skills": ["mercado"],
+        "sticker": {
+          "id": "fig-carrinho-compras",
+          "image": "emoji:🛒",
+          "name": "Carrinho de compras"
+        }
+      },
+      {
+        "id": "arrumar",
+        "name": "Arrumar a casa",
+        "icon": "emoji:🧹",
+        "skills": ["arrumar"],
+        "sticker": {
+          "id": "fig-vassoura",
+          "image": "emoji:🧹",
+          "name": "Vassoura"
+        }
+      }
+    ]
+  },
+  {
+    "id": "brincar",
+    "name": "Brincar e pensar",
+    "speak": "Brincar e pensar! Vamos jogar e dançar!",
+    "mascot": "bia",
+    "color": "amarelo",
+    "icon": "emoji:🧩",
+    "phases": [
+      {
+        "id": "quebra-cabeca",
+        "name": "Quebra-cabeça",
+        "icon": "emoji:🧩",
+        "skills": ["quebra-cabeca"],
+        "sticker": {
+          "id": "fig-quebra-cabeca",
+          "image": "emoji:🧩",
+          "name": "Quebra-cabeça"
+        }
+      },
+      {
+        "id": "esconde",
+        "name": "Esconde-esconde",
+        "icon": "emoji:🙈",
+        "skills": ["esconde"],
+        "sticker": {
+          "id": "fig-macaquinho",
+          "image": "emoji:🙈",
+          "name": "Macaquinho"
+        }
+      },
+      {
+        "id": "pregadores",
+        "name": "Pregadores",
+        "icon": "pin:azul",
+        "skills": ["pregadores"],
+        "sticker": {
+          "id": "fig-pregador",
+          "image": "pin:vermelho",
+          "name": "Pregador"
+        }
+      },
+      {
+        "id": "livrinho",
+        "name": "Livrinho",
+        "icon": "emoji:📖",
+        "skills": ["livrinho"],
+        "sticker": {
+          "id": "fig-livro",
+          "image": "emoji:📚",
+          "name": "Livros"
+        }
+      },
+      {
+        "id": "musica",
+        "name": "Música e dança",
+        "icon": "emoji:🎵",
+        "skills": ["musica"],
+        "sticker": {
+          "id": "fig-tambor",
+          "image": "emoji:🥁",
+          "name": "Tambor"
+        }
+      },
+      {
+        "id": "memoria",
+        "name": "Jogo da memória",
+        "icon": "emoji:🃏",
+        "skills": ["memoria"],
+        "sticker": {
+          "id": "fig-cartas",
+          "image": "emoji:🎴",
+          "name": "Cartas"
         }
       }
     ]

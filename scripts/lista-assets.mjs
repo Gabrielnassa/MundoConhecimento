@@ -60,9 +60,10 @@ com licença clara e registrada.
 |---|---|
 | Áudios | **${done} de ${total}** com arquivo: ${human} gravados por pessoa, ${sint} com voz sintética provisória (\`docs/voz.md\`). O resto usa a voz do aparelho. |
 | Ilustrações | ${emojis.size} emojis provisórios para trocar por desenhos próprios (SVG) |
-| Mascotes (Leo, Tuca, Lila, Pingo, Nina) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
+| Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, \`src/audio/sfx.ts\`) — nenhum arquivo necessário |
 | Música de fundo | Sintetizada (\`src/audio/music.ts\`), desligada por padrão |
+| Canções da dança | Hoje só uma batida sintetizada (\`src/audio/beat.ts\`). Canções infantis **próprias**, cantadas por pessoa, ficam para a gravação (a voz sintética não canta) |
 | Fontes | Fredoka e Nunito, empacotadas via npm (@fontsource) — nada a baixar |
 
 ## Como gravar as vozes

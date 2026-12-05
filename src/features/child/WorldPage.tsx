@@ -50,7 +50,7 @@ export function WorldPage() {
           {trails.map((t, i) => (
             <motion.li
               key={t.id}
-              className="basis-[calc(50%-0.5rem)] sm:basis-[calc(33.333%-1rem)]"
+              className="min-w-0 basis-[calc(50%-0.5rem)] sm:basis-[calc(33.333%-1rem)]"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.08 * i }}

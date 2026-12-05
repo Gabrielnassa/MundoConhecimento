@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-export const TRAIL_IDS = ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia'] as const;
+export const TRAIL_IDS = ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia', 'brincar'] as const;
 export const TrailId = z.enum(TRAIL_IDS);
 export type TrailId = z.infer<typeof TrailId>;
 
@@ -23,6 +23,12 @@ export const ACTIVITY_TYPES = [
   'sort',
   'memory',
   'body-tap',
+  'puzzle',
+  'hide',
+  'clip',
+  'scene',
+  'dance',
+  'dress',
 ] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
@@ -40,7 +46,7 @@ const Texto = z
 
 const Picture = z
   .string()
-  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img|many|price):.+/, 'Imagem inválida');
+  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img|many|price|pin):.+/, 'Imagem inválida');
 
 const Prompt = z.object({
   text: Texto,
@@ -211,6 +217,101 @@ const BodyTap = z.object({
   body: z.object({ view: z.enum(['rosto', 'corpo']) }),
 });
 
+/** Quebra-cabeça: a figura cortada em 2, 3 ou 4 peças (pelo nível); uma peça por vez vai para o lugar. */
+const Puzzle = z.object({
+  type: z.literal('puzzle'),
+  ...base,
+  answer: z.string().optional(),
+  puzzle: z.object({ image: Picture, name: z.string().min(1).max(30) }),
+});
+
+/** Esconde-esconde (permanência do objeto): o objeto se esconde embaixo de um copo; onde ele está? */
+const Hide = z.object({
+  type: z.literal('hide'),
+  ...base,
+  answer: z.string().optional(),
+  hide: z.object({
+    image: Picture,
+    name: z.string().min(1).max(30),
+    cover: z.enum(['copo', 'caixa', 'balde']).default('copo'),
+  }),
+});
+
+const CorConteudo = z.enum([
+  'vermelho',
+  'azul',
+  'amarelo',
+  'verde',
+  'laranja',
+  'roxo',
+  'rosa',
+  'marrom',
+  'preto',
+  'branco',
+  'cinza',
+]);
+
+/** Pregadores: prender cada pregador no cartão que combina (cor, número ↔ quantidade, letra ↔ figura). */
+const Clip = z.object({
+  type: z.literal('clip'),
+  ...base,
+  answer: z.string().optional(),
+  clip: z.object({
+    pairs: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          /** O que aparece no cartão (ex.: `color:azul`, `dots:3`, `emoji:🐝`). */
+          card: Picture,
+          /** Cor do pregador. */
+          color: CorConteudo,
+          /** Letra ou número escrito no pregador (opcional). */
+          label: z.string().max(3).optional(),
+          /** Como a voz fala o pregador ("azul", "três", "A"). */
+          name: z.string().min(1).max(30),
+        }),
+      )
+      .min(2)
+      .max(4),
+  }),
+});
+
+export const SCENE_BACKGROUNDS = ['campo', 'casa', 'mar', 'parque', 'cozinha', 'quarto'] as const;
+
+/** Livrinho: uma página com uma cena; a voz lê a frase e pergunta "Cadê…?". */
+const Scene = z.object({
+  type: z.literal('scene'),
+  ...withOptions,
+  scene: z.object({
+    background: z.enum(SCENE_BACKGROUNDS),
+    /** Frase da página, lida antes da pergunta (frase curta). */
+    story: Texto,
+    page: z.number().int().min(1).max(20).optional(),
+  }),
+});
+
+export const DANCE_MOVES = ['palmas', 'bracos', 'pular', 'girar', 'pe', 'cabeca', 'barriga'] as const;
+export type DanceMove = (typeof DANCE_MOVES)[number];
+
+/** Música e dança: a criança imita os movimentos com batida. Não é avaliada. */
+const Dance = z.object({
+  type: z.literal('dance'),
+  ...base,
+  answer: z.string().optional(),
+  dance: z.object({ moves: z.array(z.enum(DANCE_MOVES)).min(2).max(4) }),
+});
+
+export const DRESS_PIECES = ['camiseta', 'bermuda', 'calca', 'vestido', 'meia', 'sapato', 'casaco', 'bone'] as const;
+export type DressPiece = (typeof DRESS_PIECES)[number];
+
+/** Vista-se (vida diária): vestir a criança da figura; o sapato vem depois da meia etc. */
+const Dress = z.object({
+  type: z.literal('dress'),
+  ...base,
+  answer: z.string().optional(),
+  dress: z.object({ pieces: z.array(z.enum(DRESS_PIECES)).min(2).max(5) }),
+});
+
 export const Activity = z
   .discriminatedUnion('type', [
     ChooseImage,
@@ -226,6 +327,12 @@ export const Activity = z
     Sort,
     Memory,
     BodyTap,
+    Puzzle,
+    Hide,
+    Clip,
+    Scene,
+    Dance,
+    Dress,
   ])
   .superRefine((a, ctx) => {
     if ('options' in a && a.options) {
@@ -255,6 +362,23 @@ export const Activity = z
         code: 'custom',
         message: `${a.id}: "${a.answer}" não é parte da figura ${a.body.view}`,
       });
+    }
+    if (a.type === 'clip') {
+      if (new Set(a.clip.pairs.map((c) => c.id)).size !== a.clip.pairs.length)
+        ctx.addIssue({ code: 'custom', message: `${a.id}: pregadores repetidos` });
+    }
+    if (a.type === 'dance' && new Set(a.dance.moves).size !== a.dance.moves.length) {
+      ctx.addIssue({ code: 'custom', message: `${a.id}: movimento repetido na dança` });
+    }
+    if (a.type === 'dress') {
+      const ps = a.dress.pieces;
+      if (new Set(ps).size !== ps.length)
+        ctx.addIssue({ code: 'custom', message: `${a.id}: peça de roupa repetida` });
+      const embaixo = ps.filter((x) => x === 'bermuda' || x === 'calca' || x === 'vestido');
+      if (embaixo.length > 1)
+        ctx.addIssue({ code: 'custom', message: `${a.id}: só uma peça de baixo (bermuda, calça ou vestido)` });
+      if (ps.includes('vestido') && ps.includes('camiseta'))
+        ctx.addIssue({ code: 'custom', message: `${a.id}: vestido não vai com camiseta` });
     }
     if (a.type === 'count-tap') {
       const restantes = a.count.quantity - (a.count.removed ?? 0);
@@ -295,8 +419,8 @@ export const Trail = z.object({
   name: Texto,
   /** Frase falada quando a criança toca no lugar. */
   speak: Texto,
-  mascot: z.enum(['leo', 'tuca', 'lila', 'pingo', 'nina']),
-  color: z.enum(['verde', 'lilas', 'pessego', 'azul', 'rosa']),
+  mascot: z.enum(['leo', 'tuca', 'lila', 'pingo', 'nina', 'bia']),
+  color: z.enum(['verde', 'lilas', 'pessego', 'azul', 'rosa', 'amarelo']),
   icon: Picture,
   phases: z.array(Phase).min(1),
 });

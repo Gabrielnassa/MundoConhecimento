@@ -1,0 +1,1264 @@
+[
+  {
+    "id": "br-quebra-01",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte o elefante!"
+    },
+    "puzzle": {
+      "image": "emoji:🐘",
+      "name": "elefante"
+    },
+    "celebrate": "Elefante!",
+    "celebrateAudio": "palavras/elefante.mp3"
+  },
+  {
+    "id": "br-quebra-02",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte o carro!"
+    },
+    "puzzle": {
+      "image": "emoji:🚗",
+      "name": "carro"
+    },
+    "celebrate": "Carro!",
+    "celebrateAudio": "palavras/carro.mp3"
+  },
+  {
+    "id": "br-quebra-03",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte a casa!"
+    },
+    "puzzle": {
+      "image": "emoji:🏠",
+      "name": "casa"
+    },
+    "celebrate": "Casa!",
+    "celebrateAudio": "palavras/casa.mp3"
+  },
+  {
+    "id": "br-quebra-04",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte a borboleta!"
+    },
+    "puzzle": {
+      "image": "emoji:🦋",
+      "name": "borboleta"
+    },
+    "celebrate": "Borboleta!",
+    "celebrateAudio": "palavras/borboleta.mp3"
+  },
+  {
+    "id": "br-quebra-05",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte o peixe!"
+    },
+    "puzzle": {
+      "image": "emoji:🐠",
+      "name": "peixe"
+    },
+    "celebrate": "Peixe!",
+    "celebrateAudio": "palavras/peixe.mp3"
+  },
+  {
+    "id": "br-quebra-06",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte o arco-íris!"
+    },
+    "puzzle": {
+      "image": "emoji:🌈",
+      "name": "arco-íris"
+    },
+    "celebrate": "Arco-íris!",
+    "celebrateAudio": "palavras/arco_iris.mp3"
+  },
+  {
+    "id": "br-quebra-07",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte a melancia!"
+    },
+    "puzzle": {
+      "image": "emoji:🍉",
+      "name": "melancia"
+    },
+    "celebrate": "Melancia!",
+    "celebrateAudio": "palavras/melancia.mp3"
+  },
+  {
+    "id": "br-quebra-08",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte a girafa!"
+    },
+    "puzzle": {
+      "image": "emoji:🦒",
+      "name": "girafa"
+    },
+    "celebrate": "Girafa!",
+    "celebrateAudio": "palavras/girafa.mp3"
+  },
+  {
+    "id": "br-quebra-09",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte o foguete!"
+    },
+    "puzzle": {
+      "image": "emoji:🚀",
+      "name": "foguete"
+    },
+    "celebrate": "Foguete!",
+    "celebrateAudio": "palavras/foguete.mp3"
+  },
+  {
+    "id": "br-quebra-10",
+    "trail": "brincar",
+    "skill": "quebra-cabeca",
+    "type": "puzzle",
+    "prompt": {
+      "text": "Monte a tartaruga!"
+    },
+    "puzzle": {
+      "image": "emoji:🐢",
+      "name": "tartaruga"
+    },
+    "celebrate": "Tartaruga!",
+    "celebrateAudio": "palavras/tartaruga.mp3"
+  },
+  {
+    "id": "br-esconde-01",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o gato?"
+    },
+    "hide": {
+      "image": "emoji:🐱",
+      "name": "gato",
+      "cover": "copo"
+    },
+    "celebrate": "Gato!",
+    "celebrateAudio": "palavras/gato.mp3"
+  },
+  {
+    "id": "br-esconde-02",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está a bola?"
+    },
+    "hide": {
+      "image": "emoji:⚽",
+      "name": "bola",
+      "cover": "caixa"
+    },
+    "celebrate": "Bola!",
+    "celebrateAudio": "palavras/bola.mp3"
+  },
+  {
+    "id": "br-esconde-03",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o pato?"
+    },
+    "hide": {
+      "image": "emoji:🦆",
+      "name": "pato",
+      "cover": "balde"
+    },
+    "celebrate": "Pato!",
+    "celebrateAudio": "palavras/pato.mp3"
+  },
+  {
+    "id": "br-esconde-04",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o carro?"
+    },
+    "hide": {
+      "image": "emoji:🚗",
+      "name": "carro",
+      "cover": "copo"
+    },
+    "celebrate": "Carro!",
+    "celebrateAudio": "palavras/carro.mp3"
+  },
+  {
+    "id": "br-esconde-05",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está a maçã?"
+    },
+    "hide": {
+      "image": "emoji:🍎",
+      "name": "maçã",
+      "cover": "caixa"
+    },
+    "celebrate": "Maçã!",
+    "celebrateAudio": "palavras/maca.mp3"
+  },
+  {
+    "id": "br-esconde-06",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o cachorro?"
+    },
+    "hide": {
+      "image": "emoji:🐶",
+      "name": "cachorro",
+      "cover": "balde"
+    },
+    "celebrate": "Cachorro!",
+    "celebrateAudio": "palavras/cachorro.mp3"
+  },
+  {
+    "id": "br-esconde-07",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o ursinho?"
+    },
+    "hide": {
+      "image": "emoji:🧸",
+      "name": "ursinho",
+      "cover": "copo"
+    },
+    "celebrate": "Ursinho!",
+    "celebrateAudio": "palavras/ursinho.mp3"
+  },
+  {
+    "id": "br-esconde-08",
+    "trail": "brincar",
+    "skill": "esconde",
+    "type": "hide",
+    "prompt": {
+      "text": "Onde está o peixe?"
+    },
+    "hide": {
+      "image": "emoji:🐟",
+      "name": "peixe",
+      "cover": "balde"
+    },
+    "celebrate": "Peixe!",
+    "celebrateAudio": "palavras/peixe.mp3"
+  },
+  {
+    "id": "br-pregador-cor-1",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "prompt": {
+      "text": "Prenda na cor igual.",
+      "audio": "atividades/pregador_cor.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "azul",
+          "card": "color:azul",
+          "color": "azul",
+          "name": "azul"
+        },
+        {
+          "id": "vermelho",
+          "card": "color:vermelho",
+          "color": "vermelho",
+          "name": "vermelho"
+        },
+        {
+          "id": "amarelo",
+          "card": "color:amarelo",
+          "color": "amarelo",
+          "name": "amarelo"
+        },
+        {
+          "id": "verde",
+          "card": "color:verde",
+          "color": "verde",
+          "name": "verde"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-cor-2",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "prompt": {
+      "text": "Prenda na cor igual.",
+      "audio": "atividades/pregador_cor.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "vermelho",
+          "card": "color:vermelho",
+          "color": "vermelho",
+          "name": "vermelho"
+        },
+        {
+          "id": "verde",
+          "card": "color:verde",
+          "color": "verde",
+          "name": "verde"
+        },
+        {
+          "id": "roxo",
+          "card": "color:roxo",
+          "color": "roxo",
+          "name": "roxo"
+        },
+        {
+          "id": "laranja",
+          "card": "color:laranja",
+          "color": "laranja",
+          "name": "laranja"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-cor-3",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "prompt": {
+      "text": "Prenda na cor igual.",
+      "audio": "atividades/pregador_cor.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "amarelo",
+          "card": "color:amarelo",
+          "color": "amarelo",
+          "name": "amarelo"
+        },
+        {
+          "id": "azul",
+          "card": "color:azul",
+          "color": "azul",
+          "name": "azul"
+        },
+        {
+          "id": "rosa",
+          "card": "color:rosa",
+          "color": "rosa",
+          "name": "rosa"
+        },
+        {
+          "id": "marrom",
+          "card": "color:marrom",
+          "color": "marrom",
+          "name": "marrom"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-num-1",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "minSupportLevel": 2,
+    "prompt": {
+      "text": "Conte e prenda o número.",
+      "audio": "atividades/pregador_numero.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "n1",
+          "card": "dots:1",
+          "color": "amarelo",
+          "label": "1",
+          "name": "um"
+        },
+        {
+          "id": "n2",
+          "card": "dots:2",
+          "color": "amarelo",
+          "label": "2",
+          "name": "dois"
+        },
+        {
+          "id": "n3",
+          "card": "dots:3",
+          "color": "amarelo",
+          "label": "3",
+          "name": "três"
+        },
+        {
+          "id": "n4",
+          "card": "dots:4",
+          "color": "amarelo",
+          "label": "4",
+          "name": "quatro"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-num-2",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "minSupportLevel": 2,
+    "prompt": {
+      "text": "Conte e prenda o número.",
+      "audio": "atividades/pregador_numero.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "n3",
+          "card": "dots:3",
+          "color": "amarelo",
+          "label": "3",
+          "name": "três"
+        },
+        {
+          "id": "n1",
+          "card": "dots:1",
+          "color": "amarelo",
+          "label": "1",
+          "name": "um"
+        },
+        {
+          "id": "n5",
+          "card": "dots:5",
+          "color": "amarelo",
+          "label": "5",
+          "name": "cinco"
+        },
+        {
+          "id": "n2",
+          "card": "dots:2",
+          "color": "amarelo",
+          "label": "2",
+          "name": "dois"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-letra-1",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "minSupportLevel": 2,
+    "prompt": {
+      "text": "Prenda a letra na figura.",
+      "audio": "atividades/pregador_letra.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "a",
+          "card": "emoji:🐝",
+          "color": "roxo",
+          "label": "A",
+          "name": "A de abelha"
+        },
+        {
+          "id": "b",
+          "card": "emoji:⚽",
+          "color": "roxo",
+          "label": "B",
+          "name": "B de bola"
+        },
+        {
+          "id": "c",
+          "card": "emoji:🏠",
+          "color": "roxo",
+          "label": "C",
+          "name": "C de casa"
+        },
+        {
+          "id": "d",
+          "card": "emoji:🎲",
+          "color": "roxo",
+          "label": "D",
+          "name": "D de dado"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-pregador-letra-2",
+    "trail": "brincar",
+    "skill": "pregadores",
+    "type": "clip",
+    "minSupportLevel": 2,
+    "prompt": {
+      "text": "Prenda a letra na figura.",
+      "audio": "atividades/pregador_letra.mp3"
+    },
+    "clip": {
+      "pairs": [
+        {
+          "id": "a",
+          "card": "emoji:🐝",
+          "color": "roxo",
+          "label": "A",
+          "name": "A de abelha"
+        },
+        {
+          "id": "e",
+          "card": "emoji:🐘",
+          "color": "roxo",
+          "label": "E",
+          "name": "E de elefante"
+        },
+        {
+          "id": "o",
+          "card": "emoji:🥚",
+          "color": "roxo",
+          "label": "O",
+          "name": "O de ovo"
+        },
+        {
+          "id": "u",
+          "card": "emoji:🍇",
+          "color": "roxo",
+          "label": "U",
+          "name": "U de uva"
+        }
+      ]
+    },
+    "celebrate": "Tudo preso!",
+    "celebrateAudio": "atividades/pregador_tudo_preso.mp3"
+  },
+  {
+    "id": "br-livro-01",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê a vaca?"
+    },
+    "scene": {
+      "background": "campo",
+      "story": "Na fazenda tem muitos bichos.",
+      "page": 1
+    },
+    "options": [
+      {
+        "id": "vaca",
+        "image": "emoji:🐄",
+        "text": "vaca"
+      },
+      {
+        "id": "galinha",
+        "image": "emoji:🐔",
+        "text": "galinha"
+      },
+      {
+        "id": "porco",
+        "image": "emoji:🐷",
+        "text": "porco"
+      },
+      {
+        "id": "cavalo",
+        "image": "emoji:🐴",
+        "text": "cavalo"
+      }
+    ],
+    "answer": "vaca",
+    "celebrate": "Vaca!",
+    "celebrateAudio": "palavras/vaca.mp3"
+  },
+  {
+    "id": "br-livro-02",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o ovo?"
+    },
+    "scene": {
+      "background": "campo",
+      "story": "A galinha botou um ovo.",
+      "page": 2
+    },
+    "options": [
+      {
+        "id": "ovo",
+        "image": "emoji:🥚",
+        "text": "ovo"
+      },
+      {
+        "id": "flor",
+        "image": "emoji:🌻",
+        "text": "flor"
+      },
+      {
+        "id": "galinha",
+        "image": "emoji:🐔",
+        "text": "galinha"
+      },
+      {
+        "id": "milho",
+        "image": "emoji:🌽",
+        "text": "milho"
+      }
+    ],
+    "answer": "ovo",
+    "celebrate": "Ovo!",
+    "celebrateAudio": "palavras/ovo.mp3"
+  },
+  {
+    "id": "br-livro-03",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o gato?"
+    },
+    "scene": {
+      "background": "casa",
+      "story": "O gato dorme no sofá.",
+      "page": 3
+    },
+    "options": [
+      {
+        "id": "gato",
+        "image": "emoji:🐱",
+        "text": "gato"
+      },
+      {
+        "id": "bola",
+        "image": "emoji:⚽",
+        "text": "bola"
+      },
+      {
+        "id": "sofa",
+        "image": "emoji:🛋️",
+        "text": "sofá"
+      },
+      {
+        "id": "planta",
+        "image": "emoji:🪴",
+        "text": "planta"
+      }
+    ],
+    "answer": "gato",
+    "celebrate": "Gato!",
+    "celebrateAudio": "palavras/gato.mp3"
+  },
+  {
+    "id": "br-livro-04",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o peixe?"
+    },
+    "scene": {
+      "background": "mar",
+      "story": "Na praia tem sol e mar.",
+      "page": 4
+    },
+    "options": [
+      {
+        "id": "peixe",
+        "image": "emoji:🐟",
+        "text": "peixe"
+      },
+      {
+        "id": "barco",
+        "image": "emoji:⛵",
+        "text": "barco"
+      },
+      {
+        "id": "concha",
+        "image": "emoji:🐚",
+        "text": "concha"
+      },
+      {
+        "id": "caranguejo",
+        "image": "emoji:🦀",
+        "text": "caranguejo"
+      }
+    ],
+    "answer": "peixe",
+    "celebrate": "Peixe!",
+    "celebrateAudio": "palavras/peixe.mp3"
+  },
+  {
+    "id": "br-livro-05",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê a bola?"
+    },
+    "scene": {
+      "background": "parque",
+      "story": "No parque eu brinco de bola.",
+      "page": 5
+    },
+    "options": [
+      {
+        "id": "bola",
+        "image": "emoji:⚽",
+        "text": "bola"
+      },
+      {
+        "id": "pipa",
+        "image": "emoji:🪁",
+        "text": "pipa"
+      },
+      {
+        "id": "cachorro",
+        "image": "emoji:🐶",
+        "text": "cachorro"
+      },
+      {
+        "id": "arvore",
+        "image": "emoji:🌳",
+        "text": "árvore"
+      }
+    ],
+    "answer": "bola",
+    "celebrate": "Bola!",
+    "celebrateAudio": "palavras/bola.mp3"
+  },
+  {
+    "id": "br-livro-06",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o bolo?"
+    },
+    "scene": {
+      "background": "cozinha",
+      "story": "A vovó fez um bolo.",
+      "page": 6
+    },
+    "options": [
+      {
+        "id": "bolo",
+        "image": "emoji:🎂",
+        "text": "bolo"
+      },
+      {
+        "id": "banana",
+        "image": "emoji:🍌",
+        "text": "banana"
+      },
+      {
+        "id": "leite",
+        "image": "emoji:🥛",
+        "text": "leite"
+      },
+      {
+        "id": "panela",
+        "image": "emoji:🍳",
+        "text": "panela"
+      }
+    ],
+    "answer": "bolo",
+    "celebrate": "Bolo!",
+    "celebrateAudio": "palavras/bolo.mp3"
+  },
+  {
+    "id": "br-livro-07",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o ursinho?"
+    },
+    "scene": {
+      "background": "quarto",
+      "story": "Hora de dormir com o ursinho.",
+      "page": 7
+    },
+    "options": [
+      {
+        "id": "ursinho",
+        "image": "emoji:🧸",
+        "text": "ursinho"
+      },
+      {
+        "id": "livro",
+        "image": "emoji:📕",
+        "text": "livro"
+      },
+      {
+        "id": "lua",
+        "image": "emoji:🌙",
+        "text": "lua"
+      },
+      {
+        "id": "cama",
+        "image": "emoji:🛏️",
+        "text": "cama"
+      }
+    ],
+    "answer": "ursinho",
+    "celebrate": "Ursinho!",
+    "celebrateAudio": "palavras/ursinho.mp3"
+  },
+  {
+    "id": "br-livro-08",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o barco?"
+    },
+    "scene": {
+      "background": "mar",
+      "story": "O barco passeia no mar.",
+      "page": 8
+    },
+    "options": [
+      {
+        "id": "barco",
+        "image": "emoji:⛵",
+        "text": "barco"
+      },
+      {
+        "id": "sol",
+        "image": "emoji:☀️",
+        "text": "sol"
+      },
+      {
+        "id": "peixe",
+        "image": "emoji:🐟",
+        "text": "peixe"
+      },
+      {
+        "id": "concha",
+        "image": "emoji:🐚",
+        "text": "concha"
+      }
+    ],
+    "answer": "barco",
+    "celebrate": "Barco!",
+    "celebrateAudio": "palavras/barco.mp3"
+  },
+  {
+    "id": "br-livro-09",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê o passarinho?"
+    },
+    "scene": {
+      "background": "parque",
+      "story": "O passarinho canta na árvore.",
+      "page": 9
+    },
+    "options": [
+      {
+        "id": "passarinho",
+        "image": "emoji:🐦",
+        "text": "passarinho"
+      },
+      {
+        "id": "flor",
+        "image": "emoji:🌸",
+        "text": "flor"
+      },
+      {
+        "id": "cachorro",
+        "image": "emoji:🐶",
+        "text": "cachorro"
+      },
+      {
+        "id": "arvore",
+        "image": "emoji:🌳",
+        "text": "árvore"
+      }
+    ],
+    "answer": "passarinho",
+    "celebrate": "Passarinho!",
+    "celebrateAudio": "palavras/passarinho.mp3"
+  },
+  {
+    "id": "br-livro-10",
+    "trail": "brincar",
+    "skill": "livrinho",
+    "type": "scene",
+    "prompt": {
+      "text": "Cadê a maçã?"
+    },
+    "scene": {
+      "background": "cozinha",
+      "story": "Vamos comer frutas!",
+      "page": 10
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎",
+        "text": "maçã"
+      },
+      {
+        "id": "uva",
+        "image": "emoji:🍇",
+        "text": "uva"
+      },
+      {
+        "id": "banana",
+        "image": "emoji:🍌",
+        "text": "banana"
+      },
+      {
+        "id": "melancia",
+        "image": "emoji:🍉",
+        "text": "melancia"
+      }
+    ],
+    "answer": "maca",
+    "celebrate": "Maçã!",
+    "celebrateAudio": "palavras/maca.mp3"
+  },
+  {
+    "id": "br-danca-01",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["palmas", "bracos", "pular", "girar"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-danca-02",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["pe", "palmas", "cabeca", "barriga"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-danca-03",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["bracos", "pular", "pe", "girar"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-danca-04",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["cabeca", "barriga", "palmas", "pular"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-danca-05",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["girar", "pe", "bracos", "cabeca"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-danca-06",
+    "trail": "brincar",
+    "skill": "musica",
+    "type": "dance",
+    "prompt": {
+      "text": "Dance com a Bia!",
+      "audio": "atividades/danca_comece.mp3"
+    },
+    "dance": {
+      "moves": ["barriga", "bracos", "palmas", "pe"]
+    },
+    "celebrate": "Que dança linda!",
+    "celebrateAudio": "atividades/danca_linda.mp3"
+  },
+  {
+    "id": "br-memoria-01",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "azul",
+          "image": "color:azul",
+          "text": "azul"
+        },
+        {
+          "id": "vermelho",
+          "image": "color:vermelho",
+          "text": "vermelho"
+        },
+        {
+          "id": "amarelo",
+          "image": "color:amarelo",
+          "text": "amarelo"
+        },
+        {
+          "id": "verde",
+          "image": "color:verde",
+          "text": "verde"
+        }
+      ]
+    }
+  },
+  {
+    "id": "br-memoria-02",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "circulo",
+          "image": "shape:circulo:azul",
+          "text": "círculo"
+        },
+        {
+          "id": "quadrado",
+          "image": "shape:quadrado:vermelho",
+          "text": "quadrado"
+        },
+        {
+          "id": "triangulo",
+          "image": "shape:triangulo:amarelo",
+          "text": "triângulo"
+        },
+        {
+          "id": "estrela",
+          "image": "shape:estrela:verde",
+          "text": "estrela"
+        }
+      ]
+    }
+  },
+  {
+    "id": "br-memoria-03",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "feliz",
+          "image": "face:feliz",
+          "text": "feliz"
+        },
+        {
+          "id": "triste",
+          "image": "face:triste",
+          "text": "triste"
+        },
+        {
+          "id": "bravo",
+          "image": "face:bravo",
+          "text": "bravo"
+        },
+        {
+          "id": "surpreso",
+          "image": "face:surpreso",
+          "text": "surpreso"
+        }
+      ]
+    }
+  },
+  {
+    "id": "br-memoria-04",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "cachorro",
+          "image": "emoji:🐶",
+          "text": "cachorro"
+        },
+        {
+          "id": "gato",
+          "image": "emoji:🐱",
+          "text": "gato"
+        },
+        {
+          "id": "porco",
+          "image": "emoji:🐷",
+          "text": "porco"
+        },
+        {
+          "id": "vaca",
+          "image": "emoji:🐮",
+          "text": "vaca"
+        }
+      ]
+    }
+  },
+  {
+    "id": "br-memoria-05",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "maca",
+          "image": "emoji:🍎",
+          "text": "maçã"
+        },
+        {
+          "id": "banana",
+          "image": "emoji:🍌",
+          "text": "banana"
+        },
+        {
+          "id": "uva",
+          "image": "emoji:🍇",
+          "text": "uva"
+        },
+        {
+          "id": "morango",
+          "image": "emoji:🍓",
+          "text": "morango"
+        }
+      ]
+    }
+  },
+  {
+    "id": "br-memoria-06",
+    "trail": "brincar",
+    "skill": "memoria",
+    "type": "memory",
+    "prompt": {
+      "text": "Ache os pares!",
+      "audio": "atividades/memoria_ache_pares.mp3"
+    },
+    "memory": {
+      "cards": [
+        {
+          "id": "carro",
+          "image": "emoji:🚗",
+          "text": "carro"
+        },
+        {
+          "id": "onibus",
+          "image": "emoji:🚌",
+          "text": "ônibus"
+        },
+        {
+          "id": "aviao",
+          "image": "emoji:✈️",
+          "text": "avião"
+        },
+        {
+          "id": "bicicleta",
+          "image": "emoji:🚲",
+          "text": "bicicleta"
+        }
+      ]
+    }
+  }
+]

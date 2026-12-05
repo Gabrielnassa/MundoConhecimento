@@ -3,6 +3,7 @@
  * no console) para nunca quebrar o jogo — e o teste `content.test.ts` garante
  * que nenhuma está inválida.
  */
+import brincar from './atividades/brincar.json';
 import diaADia from './atividades/dia-a-dia.json';
 import letras from './atividades/letras.json';
 import numeros from './atividades/numeros.json';
@@ -21,6 +22,7 @@ export const RAW_ACTIVITY_FILES: Record<TrailId, unknown[]> = {
   letras,
   numeros,
   'dia-a-dia': diaADia,
+  brincar,
 };
 
 function loadActivities(): Activity[] {

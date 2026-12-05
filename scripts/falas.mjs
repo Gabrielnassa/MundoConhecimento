@@ -14,6 +14,7 @@ export const read = (p) => JSON.parse(readFileSync(ROOT + p, 'utf8'));
 const phrases = await import(ROOT + 'src/audio/phrases.ts');
 const rec = await import(ROOT + 'src/audio/recordings.ts');
 const { gerarNomes } = await import(ROOT + 'src/content/nomes.ts');
+const { ROUPAS } = await import(ROOT + 'src/content/roupas.ts');
 
 /** Arquivos que existem em public/audio/ (manifest) e quais deles são voz sintética. */
 export function audioStatus() {
@@ -50,6 +51,7 @@ export function listarFalas() {
   for (const p of phrases.ERRO_1) add('Frases de acolhimento (1º erro)', p.text, p.file);
   for (const p of Object.values(phrases.FRASES))
     add('Frases do app', semNome(p.text), p.file, p.text.includes('{nome}') ? 'gravar SEM o nome' : '');
+  for (const p of Object.values(phrases.DANCA)) add('Música e dança (movimentos)', p.text, p.file);
   for (const p of Object.values(phrases.CONQUISTAS)) add('Conquistas', p.text, p.file);
   for (const p of Object.values(phrases.COLECAO)) add('Coleção e calendário', p.text, p.file);
   for (let n = 0; n <= 20; n++) {
@@ -70,8 +72,12 @@ export function listarFalas() {
     // Nomes do vocabulário (compartilhados por comemoração, "Fale comigo", memória e separar).
     const nomes = [
       a.say?.word,
+      a.puzzle?.name,
+      a.hide?.name,
       ...(a.sort?.items ?? []).map((i) => i.text),
       ...(a.memory?.cards ?? []).map((c) => c.text),
+      ...(a.clip?.pairs ?? []).map((p) => p.name),
+      ...(a.dress?.pieces ?? []).map((r) => ROUPAS[r].nome),
     ].filter(Boolean);
     if (a.celebrateAudio && a.celebrate) add('Palavras (vocabulário)', a.celebrate, a.celebrateAudio);
     for (const n of nomes) {
@@ -79,6 +85,10 @@ export function listarFalas() {
       add('Palavras (vocabulário)', w.text, w.file);
     }
     add(`Enunciados — ${a.trail}`, a.prompt.text, a.prompt.audio ?? `atividades/${a.id}.mp3`, a.id);
+    if (a.scene) {
+      const h = rec.storySpeech(a);
+      add('Livrinho (frases das páginas)', h.text, h.file, a.id);
+    }
     if (a.celebrate) {
       const c = rec.celebrateSpeech(a);
       add(`Comemorações — ${a.trail}`, c.text, c.file, a.id);

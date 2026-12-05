@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page } from '@playwright/test';
 import { gerarNomes, type Vocabulario } from '../../src/content/nomes.ts';
+import { podeVestir, type Roupa } from '../../src/content/roupas.ts';
 
 type RawActivity = {
   id: string;
@@ -9,6 +10,7 @@ type RawActivity = {
   answer?: string | string[];
   freeTap?: { taps: number };
   sort?: { items: { id: string; group: string }[] };
+  dress?: { pieces: Roupa[] };
 };
 
 const content = fileURLToPath(new URL('../../src/content/', import.meta.url));
@@ -16,7 +18,7 @@ const nomes = gerarNomes(JSON.parse(readFileSync(`${content}vocabulario.json`, '
 export const ACTIVITIES: Record<string, RawActivity> = Object.fromEntries(
   [
     ...(nomes.atividades as RawActivity[]),
-    ...['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'].flatMap(
+    ...['primeiros-passos', 'letras', 'numeros', 'dia-a-dia', 'brincar'].flatMap(
       (t) => JSON.parse(readFileSync(`${content}atividades/${t}.json`, 'utf8')) as RawActivity[],
     ),
   ].map((a) => [a.id, a]),
@@ -70,6 +72,50 @@ export async function solveCurrent(page: Page) {
       await par.nth(0).click();
       await par.nth(1).click();
     }
+    // A memória termina um instante depois do último par (a festa vem depois).
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-testid=fim-sessao]') ||
+        document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') !== 'jogando',
+    );
+  } else if (act.type === 'puzzle' || act.type === 'clip') {
+    // Uma peça (ou pregador) por vez: tocar no lugar dela.
+    const [peca, attr, alvo] =
+      act.type === 'puzzle' ? ['peca', 'data-piece', 'data-slot'] : ['pregador', 'data-pin', 'data-card'];
+    const atual = page.getByTestId(peca);
+    while (await atual.count()) {
+      const pid = await atual.first().getAttribute(attr);
+      await page.locator(`[${alvo}="${pid}"]`).click();
+      await page.waitForFunction(
+        ([sel, a, prev]) => document.querySelector(sel!)?.getAttribute(a!) !== prev,
+        [`[data-testid=${peca}]`, attr, pid],
+      );
+    }
+  } else if (act.type === 'hide') {
+    await page.waitForFunction(
+      () => document.querySelector('[data-testid=esconde]')?.getAttribute('data-fase') === 'escolha',
+      null,
+      { timeout: 15_000 },
+    );
+    await page.locator('[data-testid=objeto-escondido] ~ [data-cover]').click();
+  } else if (act.type === 'dance') {
+    const fiz = page.getByTestId('eu-fiz');
+    for (let k = 0; k < 4 && (await fiz.count()); k++) {
+      await fiz.click();
+      await page.waitForTimeout(150);
+    }
+  } else if (act.type === 'dress') {
+    const pecas = act.dress?.pieces ?? [];
+    const figura = page.getByTestId('figura-vestir');
+    for (let k = 0; k < pecas.length && (await page.locator('[data-roupa]').count()); k++) {
+      const vestidas = ((await figura.getAttribute('data-vestidas')) ?? '').split(' ').filter(Boolean) as Roupa[];
+      const vistas = (await page
+        .locator('[data-roupa]')
+        .evaluateAll((els) => els.map((e) => e.getAttribute('data-roupa')))) as Roupa[];
+      const prox = vistas.find((r) => podeVestir(r, vestidas, pecas))!;
+      await page.locator(`[data-roupa="${prox}"]`).click();
+      await page.waitForTimeout(150);
+    }
   } else if (act.type === 'body-tap') {
     await page.locator(`[data-part="${act.answer}"]`).first().click();
   } else if (act.type === 'free-tap') {
@@ -104,16 +150,21 @@ export async function playSession(page: Page) {
   await expect(page.getByTestId('fim-sessao')).toBeVisible();
 }
 
-/** Botões visíveis menores que o mínimo da área da criança (64 px). */
+/**
+ * Botões visíveis menores que o mínimo da área da criança (64 px).
+ * Mede a caixa do layout (offsetWidth/Height), sem as animações de transform
+ * (ex.: a carta da memória girando fica fininha por um instante).
+ */
 export async function smallTargets(page: Page) {
   return page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('button, [role=button], a')]
       .filter((b) => b.offsetParent !== null && !b.closest('[aria-hidden=true]'))
       .map((b) => ({
         name: b.getAttribute('aria-label') ?? b.textContent?.trim() ?? '',
-        r: b.getBoundingClientRect(),
+        w: b.offsetWidth,
+        h: b.offsetHeight,
       }))
-      .filter(({ r }) => r.width > 0 && Math.min(r.width, r.height) < 64)
-      .map(({ name, r }) => `${name} (${Math.round(r.width)}×${Math.round(r.height)})`),
+      .filter(({ w, h }) => w > 0 && Math.min(w, h) < 64)
+      .map(({ name, w, h }) => `${name} (${w}×${h})`),
   );
 }

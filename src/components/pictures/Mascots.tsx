@@ -5,8 +5,9 @@
  *  - Lila, a coruja: Letras e palavras.
  *  - Pingo, o polvo: Números (8 braços para contar!).
  *  - Nina, a gatinha: Meu dia a dia.
+ *  - Bia, a abelha: Brincar e pensar (sempre zumbindo e dançando).
  */
-export type MascotId = 'leo' | 'tuca' | 'lila' | 'pingo' | 'nina';
+export type MascotId = 'leo' | 'tuca' | 'lila' | 'pingo' | 'nina' | 'bia';
 export type MascotMood = 'feliz' | 'hmm' | 'festa' | 'dormindo';
 
 const INK = '#1F2A44';
@@ -311,6 +312,37 @@ function Nina({ mood }: { mood: MascotMood }) {
   );
 }
 
+/** Faixa horizontal dentro de um círculo (listras da abelha), como polígono. */
+function faixa(cx: number, cy: number, r: number, y1: number, y2: number) {
+  const meia = (y: number) => Math.sqrt(Math.max(0, r * r - (y - cy) * (y - cy)));
+  const ys = Array.from({ length: 9 }, (_, i) => y1 + ((y2 - y1) * i) / 8);
+  const esq = ys.map((y) => `${(cx - meia(y)).toFixed(1)} ${y.toFixed(1)}`);
+  const dir = [...ys].reverse().map((y) => `${(cx + meia(y)).toFixed(1)} ${y.toFixed(1)}`);
+  return `M${[...esq, ...dir].join(' L')} Z`;
+}
+
+function Bia({ mood }: { mood: MascotMood }) {
+  return (
+    <>
+      {/* asas */}
+      <ellipse cx="52" cy="62" rx="34" ry="24" fill="#DCEEFB" stroke={INK} strokeWidth={4} transform="rotate(-25 52 62)" />
+      <ellipse cx="148" cy="62" rx="34" ry="24" fill="#DCEEFB" stroke={INK} strokeWidth={4} transform="rotate(25 148 62)" />
+      {/* antenas */}
+      <path d="M84 50 Q76 24 62 18 M116 50 Q124 24 138 18" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <circle cx="60" cy="17" r="8" fill="#5B3A29" stroke={INK} strokeWidth={3} />
+      <circle cx="140" cy="17" r="8" fill="#5B3A29" stroke={INK} strokeWidth={3} />
+      {/* corpo redondo com listras */}
+      <circle cx="100" cy="112" r="70" fill="#FFD23F" />
+      <path d={faixa(100, 112, 70, 138, 154)} fill="#5B3A29" />
+      <path d={faixa(100, 112, 70, 166, 178)} fill="#5B3A29" />
+      <circle cx="100" cy="112" r="70" fill="none" stroke={INK} strokeWidth={4} />
+      <circle cx="64" cy="112" r="9" fill="#F59BA0" opacity={0.75} />
+      <circle cx="136" cy="112" r="9" fill="#F59BA0" opacity={0.75} />
+      <Face cx={100} ey={90} dx={24} my={116} mood={mood} />
+    </>
+  );
+}
+
 export function MascotSvg({ id, mood = 'feliz' }: { id: string; mood?: MascotMood }) {
   const body = (() => {
     switch (id as MascotId) {
@@ -322,6 +354,8 @@ export function MascotSvg({ id, mood = 'feliz' }: { id: string; mood?: MascotMoo
         return <Pingo mood={mood} />;
       case 'nina':
         return <Nina mood={mood} />;
+      case 'bia':
+        return <Bia mood={mood} />;
       default:
         return <Leo mood={mood} />;
     }

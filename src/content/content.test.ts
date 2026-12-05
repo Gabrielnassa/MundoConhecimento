@@ -1,6 +1,7 @@
 import { BODY_NAMES, BODY_REGIONS, BODY_VIEWBOX, larguraMinima, menorArea } from '@/activities/bodyParts';
 import { strokesFor } from '@/activities/trace/glyphs';
-import { Activity, ACTIVITY_TYPES, BODY_PARTS, TRAIL_IDS } from './schema';
+import { Activity, ACTIVITY_TYPES, BODY_PARTS, DRESS_PIECES, TRAIL_IDS } from './schema';
+import { podeVestir, ROUPAS, type Roupa } from './roupas';
 import { ACTIVITIES, RAW_ACTIVITY_FILES, TRAILS, activitiesOfTrail } from './index';
 import vocabulario from './vocabulario.json';
 
@@ -38,6 +39,27 @@ describe('conteúdo', () => {
   it('usa todos os tipos de atividade', () => {
     const types = new Set(ACTIVITIES.map((a) => a.type));
     for (const t of ACTIVITY_TYPES) expect(types.has(t), t).toBe(true);
+  });
+
+  it('roupas do Vista-se: catálogo igual ao esquema e sempre dá para vestir tudo', () => {
+    expect(Object.keys(ROUPAS).sort()).toEqual([...DRESS_PIECES].sort());
+    for (const a of ACTIVITIES) {
+      if (a.type !== 'dress') continue;
+      const pecas = a.dress.pieces as Roupa[];
+      const vestidas: Roupa[] = [];
+      while (vestidas.length < pecas.length) {
+        const prox = pecas.find((p) => !vestidas.includes(p) && podeVestir(p, vestidas, pecas));
+        expect(prox, `${a.id}: nenhuma peça pode ser vestida`).toBeDefined();
+        vestidas.push(prox!);
+      }
+    }
+  });
+
+  it('livrinho: frase da página curta (até 8 palavras)', () => {
+    for (const a of ACTIVITIES) {
+      if (a.type !== 'scene') continue;
+      expect(a.scene.story.split(/\s+/).length, a.id).toBeLessThanOrEqual(8);
+    }
   });
 
   it('nenhum texto da criança contém palavras proibidas', () => {

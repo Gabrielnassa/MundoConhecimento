@@ -43,3 +43,9 @@ export const nameSpeech = (word: string): Spoken => ({
   text: `${word.charAt(0).toUpperCase()}${word.slice(1)}!`,
   file: `palavras/${slug(word)}.mp3`,
 });
+
+/** Frase da página do livrinho, lida antes da pergunta. */
+export const storySpeech = (a: { id: string; scene: { story: string } }): Spoken => ({
+  text: a.scene.story,
+  file: `atividades/${a.id}_historia.mp3`,
+});
