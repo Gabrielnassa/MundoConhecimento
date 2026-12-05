@@ -228,8 +228,8 @@ function PalavrasCard({ nome, resumo }: { nome: string; resumo: ParentSummary })
                 <span className="block text-lg font-extrabold">{p.texto}</span>
                 <span className="text-sm text-tinta-suave">
                   {silabasDoTexto(p.texto)
-                    .map((w) => w.silabas.join(' · '))
-                    .join('  ')}
+                    .flatMap((w) => w.silabas)
+                    .join(' · ')}
                   {p.vezes > 1 && ` · ${p.vezes} vezes`}
                 </span>
               </li>

@@ -58,7 +58,7 @@ export function WhoPlaysPage() {
             <Mascot id="leo" className="h-48 w-48" />
             <h1 className="text-[1.6em] font-semibold">Oi! Chame um adulto para começar.</h1>
             <p className="max-w-md font-sans text-lg text-tinta-suave">
-              O adulto cria o perfil da criança na área do adulto. Leva menos de 1 minuto.
+              O adulto cria o perfil da criança na área dos pais. Leva menos de 1 minuto.
             </p>
             <button
               type="button"
