@@ -32,12 +32,19 @@ export function SoundActivity({ activity, planned, onSolved, setReplay }: Activi
 
   return (
     <ActivityFrame text={activity.prompt.text}>
-      <div className="flex w-full flex-col items-center gap-3" data-testid="som-comprido" data-feito={feito || undefined}>
+      <div
+        className="flex w-full flex-col items-center gap-3"
+        data-testid="som-comprido"
+        data-feito={feito || undefined}
+      >
         <div className="flex items-center gap-4">
           <div className="borda-crianca flex h-[clamp(4.5rem,13dvh,7rem)] w-[clamp(4.5rem,13dvh,7rem)] items-center justify-center rounded-[1.5rem] bg-cartao p-2">
             <Picture src={activity.prompt.image} className="h-full w-full" />
           </div>
-          <span className="font-titulo text-[2.4em] leading-none font-semibold tracking-wider text-azul" aria-hidden="true">
+          <span
+            className="font-titulo text-[2.4em] leading-none font-semibold tracking-wider text-azul"
+            aria-hidden="true"
+          >
             {text}
           </span>
         </div>

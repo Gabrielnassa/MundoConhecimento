@@ -11,9 +11,7 @@
         "id": "boca-esperta",
         "name": "Boca esperta",
         "icon": "emoji:😛",
-        "skills": [
-          "boca"
-        ],
+        "skills": ["boca"],
         "sticker": {
           "id": "fig-beijinho",
           "image": "emoji:😘",
@@ -24,9 +22,7 @@
         "id": "soprar",
         "name": "Soprar",
         "icon": "emoji:🕯️",
-        "skills": [
-          "sopro"
-        ],
+        "skills": ["sopro"],
         "sticker": {
           "id": "fig-bolo",
           "image": "emoji:🎂",
@@ -37,9 +33,7 @@
         "id": "sons-compridos",
         "name": "Sons compridos",
         "icon": "emoji:🐝",
-        "skills": [
-          "sons"
-        ],
+        "skills": ["sons"],
         "sticker": {
           "id": "fig-foguetinho",
           "image": "emoji:🚀",
@@ -50,9 +44,7 @@
         "id": "silabas",
         "name": "Sílabas",
         "icon": "emoji:🐸",
-        "skills": [
-          "silabas"
-        ],
+        "skills": ["silabas"],
         "sticker": {
           "id": "fig-sapinho",
           "image": "emoji:🐸",
@@ -63,9 +55,7 @@
         "id": "palavras",
         "name": "Palavras",
         "icon": "emoji:💬",
-        "skills": [
-          "palavras"
-        ],
+        "skills": ["palavras"],
         "sticker": {
           "id": "fig-papagaio",
           "image": "emoji:🦜",
@@ -76,9 +66,7 @@
         "id": "frases",
         "name": "Frases",
         "icon": "emoji:📣",
-        "skills": [
-          "frases"
-        ],
+        "skills": ["frases"],
         "sticker": {
           "id": "fig-megafone",
           "image": "emoji:📣",
@@ -108,9 +96,7 @@
         "id": "toque-magico",
         "name": "Toque mágico",
         "icon": "emoji:✨",
-        "skills": [
-          "toque-livre"
-        ],
+        "skills": ["toque-livre"],
         "sticker": {
           "id": "fig-bolhas",
           "image": "emoji:🫧",
@@ -121,9 +107,7 @@
         "id": "cores",
         "name": "Cores",
         "icon": "emoji:🎨",
-        "skills": [
-          "cores"
-        ],
+        "skills": ["cores"],
         "sticker": {
           "id": "fig-arco-iris",
           "image": "emoji:🌈",
@@ -134,9 +118,7 @@
         "id": "formas",
         "name": "Formas",
         "icon": "shape:triangulo:amarelo",
-        "skills": [
-          "formas"
-        ],
+        "skills": ["formas"],
         "sticker": {
           "id": "fig-pipa",
           "image": "emoji:🪁",
@@ -147,9 +129,7 @@
         "id": "igual",
         "name": "Igual e diferente",
         "icon": "emoji:🧦",
-        "skills": [
-          "igual"
-        ],
+        "skills": ["igual"],
         "sticker": {
           "id": "fig-meias",
           "image": "emoji:🧦",
@@ -160,9 +140,7 @@
         "id": "tamanho",
         "name": "Grande e pequeno",
         "icon": "emoji:🐘",
-        "skills": [
-          "tamanho"
-        ],
+        "skills": ["tamanho"],
         "sticker": {
           "id": "fig-elefante",
           "image": "emoji:🐘",
@@ -173,9 +151,7 @@
         "id": "emocoes",
         "name": "Emoções",
         "icon": "face:feliz",
-        "skills": [
-          "emocoes"
-        ],
+        "skills": ["emocoes"],
         "sticker": {
           "id": "fig-coracao",
           "image": "emoji:💛",
@@ -196,9 +172,7 @@
         "id": "vogais",
         "name": "Vogais",
         "icon": "text:A",
-        "skills": [
-          "vogais"
-        ],
+        "skills": ["vogais"],
         "sticker": {
           "id": "fig-abelha",
           "image": "emoji:🐝",
@@ -209,9 +183,7 @@
         "id": "tracar-vogais",
         "name": "Traçar vogais",
         "icon": "emoji:✏️",
-        "skills": [
-          "tracar-vogais"
-        ],
+        "skills": ["tracar-vogais"],
         "sticker": {
           "id": "fig-lapis",
           "image": "emoji:✏️",
@@ -222,9 +194,7 @@
         "id": "palavras-casa",
         "name": "Palavras de casa",
         "icon": "emoji:🏠",
-        "skills": [
-          "palavras-casa"
-        ],
+        "skills": ["palavras-casa"],
         "sticker": {
           "id": "fig-casa",
           "image": "emoji:🏡",
@@ -235,9 +205,7 @@
         "id": "palavras-coisas",
         "name": "Bichos e coisas",
         "icon": "emoji:🐱",
-        "skills": [
-          "palavras-coisas"
-        ],
+        "skills": ["palavras-coisas"],
         "sticker": {
           "id": "fig-gato",
           "image": "emoji:🐈",
@@ -248,9 +216,7 @@
         "id": "primeira-letra",
         "name": "Primeira letra",
         "icon": "text:B",
-        "skills": [
-          "primeira-letra"
-        ],
+        "skills": ["primeira-letra"],
         "sticker": {
           "id": "fig-bola",
           "image": "emoji:⚽",
@@ -261,9 +227,7 @@
         "id": "tracar-letras",
         "name": "Traçar letras",
         "icon": "emoji:🖍️",
-        "skills": [
-          "tracar-consoantes"
-        ],
+        "skills": ["tracar-consoantes"],
         "sticker": {
           "id": "fig-foguete",
           "image": "emoji:🚀",
@@ -284,9 +248,7 @@
         "id": "contar-5",
         "name": "Contar até 5",
         "icon": "dots:3",
-        "skills": [
-          "contar-ate-5"
-        ],
+        "skills": ["contar-ate-5"],
         "sticker": {
           "id": "fig-polvo",
           "image": "emoji:🐙",
@@ -297,9 +259,7 @@
         "id": "quantidade",
         "name": "Quantidade e número",
         "icon": "text:3",
-        "skills": [
-          "quantidade-numero"
-        ],
+        "skills": ["quantidade-numero"],
         "sticker": {
           "id": "fig-dado",
           "image": "emoji:🎲",
@@ -310,9 +270,7 @@
         "id": "tracar-numeros",
         "name": "Traçar números",
         "icon": "text:7",
-        "skills": [
-          "tracar-numeros"
-        ],
+        "skills": ["tracar-numeros"],
         "sticker": {
           "id": "fig-giz",
           "image": "emoji:🖍️",
@@ -323,9 +281,7 @@
         "id": "contar-10",
         "name": "Contar até 10",
         "icon": "dots:8",
-        "skills": [
-          "contar-ate-10"
-        ],
+        "skills": ["contar-ate-10"],
         "sticker": {
           "id": "fig-peixe",
           "image": "emoji:🐠",
@@ -336,9 +292,7 @@
         "id": "mais-menos",
         "name": "Mais e menos",
         "icon": "emoji:🍪",
-        "skills": [
-          "mais-menos"
-        ],
+        "skills": ["mais-menos"],
         "sticker": {
           "id": "fig-biscoito",
           "image": "emoji:🍪",
@@ -349,9 +303,7 @@
         "id": "somar",
         "name": "Juntar",
         "icon": "text:+",
-        "skills": [
-          "somar-ate-10"
-        ],
+        "skills": ["somar-ate-10"],
         "sticker": {
           "id": "fig-balao",
           "image": "emoji:🎈",
@@ -362,9 +314,7 @@
         "id": "tirar",
         "name": "Tirar",
         "icon": "text:−",
-        "skills": [
-          "subtrair-ate-5"
-        ],
+        "skills": ["subtrair-ate-5"],
         "sticker": {
           "id": "fig-passaro",
           "image": "emoji:🐦",
@@ -385,9 +335,7 @@
         "id": "rotina",
         "name": "Minha rotina",
         "icon": "emoji:🪥",
-        "skills": [
-          "rotina"
-        ],
+        "skills": ["rotina"],
         "sticker": {
           "id": "fig-sol",
           "image": "emoji:☀️",
@@ -398,9 +346,7 @@
         "id": "corpo",
         "name": "Meu corpo",
         "icon": "emoji:🖐️",
-        "skills": [
-          "partes-corpo"
-        ],
+        "skills": ["partes-corpo"],
         "sticker": {
           "id": "fig-mao",
           "image": "emoji:🖐️",
@@ -411,9 +357,7 @@
         "id": "vestir",
         "name": "Vista-se",
         "icon": "emoji:👕",
-        "skills": [
-          "vestir"
-        ],
+        "skills": ["vestir"],
         "sticker": {
           "id": "fig-camiseta",
           "image": "emoji:👕",
@@ -424,9 +368,7 @@
         "id": "higiene",
         "name": "Cuidar de mim",
         "icon": "emoji:🧼",
-        "skills": [
-          "higiene"
-        ],
+        "skills": ["higiene"],
         "sticker": {
           "id": "fig-banho",
           "image": "emoji:🛁",
@@ -437,9 +379,7 @@
         "id": "alimentos",
         "name": "Comidas",
         "icon": "emoji:🍎",
-        "skills": [
-          "alimentos"
-        ],
+        "skills": ["alimentos"],
         "sticker": {
           "id": "fig-melancia",
           "image": "emoji:🍉",
@@ -450,9 +390,7 @@
         "id": "tempo",
         "name": "Dia e noite",
         "icon": "emoji:🌙",
-        "skills": [
-          "tempo"
-        ],
+        "skills": ["tempo"],
         "sticker": {
           "id": "fig-lua",
           "image": "emoji:🌙",
@@ -463,9 +401,7 @@
         "id": "dinheiro",
         "name": "Dinheiro",
         "icon": "money:moeda-1",
-        "skills": [
-          "dinheiro"
-        ],
+        "skills": ["dinheiro"],
         "sticker": {
           "id": "fig-cofrinho",
           "image": "emoji:🐷",
@@ -476,9 +412,7 @@
         "id": "mercado",
         "name": "No mercado",
         "icon": "emoji:🛒",
-        "skills": [
-          "mercado"
-        ],
+        "skills": ["mercado"],
         "sticker": {
           "id": "fig-carrinho-compras",
           "image": "emoji:🛒",
@@ -489,9 +423,7 @@
         "id": "arrumar",
         "name": "Arrumar a casa",
         "icon": "emoji:🧹",
-        "skills": [
-          "arrumar"
-        ],
+        "skills": ["arrumar"],
         "sticker": {
           "id": "fig-vassoura",
           "image": "emoji:🧹",
@@ -512,9 +444,7 @@
         "id": "quebra-cabeca",
         "name": "Quebra-cabeça",
         "icon": "emoji:🧩",
-        "skills": [
-          "quebra-cabeca"
-        ],
+        "skills": ["quebra-cabeca"],
         "sticker": {
           "id": "fig-quebra-cabeca",
           "image": "emoji:🧩",
@@ -525,9 +455,7 @@
         "id": "esconde",
         "name": "Esconde-esconde",
         "icon": "emoji:🙈",
-        "skills": [
-          "esconde"
-        ],
+        "skills": ["esconde"],
         "sticker": {
           "id": "fig-macaquinho",
           "image": "emoji:🙈",
@@ -538,9 +466,7 @@
         "id": "pregadores",
         "name": "Pregadores",
         "icon": "icon:pregadores",
-        "skills": [
-          "pregadores"
-        ],
+        "skills": ["pregadores"],
         "sticker": {
           "id": "fig-pregador",
           "image": "pin:vermelho",
@@ -551,9 +477,7 @@
         "id": "livrinho",
         "name": "Livrinho",
         "icon": "emoji:📖",
-        "skills": [
-          "livrinho"
-        ],
+        "skills": ["livrinho"],
         "sticker": {
           "id": "fig-livro",
           "image": "emoji:📚",
@@ -564,9 +488,7 @@
         "id": "musica",
         "name": "Música e dança",
         "icon": "emoji:🎵",
-        "skills": [
-          "musica"
-        ],
+        "skills": ["musica"],
         "sticker": {
           "id": "fig-tambor",
           "image": "emoji:🥁",
@@ -577,9 +499,7 @@
         "id": "memoria",
         "name": "Jogo da memória",
         "icon": "icon:memoria",
-        "skills": [
-          "memoria"
-        ],
+        "skills": ["memoria"],
         "sticker": {
           "id": "fig-cartas",
           "image": "icon:memoria",

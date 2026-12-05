@@ -376,7 +376,13 @@ function Biju({ mood }: { mood: MascotMood }) {
   return (
     <>
       {/* rabo */}
-      <path d="M88 168 L76 198 L98 186 Z" fill="#1F6FB2" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path
+        d="M88 168 L76 198 L98 186 Z"
+        fill="#1F6FB2"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
       <path
         d="M104 168 L112 200 L124 182 Z"
         fill="#E5484D"
@@ -416,7 +422,11 @@ function Biju({ mood }: { mood: MascotMood }) {
       <circle cx="124" cy="84" r="20" fill="#fff" stroke={INK} strokeWidth={3} />
       {/* bico curvo */}
       <path
-        d={bicoAberto ? 'M86 100 Q100 90 114 100 Q114 112 100 116 Q90 110 86 100 Z' : 'M86 100 Q100 90 114 100 Q116 118 100 126 Q92 116 86 100 Z'}
+        d={
+          bicoAberto
+            ? 'M86 100 Q100 90 114 100 Q114 112 100 116 Q90 110 86 100 Z'
+            : 'M86 100 Q100 90 114 100 Q116 118 100 126 Q92 116 86 100 Z'
+        }
         fill="#F5A623"
         stroke={INK}
         strokeWidth={3.5}

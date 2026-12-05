@@ -75,7 +75,9 @@ export function speechBySkill(trials: SpeechReportTrial[]): SpeechStepRow[] {
   const niveis = speechLevels(falar);
   return ETAPAS_FALA.flatMap((e) => {
     const ts =
-      e.id === 'fale-agora' ? trials.filter((t) => t.kind === 'fale-agora') : falar.filter((t) => t.skill === e.id);
+      e.id === 'fale-agora'
+        ? trials.filter((t) => t.kind === 'fale-agora')
+        : falar.filter((t) => t.skill === e.id);
     if (!ts.length) return [];
     const medidos = ts.map((t) => t.longestMs).filter((x): x is number => x !== null);
     return [

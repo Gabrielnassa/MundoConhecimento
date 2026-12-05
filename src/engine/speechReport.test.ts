@@ -80,6 +80,8 @@ describe('evolução da fala', () => {
     expect(csv.linhasFala).toBe(1);
     const [head, row] = csv.fala.trim().split('\r\n');
     expect(head).toContain('percebido_por');
-    expect(row).toBe('C-AB12,4-5,S001,2026-03-01,falar,sons,fa-som-a,sound,2,aaa,a,microfone,1,1500,1200,1400,1,');
+    expect(row).toBe(
+      'C-AB12,4-5,S001,2026-03-01,falar,sons,fa-som-a,sound,2,aaa,a,microfone,1,1500,1200,1400,1,',
+    );
   });
 });

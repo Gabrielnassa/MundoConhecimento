@@ -61,7 +61,12 @@ function Vela({ progress, level, done }: ToyProps) {
           transform={`translate(150 86) skewX(${-level * 30}) scale(${k}) translate(-150 -86)`}
           style={{ transition: 'transform 120ms linear' }}
         >
-          <path d="M150 24 Q176 58 163 78 Q150 92 137 78 Q124 58 150 24 Z" fill="#FFB703" {...s} strokeWidth={3} />
+          <path
+            d="M150 24 Q176 58 163 78 Q150 92 137 78 Q124 58 150 24 Z"
+            fill="#FFB703"
+            {...s}
+            strokeWidth={3}
+          />
           <path d="M150 50 Q162 66 156 78 Q150 84 144 78 Q138 66 150 50 Z" fill="#FB8500" />
         </g>
       )}
@@ -182,7 +187,13 @@ function Pena({ progress, level }: ToyProps) {
   const y = 150 - progress * 118;
   return (
     <g>
-      <path d="M110 190 Q150 178 190 190" stroke="#C9B8FF" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path
+        d="M110 190 Q150 178 190 190"
+        stroke="#C9B8FF"
+        strokeWidth={6}
+        fill="none"
+        strokeLinecap="round"
+      />
       <g
         transform={`translate(150 ${y}) rotate(${-25 + level * 30})`}
         style={{ transition: 'transform 160ms linear' }}
@@ -211,10 +222,7 @@ function Balao({ progress, done }: ToyProps) {
         strokeWidth={3}
         strokeDasharray="8 8"
       />
-      <g
-        transform={`translate(0 ${done ? -40 : 0})`}
-        style={{ transition: 'transform 600ms ease-out' }}
-      >
+      <g transform={`translate(0 ${done ? -40 : 0})`} style={{ transition: 'transform 600ms ease-out' }}>
         <path d={`M150 ${190 - 44 * k} Q140 176 150 200`} stroke={INK} strokeWidth={3} fill="none" />
         <g
           transform={`translate(150 190) scale(${k}) translate(-150 -190)`}
@@ -236,7 +244,10 @@ function Carro({ progress, level }: ToyProps) {
     <g>
       <path d="M276 160 L276 92" stroke={INK} strokeWidth={4} />
       <path d="M276 94 L300 94 L300 116 L276 116 Z" fill="#fff" {...s} strokeWidth={3} />
-      <path d="M276 94 h8 v7 h-8 Z M292 94 h8 v7 h-8 Z M284 101 h8 v8 h-8 Z M276 109 h8 v7 h-8 Z M292 109 h8 v7 h-8 Z" fill={INK} />
+      <path
+        d="M276 94 h8 v7 h-8 Z M292 94 h8 v7 h-8 Z M284 101 h8 v8 h-8 Z M276 109 h8 v7 h-8 Z M292 109 h8 v7 h-8 Z"
+        fill={INK}
+      />
       <rect x="0" y="160" width="300" height="34" fill="#9AA0A6" {...s} />
       <path d="M10 177 L290 177" stroke="#fff" strokeWidth={4} strokeDasharray="18 14" />
       <g transform={`translate(${x} ${118 - level * 3})`} style={{ transition: 'transform 140ms linear' }}>
@@ -263,9 +274,7 @@ function Foguete({ progress, level, done }: ToyProps) {
       />
       <path d="M150 196 L150 60" stroke={INK} strokeOpacity={0.25} strokeWidth={4} strokeDasharray="6 10" />
       <g transform={`translate(150 ${y})`} style={{ transition: 'transform 140ms linear' }}>
-        {(level > 0.05 || done) && (
-          <path d="M-10 52 Q0 84 10 52 Z" fill="#FB8500" {...s} strokeWidth={3} />
-        )}
+        {(level > 0.05 || done) && <path d="M-10 52 Q0 84 10 52 Z" fill="#FB8500" {...s} strokeWidth={3} />}
         <path d="M-18 36 L-30 54 L-14 50 Z M18 36 L30 54 L14 50 Z" fill="#E0352B" {...s} strokeWidth={3} />
         <path d="M0 -20 Q20 0 18 50 L-18 50 Q-20 0 0 -20 Z" fill="#fff" {...s} />
         <circle cx="0" cy="12" r="8" fill="#7CC4F2" {...s} strokeWidth={3} />

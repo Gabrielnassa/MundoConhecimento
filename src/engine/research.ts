@@ -227,7 +227,14 @@ export function buildResearchCsv(input: {
       ];
     }),
   );
-  return { sessoes, tentativas, fala, criancas: kids.size, linhas: attempts.length, linhasFala: falas.length };
+  return {
+    sessoes,
+    tentativas,
+    fala,
+    criancas: kids.size,
+    linhas: attempts.length,
+    linhasFala: falas.length,
+  };
 }
 
 export function buildSusCsv(rows: ResearchSus[]): string {

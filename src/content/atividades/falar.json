@@ -9,10 +9,7 @@
       "image": "emoji:😘"
     },
     "mouth": {
-      "moves": [
-        "beijo",
-        "sorriso"
-      ]
+      "moves": ["beijo", "sorriso"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -26,10 +23,7 @@
       "image": "emoji:😁"
     },
     "mouth": {
-      "moves": [
-        "sorriso",
-        "beijo"
-      ]
+      "moves": ["sorriso", "beijo"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -43,10 +37,7 @@
       "image": "emoji:😛"
     },
     "mouth": {
-      "moves": [
-        "lingua-fora",
-        "lingua-cima"
-      ]
+      "moves": ["lingua-fora", "lingua-cima"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -60,10 +51,7 @@
       "image": "emoji:👅"
     },
     "mouth": {
-      "moves": [
-        "lingua-lados",
-        "lingua-fora"
-      ]
+      "moves": ["lingua-lados", "lingua-fora"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -77,10 +65,7 @@
       "image": "emoji:🐡"
     },
     "mouth": {
-      "moves": [
-        "bochecha",
-        "beijo"
-      ]
+      "moves": ["bochecha", "beijo"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -94,10 +79,7 @@
       "image": "emoji:🐴"
     },
     "mouth": {
-      "moves": [
-        "estalo",
-        "boca-aberta"
-      ]
+      "moves": ["estalo", "boca-aberta"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -111,11 +93,7 @@
       "image": "emoji:🦁"
     },
     "mouth": {
-      "moves": [
-        "boca-aberta",
-        "sorriso",
-        "beijo"
-      ]
+      "moves": ["boca-aberta", "sorriso", "beijo"]
     },
     "celebrate": "Que boca esperta!"
   },
@@ -198,9 +176,7 @@
       "toy": "balao",
       "accept": "som"
     },
-    "phonemes": [
-      "a"
-    ],
+    "phonemes": ["a"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -217,9 +193,7 @@
       "toy": "carro",
       "accept": "som"
     },
-    "phonemes": [
-      "o"
-    ],
+    "phonemes": ["o"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -236,9 +210,7 @@
       "toy": "foguete",
       "accept": "som"
     },
-    "phonemes": [
-      "u"
-    ],
+    "phonemes": ["u"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -255,9 +227,7 @@
       "toy": "balao",
       "accept": "som"
     },
-    "phonemes": [
-      "i"
-    ],
+    "phonemes": ["i"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -274,9 +244,7 @@
       "toy": "carro",
       "accept": "som"
     },
-    "phonemes": [
-      "e"
-    ],
+    "phonemes": ["e"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -293,9 +261,7 @@
       "toy": "balao",
       "accept": "som"
     },
-    "phonemes": [
-      "m"
-    ],
+    "phonemes": ["m"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -312,9 +278,7 @@
       "toy": "foguete",
       "accept": "som"
     },
-    "phonemes": [
-      "z"
-    ],
+    "phonemes": ["z"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -331,9 +295,7 @@
       "toy": "carro",
       "accept": "som"
     },
-    "phonemes": [
-      "s"
-    ],
+    "phonemes": ["s"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -350,9 +312,7 @@
       "toy": "balao",
       "accept": "som"
     },
-    "phonemes": [
-      "f"
-    ],
+    "phonemes": ["f"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -369,9 +329,7 @@
       "toy": "foguete",
       "accept": "som"
     },
-    "phonemes": [
-      "v"
-    ],
+    "phonemes": ["v"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -388,9 +346,7 @@
       "toy": "carro",
       "accept": "som"
     },
-    "phonemes": [
-      "x"
-    ],
+    "phonemes": ["x"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -407,9 +363,7 @@
       "toy": "foguete",
       "accept": "som"
     },
-    "phonemes": [
-      "r"
-    ],
+    "phonemes": ["r"],
     "celebrate": "Que som comprido!"
   },
   {
@@ -424,9 +378,7 @@
       "syllable": "pa",
       "image": "emoji:🦆"
     },
-    "phonemes": [
-      "p"
-    ],
+    "phonemes": ["p"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -441,9 +393,7 @@
       "syllable": "ba",
       "image": "emoji:🍌"
     },
-    "phonemes": [
-      "b"
-    ],
+    "phonemes": ["b"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -458,9 +408,7 @@
       "syllable": "ma",
       "image": "emoji:🍎"
     },
-    "phonemes": [
-      "m"
-    ],
+    "phonemes": ["m"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -475,9 +423,7 @@
       "syllable": "mu",
       "image": "emoji:🐮"
     },
-    "phonemes": [
-      "m"
-    ],
+    "phonemes": ["m"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -492,9 +438,7 @@
       "syllable": "piu",
       "image": "emoji:🐤"
     },
-    "phonemes": [
-      "p"
-    ],
+    "phonemes": ["p"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -509,9 +453,7 @@
       "syllable": "bo",
       "image": "emoji:⚽"
     },
-    "phonemes": [
-      "b"
-    ],
+    "phonemes": ["b"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -526,9 +468,7 @@
       "syllable": "to",
       "image": "emoji:🍅"
     },
-    "phonemes": [
-      "t"
-    ],
+    "phonemes": ["t"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -543,9 +483,7 @@
       "syllable": "da",
       "image": "emoji:🎲"
     },
-    "phonemes": [
-      "d"
-    ],
+    "phonemes": ["d"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -560,9 +498,7 @@
       "syllable": "na",
       "image": "emoji:👃"
     },
-    "phonemes": [
-      "n"
-    ],
+    "phonemes": ["n"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -577,9 +513,7 @@
       "syllable": "ca",
       "image": "emoji:🏠"
     },
-    "phonemes": [
-      "k"
-    ],
+    "phonemes": ["k"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -594,9 +528,7 @@
       "syllable": "ga",
       "image": "emoji:🐱"
     },
-    "phonemes": [
-      "g"
-    ],
+    "phonemes": ["g"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -611,9 +543,7 @@
       "syllable": "fa",
       "image": "emoji:🧚"
     },
-    "phonemes": [
-      "f"
-    ],
+    "phonemes": ["f"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -628,9 +558,7 @@
       "syllable": "va",
       "image": "emoji:🐄"
     },
-    "phonemes": [
-      "v"
-    ],
+    "phonemes": ["v"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -645,9 +573,7 @@
       "syllable": "la",
       "image": "emoji:🍊"
     },
-    "phonemes": [
-      "l"
-    ],
+    "phonemes": ["l"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -662,9 +588,7 @@
       "syllable": "sa",
       "image": "emoji:🐸"
     },
-    "phonemes": [
-      "s"
-    ],
+    "phonemes": ["s"],
     "celebrate": "O sapo pulou!"
   },
   {
@@ -678,13 +602,9 @@
     },
     "say": {
       "word": "oi",
-      "syllables": [
-        "oi"
-      ]
+      "syllables": ["oi"]
     },
-    "phonemes": [
-      "o"
-    ]
+    "phonemes": ["o"]
   },
   {
     "trail": "falar",
@@ -697,13 +617,9 @@
     },
     "say": {
       "word": "tchau",
-      "syllables": [
-        "tchau"
-      ]
+      "syllables": ["tchau"]
     },
-    "phonemes": [
-      "x"
-    ]
+    "phonemes": ["x"]
   },
   {
     "trail": "falar",
@@ -716,13 +632,9 @@
     },
     "say": {
       "word": "mais",
-      "syllables": [
-        "mais"
-      ]
+      "syllables": ["mais"]
     },
-    "phonemes": [
-      "m"
-    ]
+    "phonemes": ["m"]
   },
   {
     "trail": "falar",
@@ -735,14 +647,9 @@
     },
     "say": {
       "word": "quero",
-      "syllables": [
-        "que",
-        "ro"
-      ]
+      "syllables": ["que", "ro"]
     },
-    "phonemes": [
-      "k"
-    ]
+    "phonemes": ["k"]
   },
   {
     "trail": "falar",
@@ -755,13 +662,9 @@
     },
     "say": {
       "word": "dá",
-      "syllables": [
-        "dá"
-      ]
+      "syllables": ["dá"]
     },
-    "phonemes": [
-      "d"
-    ]
+    "phonemes": ["d"]
   },
   {
     "trail": "falar",
@@ -774,16 +677,9 @@
     },
     "say": {
       "word": "acabou",
-      "syllables": [
-        "a",
-        "ca",
-        "bou"
-      ]
+      "syllables": ["a", "ca", "bou"]
     },
-    "phonemes": [
-      "a",
-      "k"
-    ]
+    "phonemes": ["a", "k"]
   },
   {
     "trail": "falar",
@@ -796,13 +692,9 @@
     },
     "say": {
       "word": "sim",
-      "syllables": [
-        "sim"
-      ]
+      "syllables": ["sim"]
     },
-    "phonemes": [
-      "s"
-    ]
+    "phonemes": ["s"]
   },
   {
     "trail": "falar",
@@ -815,13 +707,9 @@
     },
     "say": {
       "word": "não",
-      "syllables": [
-        "não"
-      ]
+      "syllables": ["não"]
     },
-    "phonemes": [
-      "n"
-    ]
+    "phonemes": ["n"]
   },
   {
     "trail": "falar",
@@ -834,15 +722,9 @@
     },
     "say": {
       "word": "água",
-      "syllables": [
-        "á",
-        "gua"
-      ]
+      "syllables": ["á", "gua"]
     },
-    "phonemes": [
-      "a",
-      "g"
-    ]
+    "phonemes": ["a", "g"]
   },
   {
     "trail": "falar",
@@ -855,14 +737,9 @@
     },
     "say": {
       "word": "mamãe",
-      "syllables": [
-        "ma",
-        "mãe"
-      ]
+      "syllables": ["ma", "mãe"]
     },
-    "phonemes": [
-      "m"
-    ]
+    "phonemes": ["m"]
   },
   {
     "trail": "falar",
@@ -875,14 +752,9 @@
     },
     "say": {
       "word": "papai",
-      "syllables": [
-        "pa",
-        "pai"
-      ]
+      "syllables": ["pa", "pai"]
     },
-    "phonemes": [
-      "p"
-    ]
+    "phonemes": ["p"]
   },
   {
     "trail": "falar",
@@ -895,15 +767,9 @@
     },
     "say": {
       "word": "bola",
-      "syllables": [
-        "bo",
-        "la"
-      ]
+      "syllables": ["bo", "la"]
     },
-    "phonemes": [
-      "b",
-      "l"
-    ]
+    "phonemes": ["b", "l"]
   },
   {
     "trail": "falar",
@@ -916,13 +782,9 @@
     },
     "say": {
       "word": "pão",
-      "syllables": [
-        "pão"
-      ]
+      "syllables": ["pão"]
     },
-    "phonemes": [
-      "p"
-    ]
+    "phonemes": ["p"]
   },
   {
     "trail": "falar",
@@ -935,15 +797,9 @@
     },
     "say": {
       "word": "leite",
-      "syllables": [
-        "lei",
-        "te"
-      ]
+      "syllables": ["lei", "te"]
     },
-    "phonemes": [
-      "l",
-      "t"
-    ]
+    "phonemes": ["l", "t"]
   },
   {
     "trail": "falar",
@@ -956,14 +812,9 @@
     },
     "say": {
       "word": "vovó",
-      "syllables": [
-        "vo",
-        "vó"
-      ]
+      "syllables": ["vo", "vó"]
     },
-    "phonemes": [
-      "v"
-    ]
+    "phonemes": ["v"]
   },
   {
     "trail": "falar",
@@ -985,10 +836,7 @@
         }
       ]
     },
-    "phonemes": [
-      "k",
-      "a"
-    ]
+    "phonemes": ["k", "a"]
   },
   {
     "trail": "falar",
@@ -1010,10 +858,7 @@
         }
       ]
     },
-    "phonemes": [
-      "m",
-      "b"
-    ]
+    "phonemes": ["m", "b"]
   },
   {
     "trail": "falar",
@@ -1035,9 +880,7 @@
         }
       ]
     },
-    "phonemes": [
-      "m"
-    ]
+    "phonemes": ["m"]
   },
   {
     "trail": "falar",
@@ -1059,10 +902,7 @@
         }
       ]
     },
-    "phonemes": [
-      "x",
-      "p"
-    ]
+    "phonemes": ["x", "p"]
   },
   {
     "trail": "falar",
@@ -1087,10 +927,7 @@
         }
       ]
     },
-    "phonemes": [
-      "d",
-      "k"
-    ],
+    "phonemes": ["d", "k"],
     "minSupportLevel": 3
   },
   {
@@ -1116,10 +953,7 @@
         }
       ]
     },
-    "phonemes": [
-      "a",
-      "l"
-    ],
+    "phonemes": ["a", "l"],
     "minSupportLevel": 3
   },
   {
@@ -1145,10 +979,7 @@
         }
       ]
     },
-    "phonemes": [
-      "g",
-      "d"
-    ],
+    "phonemes": ["g", "d"],
     "minSupportLevel": 3
   },
   {
@@ -1175,10 +1006,7 @@
         }
       ]
     },
-    "phonemes": [
-      "k",
-      "m"
-    ],
+    "phonemes": ["k", "m"],
     "minSupportLevel": 3
   },
   {
@@ -1201,10 +1029,7 @@
         }
       ]
     },
-    "phonemes": [
-      "k",
-      "p"
-    ]
+    "phonemes": ["k", "p"]
   },
   {
     "trail": "falar",
@@ -1229,10 +1054,7 @@
         }
       ]
     },
-    "phonemes": [
-      "k",
-      "b"
-    ],
+    "phonemes": ["k", "b"],
     "minSupportLevel": 3
   }
 ]

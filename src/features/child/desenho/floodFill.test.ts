@@ -12,7 +12,9 @@ function folha() {
   }
   return { d, w, h };
 }
-const cor = (d: Uint8ClampedArray, x: number, y: number) => [...d.slice((y * 10 + x) * 4, (y * 10 + x) * 4 + 3)];
+const cor = (d: Uint8ClampedArray, x: number, y: number) => [
+  ...d.slice((y * 10 + x) * 4, (y * 10 + x) * 4 + 3),
+];
 
 describe('balde de tinta', () => {
   it('pinta só o lado tocado, sem passar da linha', () => {

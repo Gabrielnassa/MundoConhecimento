@@ -47,5 +47,9 @@ export function useSustainListen({
 }
 
 function metrics(t: SustainTracker): Partial<SpeechMetrics> {
-  return { soundMs: Math.round(t.totalMs), longestMs: Math.round(t.longestMs), voicedMs: Math.round(t.voicedMs) };
+  return {
+    soundMs: Math.round(t.totalMs),
+    longestMs: Math.round(t.longestMs),
+    voicedMs: Math.round(t.voicedMs),
+  };
 }

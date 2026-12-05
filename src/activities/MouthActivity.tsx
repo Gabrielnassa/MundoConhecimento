@@ -29,7 +29,14 @@ export function MouthActivity({ activity, planned, onSolved, setReplay }: Activi
   const ultimo = i >= moves.length - 1;
 
   const intro = useMemo(() => [promptPhrase(activity), BOCA[moves[0]!]], [activity, moves]);
-  const turn = useSpeechTurn({ activity, onSolved, setReplay, intro, target: moves.join('+'), doneDelayMs: 600 });
+  const turn = useSpeechTurn({
+    activity,
+    onSolved,
+    setReplay,
+    intro,
+    target: moves.join('+'),
+    doneDelayMs: 600,
+  });
 
   // Movimentos seguintes: fala o nome e o "Ouvir de novo" repete o atual.
   useEffect(() => {

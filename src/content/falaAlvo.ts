@@ -42,18 +42,15 @@ export function alvoFala(a: ActLike): AlvoFala | null {
   else if (/^(?:o|a|os|as)\s+\S+$/iu.test(texto) && !/^a\s+de$/iu.test(texto))
     texto = texto.replace(/^\S+\s+/u, '');
   if (!texto || texto.split(/\s+/).length > 3) return null;
-  const certa =
-    typeof a.answer === 'string' ? a.options?.find((o) => o.id === a.answer)?.image : undefined;
-  const imagem = certa ?? a.trace?.image ?? a.count?.image ?? a.puzzle?.image ?? a.hide?.image ?? a.prompt.image;
+  const certa = typeof a.answer === 'string' ? a.options?.find((o) => o.id === a.answer)?.image : undefined;
+  const imagem =
+    certa ?? a.trace?.image ?? a.count?.image ?? a.puzzle?.image ?? a.hide?.image ?? a.prompt.image;
   return imagem ? { texto, imagem } : { texto };
 }
 
 /** Primeiro som da palavra, nos ids de `sons.ts` (para o relatório da fono). */
 export function fonemaInicial(palavra: string): string | null {
-  const w = palavra
-    .trim()
-    .toLowerCase()
-    .replace(/^h/, '');
+  const w = palavra.trim().toLowerCase().replace(/^h/, '');
   if (!w) return null;
   const duas = w.slice(0, 2);
   if (duas === 'ch') return 'x';

@@ -32,7 +32,8 @@ export function floodFill(
     const py = pilha.pop()!;
     let px = pilha.pop()!;
     // Anda para a esquerda até a borda da área.
-    while (px >= 0 && !visto[py * width + px] && parecido(data, (py * width + px) * 4, alvo, tolerancia)) px--;
+    while (px >= 0 && !visto[py * width + px] && parecido(data, (py * width + px) * 4, alvo, tolerancia))
+      px--;
     px++;
     let cima = false;
     let baixo = false;

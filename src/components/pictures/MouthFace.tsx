@@ -36,7 +36,13 @@ export function MouthFace({ pose, lado = 'esquerda' }: { pose: MouthPose; lado?:
         strokeLinejoin="round"
       />
       {/* olhos e sobrancelhas */}
-      <path d="M60 78 Q72 70 84 78 M116 78 Q128 70 140 78" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path
+        d="M60 78 Q72 70 84 78 M116 78 Q128 70 140 78"
+        stroke={INK}
+        strokeWidth={4}
+        fill="none"
+        strokeLinecap="round"
+      />
       <circle cx="72" cy="96" r="9" fill={INK} />
       <circle cx="128" cy="96" r="9" fill={INK} />
       <circle cx="75" cy="93" r="3" fill="#fff" />
@@ -88,7 +94,9 @@ function Boca({ pose, lado }: { pose: MouthPose; lado: 'esquerda' | 'direita' })
       );
     case 'lingua-lados': {
       const d =
-        lado === 'esquerda' ? 'M84 146 Q62 140 54 152 Q60 164 84 152 Z' : 'M116 146 Q138 140 146 152 Q140 164 116 152 Z';
+        lado === 'esquerda'
+          ? 'M84 146 Q62 140 54 152 Q60 164 84 152 Z'
+          : 'M116 146 Q138 140 146 152 Q140 164 116 152 Z';
       return (
         <g data-pose="lingua-lados">
           <ellipse cx="100" cy="148" rx="22" ry="11" fill={BOCA} {...s} />
@@ -99,7 +107,13 @@ function Boca({ pose, lado }: { pose: MouthPose; lado: 'esquerda' | 'direita' })
     case 'bochecha':
       return (
         <g data-pose="bochecha">
-          <path d="M88 146 Q100 140 112 146" stroke={LABIO} strokeWidth={7} fill="none" strokeLinecap="round" />
+          <path
+            d="M88 146 Q100 140 112 146"
+            stroke={LABIO}
+            strokeWidth={7}
+            fill="none"
+            strokeLinecap="round"
+          />
         </g>
       );
     case 'estalo':
