@@ -1,6 +1,8 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router';
 import { ChildLayout } from './features/child/ChildLayout';
+import { CollectionPage } from './features/child/CollectionPage';
+import { PlayDaysPage } from './features/child/PlayDaysPage';
 import { SessionPage } from './features/child/SessionPage';
 import { TrailMapPage } from './features/child/TrailMapPage';
 import { WhoPlaysPage } from './features/child/WhoPlaysPage';
@@ -28,6 +30,8 @@ export const router = createBrowserRouter([
       { path: '/mundo', element: <WorldPage /> },
       { path: '/trilha/:trailId', element: <TrailMapPage /> },
       { path: '/jogar/:trailId/:phaseId', element: <SessionPage /> },
+      { path: '/colecao', element: <CollectionPage /> },
+      { path: '/dias', element: <PlayDaysPage /> },
     ],
   },
   {

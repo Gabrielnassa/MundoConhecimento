@@ -73,6 +73,29 @@ export const FRASES = {
 
 export type PhraseKey = keyof typeof FRASES;
 
+/** Conquistas: só positivas, nunca se perdem (ver src/engine/achievements.ts). */
+export const CONQUISTAS = {
+  primeiraEstrela: p('Primeira estrela!', 'conquistas/primeira_estrela.mp3'),
+  primeiraFigurinha: p('Primeira figurinha!', 'conquistas/primeira_figurinha.mp3'),
+  cincoSessoes: p('Brincou até o fim 5 vezes!', 'conquistas/cinco_sessoes.mp3'),
+  primeiroTracado: p('Primeiro traçado!', 'conquistas/primeiro_tracado.mp3'),
+  contouAte10: p('Contou até 10!', 'conquistas/contou_ate_10.mp3'),
+  dezPalavras: p('Leu 10 palavras!', 'conquistas/dez_palavras.mp3'),
+  trilhaCompleta: p('Completou uma trilha inteira!', 'conquistas/trilha_completa.mp3'),
+  dezDias: p('Brincou em 10 dias!', 'conquistas/dez_dias.mp3'),
+  cemEstrelas: p('100 estrelas!', 'conquistas/cem_estrelas.mp3'),
+  novaConquista: p('Conquista nova!', 'conquistas/nova_conquista.mp3'),
+} as const satisfies Record<string, Phrase>;
+
+/** Frases da coleção e do calendário. */
+export const COLECAO = {
+  brinqueParaGanhar: p('Brinque para ganhar mais!', 'colecao/brinque_para_ganhar.mp3'),
+  voceBrincouEm: p('Você brincou em', 'colecao/voce_brincou_em.mp3'),
+  dias: p('dias!', 'colecao/dias.mp3'),
+  umDia: p('Você brincou 1 dia!', 'colecao/um_dia.mp3'),
+  minhasEstrelas: p('Minhas estrelas!', 'colecao/minhas_estrelas.mp3'),
+} as const satisfies Record<string, Phrase>;
+
 /** Números falados ao contar (cada toque fala o próximo número). */
 export const NUMEROS_FALADOS = [
   'zero',

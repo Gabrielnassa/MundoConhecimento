@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { ActivityRenderer } from '@/activities/ActivityRenderer';
 import { promptPhrase } from '@/activities/prompt';
-import { FRASES } from '@/audio/phrases';
+import { CONQUISTAS, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
 import { voice } from '@/audio/voice';
 import { BigButton } from '@/components/child/BigButton';
@@ -11,6 +11,7 @@ import { Mascot } from '@/components/child/Mascot';
 import { ProgressFruits } from '@/components/child/ProgressFruits';
 import { TopBar } from '@/components/child/TopBar';
 import { activitiesOfTrail, getPhase, getTrail } from '@/content';
+import { takeNewAchievements } from '@/data/achievements';
 import { abandonSession, finishSession, recordAttempt, startSession } from '@/data/gameplay';
 import { repo } from '@/data/repo';
 import { isStreakCelebration, nextSuccessPhrase } from '@/engine/feedback';
@@ -85,10 +86,18 @@ export function SessionPage() {
     const s = useSessionStore.getState();
     if (!s.session || !phase) return;
     const { newSticker } = await finishSession(s.session, phase);
-    useSessionStore.getState().finish(newSticker);
+    const fresh = await takeNewAchievements(s.session.childId);
+    useSessionStore.getState().finish(
+      newSticker,
+      fresh.map((a) => a.id),
+    );
     sfx.play('fanfarra');
     soltarConfete('grande', reduced);
-    await voice.sequence(newSticker ? [FRASES.fimSessao, FRASES.ganhouFigurinha] : [FRASES.fimSessao]);
+    await voice.sequence([
+      FRASES.fimSessao,
+      ...(newSticker ? [FRASES.ganhouFigurinha] : []),
+      ...(fresh.length ? [CONQUISTAS.novaConquista, ...fresh.map((a) => a.speak)] : []),
+    ]);
   }, [phase, reduced]);
 
   const goNext = useCallback(() => {
@@ -154,6 +163,7 @@ export function SessionPage() {
       <SessionEnd
         stars={st.planned.length}
         sticker={st.newSticker ? phase.sticker : null}
+        achievements={st.achievements}
         mascot={trail.mascot}
         onPlayMore={() => {
           voice.stop();
