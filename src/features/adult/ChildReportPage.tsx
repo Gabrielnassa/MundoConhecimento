@@ -63,7 +63,7 @@ export function ChildReportPage() {
     <main className="mx-auto flex max-w-4xl flex-col gap-5 p-4 sm:p-6" data-testid="relatorio">
       <div className="flex flex-wrap items-center gap-4">
         <Avatar id={child.avatar} className="h-16 w-16" />
-        <div className="flex-1">
+        <div className="min-w-48 flex-1">
           <h1 className="text-2xl font-extrabold">Evolução de {child.nickname}</h1>
           <p className="text-base text-tinta-suave">{FAIXAS[child.ageBand]}</p>
         </div>
@@ -76,7 +76,6 @@ export function ChildReportPage() {
         <Button
           onClick={async () => {
             useApp.getState().selectChild(child, await repo.getSettings(child.id));
-            useApp.getState().lockAdult();
             navigate('/mundo');
           }}
         >

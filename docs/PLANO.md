@@ -21,6 +21,13 @@ Também traz as sugestões pedidas na seção 14 (nome, mascotes e paleta).
 | Testes                | Vitest + Testing Library (motor, adaptação, componentes), Playwright (fluxo completo)     | Pedido do SPEC.                                                                                                                                                                   |
 | Rastreamento          | **Nenhum**                                                                                | Sem Pixel, Analytics ou SDK de anúncios (LGPD art. 14 + ECA Digital). Teste E2E verifica.                                                                                         |
 
+### Desvios do SPEC
+
+| SPEC                                                    | Agora                                                | Por quê                                                                                                                               |
+| ------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Portão parental (segurar 3 s + conta) na área do adulto | Área dos pais livre, botão pequeno "👪 Para os pais" | Pedido do usuário ("deixe o app livre"). No iPhone o segurar ainda falhava às vezes. Proteção do aparelho: Acesso Guiado / Fixar app. |
+| "Eu falei!" depois do modelo de fala                    | Bolinhas por sílaba: a criança fala e toca cada uma  | Pedido do usuário; segmentação em sílabas e imitação têm evidência na SD (`docs/pesquisa-atividades.md`).                             |
+
 ## 2. Pastas
 
 ```
@@ -37,7 +44,7 @@ src/
   store/            Zustand (criança atual, sessão)
   features/
     child/          telas da criança
-    adult/          telas do adulto (portão parental, painéis, pesquisa)
+    adult/          área dos pais (relatório, painéis, fala, pesquisa)
 supabase/migrations SQL do banco com RLS
 docs/               plano, adaptação, métricas, privacidade
 tests/e2e/          Playwright

@@ -26,19 +26,6 @@ export const ACTIVITIES: Record<string, RawActivity> = Object.fromEntries(
 
 const FALA_TIPOS = new Set(['say-word', 'mouth', 'blow', 'sound', 'syllables', 'phrase']);
 
-/** Portão parental: segurar 3 s + conta fácil. */
-export async function passGate(page: Page) {
-  const hold = page.getByRole('button', { name: 'Segure por 3 segundos' });
-  await hold.hover();
-  await page.mouse.down();
-  await page.waitForTimeout(3300);
-  await page.mouse.up();
-  const q = await page.locator('label[for=conta]').innerText();
-  const [a, b] = (q.match(/\d+/g) ?? []).map(Number);
-  await page.fill('#conta', String((a ?? 0) + (b ?? 0)));
-  await page.getByRole('button', { name: 'Entrar' }).click();
-}
-
 /** Resolve a atividade atual tocando na resposta (ou contando antes). */
 export async function solveCurrent(page: Page) {
   const el = page.locator('[data-activity]');
@@ -51,10 +38,22 @@ export async function solveCurrent(page: Page) {
     for (let k = 0; k < n; k++) await objs.nth(k).click({ force: true });
   }
   if (FALA_TIPOS.has(act.type)) {
-    // "Eu fiz!" / "Eu falei!" (boca: um toque por movimento; sapo: um por pulo).
-    // O microfone (se ligado) pode terminar antes: o botão some.
-    const fiz = page.locator('[data-testid=eu-fiz], [data-testid=eu-falei]');
-    for (let k = 0; k < 8 && (await fiz.count()); k++) {
+    // "Eu fiz!" (boca: um toque por movimento; sapo: um por pulo) ou, nas
+    // palavras e frases, uma bolinha por sílaba / uma figura por palavra.
+    // O microfone (se ligado) pode terminar antes: os botões somem.
+    const fiz = page.locator(
+      '[data-testid=eu-fiz], [data-bolinha]:not([data-acesa]):enabled, [data-palavra-frase]:not([data-acesa]):enabled',
+    );
+    await page
+      .waitForFunction(
+        () =>
+          document.querySelector('[data-testid=eu-fiz]') ||
+          document.querySelector('[data-bolinha]:enabled, [data-palavra-frase]:enabled'),
+        null,
+        { timeout: 10_000 },
+      )
+      .catch(() => {});
+    for (let k = 0; k < 12 && (await fiz.count()); k++) {
       await fiz
         .first()
         .click({ timeout: 2000 })
@@ -155,10 +154,9 @@ export async function solveCurrent(page: Page) {
   return act;
 }
 
-
 /**
  * Depois do acerto: espera a próxima atividade (ou o fim). Se vier o
- * "Agora fale!", toca em "Eu falei!" (ou em "Depois", com `pular`).
+ * "Agora fale!", toca nas bolinhas das sílabas (ou em "Depois", com `pular`).
  * Devolve se o "Agora fale!" apareceu.
  */
 export async function afterSolve(page: Page, { pular = false } = {}) {
@@ -176,10 +174,23 @@ export async function afterSolve(page: Page, { pular = false } = {}) {
   const apareceu = (await fale.count()) > 0;
   if (apareceu) {
     // Com o microfone ligado, ele pode perceber a fala e fechar sozinho antes do toque.
-    await fale
-      .getByTestId(pular ? 'fale-depois' : 'eu-falei')
-      .click({ timeout: 5000 })
-      .catch(() => {});
+    if (pular)
+      await fale
+        .getByTestId('fale-depois')
+        .click({ timeout: 5000 })
+        .catch(() => {});
+    else {
+      const bolinha = fale.locator('[data-bolinha]:not([data-acesa]):enabled');
+      await bolinha
+        .first()
+        .waitFor({ timeout: 8000 })
+        .catch(() => {});
+      for (let k = 0; k < 10 && (await bolinha.count()); k++)
+        await bolinha
+          .first()
+          .click({ timeout: 2000 })
+          .catch(() => {});
+    }
     await fale.waitFor({ state: 'detached', timeout: 15_000 });
     await pronto();
   }

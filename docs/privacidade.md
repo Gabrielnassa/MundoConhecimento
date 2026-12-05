@@ -35,8 +35,10 @@ rastreamento.
 - **Zero terceiros:** sem anúncios, sem Meta Pixel, sem Google Analytics, sem
   SDKs de propaganda, sem fontes ou scripts de CDN (fontes vêm do npm,
   empacotadas no app).
-- **Portão parental:** a área do adulto exige segurar 3 s e resolver uma conta;
-  expira em 15 min sem uso.
+- **Área dos pais livre:** a pedido do usuário, não há mais portão (segurar 3 s
+  - conta). O botão "👪 Para os pais" é pequeno e fica no canto; dentro, nada é
+    apagado sem confirmação. Quem quiser proteger o aparelho usa o bloqueio do
+    próprio sistema (Acesso Guiado no iPhone, Fixar app no Android).
 - **Consentimento antes de tudo:** o termo em linguagem simples aparece antes
   do primeiro cadastro. A pesquisa é um aceite **separado e opcional**.
 - **Minimização:** só apelido, avatar e faixa de idade.

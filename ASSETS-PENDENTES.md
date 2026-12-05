@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **915 de 1345** com arquivo: 0 gravados por pessoa, 915 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **915 de 1347** com arquivo: 0 gravados por pessoa, 915 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -104,7 +104,7 @@ com licença clara e registrada.
 | 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
 | 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
-## Fala (exercícios de fala) (10/10)
+## Fala (exercícios de fala) (10/12)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -114,6 +114,8 @@ com licença clara e registrada.
 | 🤖 | Agora fale comigo! | `fala/agora_fale.mp3` |  |
 | 🤖 | Eu fiz! | `fala/eu_fiz.mp3` |  |
 | 🤖 | Eu falei! | `fala/eu_falei.mp3` |  |
+| ⏳ | Fale e toque as bolinhas! | `fala/fale_toque.mp3` |  |
+| ⏳ | Fale e toque cada figura! | `fala/fale_toque_figuras.mp3` |  |
 | 🤖 | Depois | `fala/depois.mp3` |  |
 | 🤖 | Conseguiu | `fala/conseguiu.mp3` |  |
 | 🤖 | Com ajuda | `fala/com_ajuda.mp3` |  |

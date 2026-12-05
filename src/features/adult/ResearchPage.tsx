@@ -71,8 +71,9 @@ function ExportCard() {
       ) : (
         <>
           <CardDescription>
-            {data.criancas} criança(s), {data.linhas} atividade(s) e {data.linhasFala} tentativa(s) de fala. Sem apelido e sem e-mail: cada criança
-            vira um código (ex.: C-7F3K) com a faixa de idade. Perfis de demonstração ficam de fora.
+            {data.criancas} criança(s), {data.linhas} atividade(s) e {data.linhasFala} tentativa(s) de fala.
+            Sem apelido e sem e-mail: cada criança vira um código (ex.: C-7F3K) com a faixa de idade. Perfis
+            de demonstração ficam de fora.
           </CardDescription>
           <div className="flex flex-wrap gap-3">
             <Button onClick={() => baixar(`tentativas-${hoje}.csv`, data.tentativas)} disabled={!data.linhas}>

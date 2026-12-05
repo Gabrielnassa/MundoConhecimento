@@ -96,6 +96,9 @@ export const FALA = {
   agoraFale: p('Agora fale comigo!', 'fala/agora_fale.mp3'),
   euFiz: p('Eu fiz!', 'fala/eu_fiz.mp3'),
   euFalei: p('Eu falei!', 'fala/eu_falei.mp3'),
+  /** Vez da criança: fala tocando uma bolinha por sílaba (ou uma figura por palavra). */
+  faleToque: p('Fale e toque as bolinhas!', 'fala/fale_toque.mp3'),
+  faleToquePalavras: p('Fale e toque cada figura!', 'fala/fale_toque_figuras.mp3'),
   pular: p('Depois', 'fala/depois.mp3'),
   conseguiu: p('Conseguiu', 'fala/conseguiu.mp3'),
   comAjuda: p('Com ajuda', 'fala/com_ajuda.mp3'),

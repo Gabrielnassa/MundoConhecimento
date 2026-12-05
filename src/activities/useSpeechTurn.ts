@@ -24,6 +24,8 @@ type Params = {
   target: string;
   /** Tempo para o brinquedo comemorar antes de seguir. */
   doneDelayMs?: number;
+  /** O que o app diz ao passar a vez (padrão: "Sua vez!"). */
+  vez?: SpeakInput;
 };
 
 /**
@@ -35,7 +37,15 @@ type Params = {
  *     marca como foi (Conseguiu / Com ajuda / Ainda não) antes de seguir.
  * Toda tentativa termina em festa: não há erro nos exercícios de fala.
  */
-export function useSpeechTurn({ activity, onSolved, setReplay, intro, target, doneDelayMs = 900 }: Params) {
+export function useSpeechTurn({
+  activity,
+  onSolved,
+  setReplay,
+  intro,
+  target,
+  doneDelayMs = 900,
+  vez = FALA.suaVez,
+}: Params) {
   const fonoMode = useApp((s) => s.settings?.fonoMode ?? false);
   const [fase, setFase] = useState<TurnPhase>('modelo');
   const [brilhaFiz, setBrilhaFiz] = useState(false);
@@ -43,14 +53,16 @@ export function useSpeechTurn({ activity, onSolved, setReplay, intro, target, do
   const resultado = useRef<{ source: SpeechOutcome['source']; metrics: SpeechMetrics } | null>(null);
   const enviado = useRef(false);
   const introRef = useRef(intro);
+  const vezRef = useRef(vez);
   useEffect(() => {
     introRef.current = intro;
+    vezRef.current = vez;
   });
 
   const falarModelo = useCallback(() => {
     let vivo = true;
     const limite = new Promise<void>((r) => setTimeout(r, MODELO_MAX_MS + introRef.current.length * 1500));
-    void Promise.race([voice.sequence([...introRef.current, FALA.suaVez]), limite]).then(() => {
+    void Promise.race([voice.sequence([...introRef.current, vezRef.current]), limite]).then(() => {
       if (vivo) setFase((f) => (f === 'modelo' ? 'vez' : f));
     });
     return () => {

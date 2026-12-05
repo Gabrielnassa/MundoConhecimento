@@ -217,6 +217,21 @@ describe('Palavras e frases', () => {
     expect(fala(onSolved)).toMatchObject({ target: 'Quero água', source: 'microfone', bursts: 4 });
   });
 
+  it('sem microfone: fala tocando cada figura da frase, em ordem', async () => {
+    const onSolved = vi.fn<(o: Outcome) => void>();
+    render(<PhraseActivity activity={frase} planned={plan(frase)} {...props(onSolved)} />);
+    const figuras = () => [...document.querySelectorAll<HTMLButtonElement>('[data-palavra-frase]')];
+    expect(screen.queryByTestId('eu-falei')).toBeNull();
+    await waitFor(() => expect(figuras()[0]!.disabled).toBe(false));
+    // Tocar a segunda primeiro também acende da esquerda para a direita.
+    await userEvent.click(figuras()[1]!);
+    expect(figuras()[0]!.dataset.acesa).toBe('true');
+    expect(onSolved).not.toHaveBeenCalled();
+    await userEvent.click(figuras()[1]!);
+    await waitFor(() => expect(onSolved).toHaveBeenCalled(), { timeout: 3000 });
+    expect(fala(onSolved)).toMatchObject({ target: 'Quero água', source: 'toque' });
+  });
+
   it('"Fale comigo" ouve no aparelho e não espera o toque', async () => {
     fake.usable = true;
     const a = {
@@ -278,11 +293,14 @@ describe('Boca esperta e modo fono', () => {
 describe('"Agora fale!" depois do acerto', () => {
   const alvo = { texto: 'Gato', imagem: 'emoji:🐱' };
 
-  it('sem microfone: "Eu falei!" guarda a tentativa (toque) com o primeiro som', async () => {
+  it('sem microfone: falar tocando as bolinhas guarda a tentativa (toque) com o primeiro som', async () => {
     const onDone = vi.fn();
     render(<FaleAgora alvo={alvo} fonoMode={false} onDone={onDone} />);
     expect(screen.getByTestId('fale-alvo').textContent).toContain('Gato');
-    await userEvent.click(screen.getByTestId('eu-falei'));
+    const bolinhas = () => [...document.querySelectorAll<HTMLButtonElement>('[data-bolinha]')];
+    expect(bolinhas().map((b) => b.textContent)).toEqual(['Ga', 'to']);
+    await waitFor(() => expect(bolinhas()[0]!.disabled).toBe(false));
+    for (const b of bolinhas()) await userEvent.click(b);
     await waitFor(() => expect(onDone).toHaveBeenCalled(), { timeout: 3000 });
     expect(onDone.mock.calls[0]?.[0]).toMatchObject({ target: 'Gato', phonemes: ['g'], source: 'toque', rating: null });
   });

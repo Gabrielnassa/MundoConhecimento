@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ACTIVITIES, afterSolve, passGate, playSession, smallTargets, solveCurrent } from './helpers';
+import { ACTIVITIES, afterSolve, playSession, smallTargets, solveCurrent } from './helpers';
 
 const TRACKERS =
   /facebook|fbcdn|google-analytics|googletagmanager|doubleclick|googlesyndication|hotjar|segment|mixpanel|amplitude|tiktok|clarity\.ms/i;
@@ -32,7 +32,6 @@ test.describe('Mundo do Conhecimento', () => {
   test('adulto cadastra a criança → criança joga → evolução aparece', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: /Sou adulto/ }).click();
-    await passGate(page);
     await page.getByText('Sou o responsável').click();
     await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
     await page.fill('#apelido', 'Gabi');
@@ -79,19 +78,27 @@ test.describe('Mundo do Conhecimento', () => {
 
     // Responsável vê a evolução
     await page.goto('/adulto');
-    await passGate(page);
     await page.getByRole('link', { name: /Ver evolução/ }).click();
     await expect(page.getByTestId('relatorio')).toBeVisible();
     await expect(page.getByTestId('kpi-Atividades feitas')).toContainText('5');
     await expect(page.getByTestId('sessoes-recentes')).toContainText('Contar até 5');
     await expect(page.getByTestId('sessoes-recentes')).toContainText('5/5');
+
+    // Aba "Relatório": a semana em frases, palavras faladas e dicas para casa.
+    await page
+      .getByRole('navigation', { name: 'Seções' })
+      .getByRole('link', { name: /Relatório/ })
+      .click();
+    await expect(page.getByTestId('relatorio-pais')).toBeVisible();
+    await expect(page.getByTestId('frase-semana')).toContainText('Gabi brincou em 1 dia');
+    await expect(page.locator('[data-dica]')).toHaveCount(3);
+    await expect(page.getByTestId('palavras-faladas')).toBeVisible();
   });
 
   test('Nomes das coisas: sessão de vocabulário com alvos grandes', async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto('/');
     await page.getByRole('button', { name: /Sou adulto/ }).click();
-    await passGate(page);
     await page.getByText('Sou o responsável').click();
     await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
     await page.fill('#apelido', 'Davi');
@@ -117,7 +124,6 @@ test.describe('Mundo do Conhecimento', () => {
     test.setTimeout(240_000);
     await page.goto('/');
     await page.getByRole('button', { name: /Sou adulto/ }).click();
-    await passGate(page);
     await page.getByText('Sou o responsável').click();
     await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
     await page.fill('#apelido', 'Lia');
@@ -155,9 +161,11 @@ test.describe('Mundo do Conhecimento', () => {
     await expect(page.locator('iframe')).toHaveCount(0);
   });
 
-  test('a área do adulto pede o portão parental', async ({ page }) => {
-    await page.goto('/adulto');
-    await expect(page.getByRole('button', { name: 'Segure por 3 segundos' })).toBeVisible();
-    await expect(page.getByText('Crianças', { exact: true })).toHaveCount(0);
+  test('a área dos pais abre direto, sem conta nem botão de segurar', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /Para os pais/ }).click();
+    await expect(page.getByRole('button', { name: /Segure/ })).toHaveCount(0);
+    await expect(page.locator('#conta')).toHaveCount(0);
+    await expect(page.getByText('Sou o responsável')).toBeVisible();
   });
 });

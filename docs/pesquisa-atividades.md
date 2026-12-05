@@ -187,6 +187,38 @@ traçar…), a criança é convidada a dizer a palavra da comemoração ("Gato!"
 falar do _See and Learn_ [4]. Nunca bloqueia: tem "Depois", segue sozinho e
 pode ser desligado nas configurações.
 
+### Falar a palavra tocando nas sílabas (troca do "Eu falei!")
+
+Pedido do usuário: no lugar do botão "Eu falei!", fazer a criança **tentar
+falar a palavra**. O que a pesquisa mostra para crianças com SD:
+
+- Treino que **divide a palavra em sílabas e trabalha os sons** melhorou a
+  articulação, e o ganho durou cerca de 5 meses [31].
+- A **imitação** de um modelo (ouvir e repetir) melhora com a prática, e é a
+  base do See and Learn e dos programas de comunicação precoce [4] [32] [33].
+- **Apoio visual** ajuda mais que só o som: a memória visual é o ponto forte
+  na SD [8] [32] [34].
+- Gestos e sinais junto da palavra ajudam a fala a vir, não atrapalham [34].
+
+Por isso, palavras ("Fale comigo", "Agora fale!") e frases agora mostram a
+palavra em **bolinhas, uma por sílaba** (`content/silabas.ts`): o app fala
+devagar acendendo cada bolinha (modelo); na vez da criança, ela **fala e toca**
+uma bolinha por sílaba, da esquerda para a direita (como bater palmas nas
+sílabas). Com o microfone ligado, cada pedacinho de voz também acende uma
+bolinha. Nas frases, cada figura é uma palavra. Não existe toque "errado":
+qualquer bolinha acende a próxima, e quando todas acendem a festa vem.
+
+### Relatório dos pais
+
+A aba "📊 Relatório" da área dos pais resume a semana em frases simples (dias
+que brincou, minutos, atividades, tentativas de fala), mostra as palavras que
+a criança tentou falar já separadas em sílabas e dá **três dicas para fazer
+junto em casa** (`content/dicasCasa.ts`): palmas nas sílabas com uma palavra
+que a criança treinou, esperar a vez, repetir e acrescentar, gesto junto da
+palavra, livro de figuras, música com pausa, escolher no lanche, falar de
+frente e comemorar a tentativa [32] [33] [34]. A família é quem mais conversa
+com a criança: o app é um ponto de partida para brincar junto.
+
 ## Limitações
 
 - As imagens ainda são **emojis**. O _See and Learn_ recomenda fotos reais e
@@ -270,3 +302,14 @@ pode ser desligado nas configurações.
     [vídeo 3](https://www.youtube.com/watch?v=Kf2fqxFBaks), [post](https://www.instagram.com/p/CMrd2pypI07/)
 31. Karimi & Nelson (2023), Frontiers in Psychology — ligações entre motricidade e linguagem na SD:
     [PMC10577202](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10577202/)
+32. Intervenção fonológica com segmentação em sílabas em crianças com SD (JSLHR, 2021):
+    [doi:10.1044/2021_JSLHR-21-00228](https://pubs.asha.org/doi/10.1044/2021_JSLHR-21-00228) e
+    [resumo no ASHA Evidence Maps](https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/57a5d0f1-3440-ed11-8139-005056834e2b)
+33. Boston Children's Hospital, programa de SD — comunicação precoce (guia em português):
+    [PDF](https://international.childrenshospital.org/sites/default/files/2025-09/down-syndrome-program-early-communication-portuguese.pdf)
+34. Revista CEFAC — fala e linguagem em SD:
+    [SciELO](https://scielo.br/j/rcefac/a/M97QjcrWGXDqMxWMNg4XbkB/?lang=en)
+35. Down Syndrome Education International — desenvolvimento da fala e da linguagem:
+    [down-syndrome.org](https://www.down-syndrome.org/practice/171/)
+36. TecMundo — app que facilita a comunicação de crianças com SD:
+    [tecmundo.com.br](https://www.tecmundo.com.br/software/139547-aplicativo-facilita-comunicacao-criancas-sindrome-down.htm)

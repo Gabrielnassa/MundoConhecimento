@@ -16,7 +16,6 @@ export function AdultHomePage() {
 
   const jogar = async (c: Child) => {
     useApp.getState().selectChild(c, await repo.getSettings(c.id));
-    useApp.getState().lockAdult();
     navigate('/mundo');
   };
 

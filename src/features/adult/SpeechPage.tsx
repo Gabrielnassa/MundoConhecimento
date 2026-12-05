@@ -38,7 +38,12 @@ const TIPO: Record<string, string> = {
 
 const dataHora = (iso: string) =>
   iso
-    ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+    ? new Date(iso).toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
     : '—';
 const segundos = (ms: number | null) => (ms === null ? '—' : `${(ms / 1000).toFixed(1).replace('.', ',')} s`);
 
@@ -59,7 +64,10 @@ export function SpeechPage() {
     queryFn: async () => {
       const child = await repo.getChild(childId);
       if (!child) return null;
-      const [settings, trials] = await Promise.all([repo.getSettings(childId), repo.listSpeechTrials(childId)]);
+      const [settings, trials] = await Promise.all([
+        repo.getSettings(childId),
+        repo.listSpeechTrials(childId),
+      ]);
       return { child, settings, trials };
     },
     staleTime: 0,
@@ -77,7 +85,15 @@ export function SpeechPage() {
   return <SpeechView key={childId} {...data} />;
 }
 
-function SpeechView({ child, settings, trials }: { child: Child; settings: ChildSettings; trials: SpeechTrial[] }) {
+function SpeechView({
+  child,
+  settings,
+  trials,
+}: {
+  child: Child;
+  settings: ChildSettings;
+  trials: SpeechTrial[];
+}) {
   const resumo = speechSummary(trials);
   const porSom = speechBySound(trials);
   const porEtapa = speechBySkill(trials);
@@ -87,7 +103,7 @@ function SpeechView({ child, settings, trials }: { child: Child; settings: Child
     <main className="mx-auto flex max-w-4xl flex-col gap-5 p-4 sm:p-6" data-testid="fala-fono">
       <div className="flex flex-wrap items-center gap-4">
         <Avatar id={child.avatar} className="h-16 w-16" />
-        <div className="flex-1">
+        <div className="min-w-48 flex-1">
           <h1 className="text-2xl font-extrabold">Fala de {child.nickname}</h1>
           <p className="text-base text-tinta-suave">
             Treino de fala no lugar "Vamos falar" e o "Agora fale!" depois dos acertos.
@@ -149,8 +165,9 @@ function SpeechView({ child, settings, trials }: { child: Child; settings: Child
               </tbody>
             </table>
             <p className="text-sm text-tinta-suave">
-              * O nível sobe com a prática (a cada 3 tentativas nas 9 últimas): som mais comprido, mais sílabas,
-              mais movimentos. "Ainda não" do modo fono não conta, e o nível volta a ficar mais fácil.
+              * O nível sobe com a prática (a cada 3 tentativas nas 9 últimas): som mais comprido, mais
+              sílabas, mais movimentos. "Ainda não" do modo fono não conta, e o nível volta a ficar mais
+              fácil.
             </p>
           </Card>
 
@@ -190,8 +207,9 @@ function SpeechView({ child, settings, trials }: { child: Child; settings: Child
               <CardDescription>Ainda sem tentativas de um som específico.</CardDescription>
             )}
             <p className="text-sm text-tinta-suave">
-              😀 Conseguiu · 🙂 Com ajuda · 🌱 Ainda não: notas do adulto no modo fono. No "Agora fale!", o som
-              é o primeiro da palavra. O app não reconhece palavras: o microfone só percebe que houve fala.
+              😀 Conseguiu · 🙂 Com ajuda · 🌱 Ainda não: notas do adulto no modo fono. No "Agora fale!", o
+              som é o primeiro da palavra. O app não reconhece palavras: o microfone só percebe que houve
+              fala.
             </p>
           </Card>
 
@@ -237,7 +255,10 @@ function SonsDoTreino({ settings }: { settings: ChildSettings }) {
   const salvar = async (next: string[]) => {
     setAlvos(next);
     setSalvo(false);
-    const saved = await repo.saveSettings({ ...(await repo.getSettings(settings.childId)), speechTargets: next });
+    const saved = await repo.saveSettings({
+      ...(await repo.getSettings(settings.childId)),
+      speechTargets: next,
+    });
     const app = useApp.getState();
     if (app.child?.id === settings.childId) app.setSettings(saved);
     await qc.invalidateQueries({ queryKey: ['childSettings', settings.childId] });
@@ -245,7 +266,9 @@ function SonsDoTreino({ settings }: { settings: ChildSettings }) {
     setSalvo(true);
   };
   const toggle = (id: string, on: boolean) =>
-    void salvar(on ? SONS.map((s) => s.id).filter((s) => s === id || alvos.includes(s)) : alvos.filter((s) => s !== id));
+    void salvar(
+      on ? SONS.map((s) => s.id).filter((s) => s === id || alvos.includes(s)) : alvos.filter((s) => s !== id),
+    );
 
   const grupos = Object.entries(GRUPOS_SOM) as [keyof typeof GRUPOS_SOM, string][];
   return (

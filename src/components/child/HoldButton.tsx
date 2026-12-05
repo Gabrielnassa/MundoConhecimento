@@ -19,9 +19,21 @@ export function HoldButton({ onConfirm, holdMs = 1000, label, children, classNam
   const start = useRef<number | null>(null);
   const raf = useRef<number | null>(null);
   const confirmRef = useRef(onConfirm);
+  const botao = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     confirmRef.current = onConfirm;
   }, [onConfirm]);
+
+  // iPhone/iPad: o toque longo abre a seleção ou o destaque do sistema e
+  // cancela o toque (o anel volta a zero e o portão nunca abre). O React
+  // registra touchstart como passivo, então o bloqueio é feito aqui.
+  useEffect(() => {
+    const el = botao.current;
+    if (!el) return;
+    const bloquear = (e: TouchEvent) => e.preventDefault();
+    el.addEventListener('touchstart', bloquear, { passive: false });
+    return () => el.removeEventListener('touchstart', bloquear);
+  }, []);
 
   const cancel = () => {
     start.current = null;
@@ -54,11 +66,14 @@ export function HoldButton({ onConfirm, holdMs = 1000, label, children, classNam
 
   return (
     <button
+      ref={botao}
       type="button"
       aria-label={label}
       title={label}
       className={cn(
         'borda-crianca relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-cartao text-[2.8rem] leading-none',
+        // Fora da área da criança também: sem seleção, sem menu de toque longo, sem rolar.
+        'touch-none select-none [-webkit-touch-callout:none]',
         'shadow-[0_5px_0_0_var(--color-borda)]',
         className,
       )}
@@ -94,7 +109,9 @@ export function HoldButton({ onConfirm, holdMs = 1000, label, children, classNam
           strokeDashoffset={circ * (1 - progress)}
         />
       </svg>
-      <span aria-hidden="true">{children}</span>
+      <span aria-hidden="true" className="pointer-events-none">
+        {children}
+      </span>
     </button>
   );
 }

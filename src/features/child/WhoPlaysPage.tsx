@@ -39,7 +39,7 @@ export function WhoPlaysPage() {
       onClick={() => navigate('/adulto')}
       className="rounded-full border-2 border-tinta-suave/40 bg-cartao px-4 py-2 font-sans text-base font-bold text-tinta-suave"
     >
-      🔒 Área do adulto
+      👪 Para os pais
     </button>
   );
 

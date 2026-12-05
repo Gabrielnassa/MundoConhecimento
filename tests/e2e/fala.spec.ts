@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { afterSolve, passGate, playSession, smallTargets, solveCurrent } from './helpers';
+import { alvoFala } from '../../src/content/falaAlvo.ts';
+import { ACTIVITIES, afterSolve, playSession, smallTargets, solveCurrent } from './helpers';
 
 /**
  * Microfone falso do Chromium (um bipe): o app ouve só no aparelho.
@@ -15,13 +16,13 @@ test('Vamos falar: microfone no aparelho, "Agora fale!" e evolução para a fono
   const externas: string[] = [];
   page.on('request', (r) => {
     const u = new URL(r.url());
-    if (!['localhost', '127.0.0.1'].includes(u.hostname) && !/^(data|blob):/.test(u.protocol)) externas.push(r.url());
+    if (!['localhost', '127.0.0.1'].includes(u.hostname) && !/^(data|blob):/.test(u.protocol))
+      externas.push(r.url());
   });
 
   // Adulto cadastra e liga o microfone (a permissão é pedida neste toque).
   await page.goto('/');
   await page.getByRole('button', { name: /Sou adulto/ }).click();
-  await passGate(page);
   await page.getByText('Sou o responsável').click();
   await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
   await page.fill('#apelido', 'Bia');
@@ -48,8 +49,13 @@ test('Vamos falar: microfone no aparelho, "Agora fale!" e evolução para a fono
 
   // "Agora fale!" depois de um acerto em outro lugar.
   await page.goto('/jogar/numeros/contar-5');
+  const id = (await page.locator('[data-activity]').getAttribute('data-activity'))!;
   await solveCurrent(page);
   await expect(page.getByTestId('fale-agora')).toBeVisible({ timeout: 20_000 });
+  // A palavra pedida é a da atividade que a criança acabou de acertar.
+  const esperado = alvoFala(ACTIVITIES[id] as unknown as Parameters<typeof alvoFala>[0])!.texto;
+  await expect(page.getByTestId('fale-alvo')).toHaveText(new RegExp(esperado, 'i'));
+  await expect(page.locator('[data-bolinha]').first()).toBeVisible();
   expect(await smallTargets(page), 'alvos de toque < 64 px no "Agora fale!"').toEqual([]);
   await expect(page.getByTestId('fale-agora').getByTestId('fale-depois')).toBeVisible();
   expect(await afterSolve(page)).toBe(true);
@@ -57,7 +63,6 @@ test('Vamos falar: microfone no aparelho, "Agora fale!" e evolução para a fono
 
   // Fono: escolhe os sons e vê a evolução.
   await page.goto('/adulto');
-  await passGate(page);
   await page.getByRole('link', { name: /Ver evolução/ }).click();
   await page.getByRole('button', { name: /Fala/ }).click();
   await expect(page.getByTestId('fala-fono')).toBeVisible();

@@ -1,45 +1,33 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import { Button } from '@/components/adult/ui/button';
 import { getGuardianId } from '@/data/guardian';
 import { repo } from '@/data/repo';
 import { cn } from '@/lib/cn';
-import { useApp } from '@/store/appStore';
 import { CONSENT_VERSION } from './consentText';
 import { ConsentPage } from './ConsentPage';
-import { ParentGate } from './ParentGate';
 
 const LINKS = [
   { to: '/adulto', label: 'Crianças', end: true },
+  { to: '/adulto/relatorio', label: '📊 Relatório' },
   { to: '/adulto/turmas', label: 'Turmas' },
   { to: '/adulto/pesquisa', label: 'Pesquisa' },
   { to: '/adulto/conta', label: 'Conta e nuvem' },
   { to: '/adulto/privacidade', label: 'Privacidade' },
 ];
 
-/** Área do adulto: portão parental → termo de consentimento → conteúdo. Expira em 15 min sem uso. */
+/**
+ * Área dos pais: termo de consentimento → conteúdo. Livre, sem portão nem
+ * conta (pedido do usuário: o app fica livre para a criança e para a família).
+ */
 export function AdultLayout() {
-  const adultUntil = useApp((s) => s.adultUntil);
   const navigate = useNavigate();
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 15_000);
-    return () => clearInterval(t);
-  }, []);
   const guardian = useQuery({ queryKey: ['guardian'], queryFn: getGuardianId });
   const consent = useQuery({
     queryKey: ['consent'],
     queryFn: () => repo.currentConsent(CONSENT_VERSION),
   });
 
-  const unlocked = adultUntil > now;
-  if (!unlocked)
-    return (
-      <AdultShell>
-        <ParentGate />
-      </AdultShell>
-    );
   if (guardian.isLoading || consent.isLoading || !guardian.data) return null;
   if (!consent.data)
     return (
@@ -50,11 +38,15 @@ export function AdultLayout() {
 
   return (
     <AdultShell>
-      <div onPointerDown={() => useApp.getState().touchAdult()} className="min-h-full">
+      <div className="min-h-full">
         <header className="sticky top-0 z-10 border-b-2 border-tinta/10 bg-cartao/95 backdrop-blur">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3">
-            <span className="mr-2 text-lg font-extrabold">Área do adulto</span>
-            <nav aria-label="Seções" className="flex flex-1 flex-wrap gap-1">
+            <span className="mr-2 text-lg font-extrabold max-sm:mr-auto">Área dos pais</span>
+            {/* Celular: título e "Voltar ao jogo" em cima, o menu inteiro na linha de baixo. */}
+            <nav
+              aria-label="Seções"
+              className="flex flex-1 flex-wrap gap-1 max-sm:order-last max-sm:basis-full"
+            >
               {LINKS.map((l) => (
                 <NavLink
                   key={l.to}
@@ -62,7 +54,7 @@ export function AdultLayout() {
                   end={l.end}
                   className={({ isActive }) =>
                     cn(
-                      'rounded-lg px-3 py-2 text-base font-bold',
+                      'rounded-lg px-3 py-2 text-base font-bold whitespace-nowrap',
                       isActive ? 'bg-azul-claro text-tinta' : 'text-tinta-suave hover:bg-azul-claro/60',
                     )
                   }
@@ -71,15 +63,8 @@ export function AdultLayout() {
                 </NavLink>
               ))}
             </nav>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                useApp.getState().lockAdult();
-                navigate('/');
-              }}
-            >
-              🔒 Sair
+            <Button variant="secondary" size="sm" onClick={() => navigate('/')}>
+              ◀ Voltar ao jogo
             </Button>
           </div>
         </header>

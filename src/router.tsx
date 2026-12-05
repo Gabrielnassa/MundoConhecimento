@@ -8,7 +8,7 @@ import { TrailMapPage } from './features/child/TrailMapPage';
 import { WhoPlaysPage } from './features/child/WhoPlaysPage';
 import { WorldPage } from './features/child/WorldPage';
 
-// Área do adulto e vitrine carregam sob demanda (primeira carga da criança mais leve).
+// Área dos pais e vitrine carregam sob demanda (primeira carga da criança mais leve).
 const AdultLayout = lazy(() =>
   import('./features/adult/AdultLayout').then((m) => ({ default: m.AdultLayout })),
 );
@@ -29,6 +29,9 @@ const PrivacyPage = lazy(() =>
 );
 const ChildReportPage = lazy(() =>
   import('./features/adult/ChildReportPage').then((m) => ({ default: m.ChildReportPage })),
+);
+const ParentsReportPage = lazy(() =>
+  import('./features/adult/ParentsReportPage').then((m) => ({ default: m.ParentsReportPage })),
 );
 const SpeechPage = lazy(() => import('./features/adult/SpeechPage').then((m) => ({ default: m.SpeechPage })));
 const ClassroomsPage = lazy(() =>
@@ -63,6 +66,7 @@ const routes: RouteObject[] = [
       { path: 'crianca/:childId/config', element: wait(<ChildSettingsPage />) },
       { path: 'crianca/:childId/fala', element: wait(<SpeechPage />) },
       { path: 'crianca/:childId', element: wait(<ChildReportPage />) },
+      { path: 'relatorio/:childId?', element: wait(<ParentsReportPage />) },
       { path: 'turmas', element: wait(<ClassroomsPage />) },
       { path: 'pesquisa', element: wait(<ResearchPage />) },
       { path: 'conta', element: wait(<AccountPage />) },

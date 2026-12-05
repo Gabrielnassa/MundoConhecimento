@@ -27,7 +27,7 @@ describe('Fale comigo', () => {
     say: { word: 'gato', syllables: ['ga', 'to'], audio: 'palavras/gato.mp3' },
   } as Extract<Activity, { type: 'say-word' }>;
 
-  it('mostra a palavra em sílabas e "Eu falei!" sempre termina em festa', async () => {
+  it('mostra a palavra em bolinhas de sílaba; falar tocando cada uma termina em festa', async () => {
     const onSolved = vi.fn<(o: Outcome) => void>();
     render(
       <SayWordActivity
@@ -38,8 +38,14 @@ describe('Fale comigo', () => {
         setReplay={() => {}}
       />,
     );
-    expect(screen.getByTestId('ouvir-palavra').textContent).toContain('ga');
-    await userEvent.click(screen.getByTestId('eu-falei'));
+    const bolinhas = () => [...document.querySelectorAll<HTMLButtonElement>('[data-bolinha]')];
+    expect(bolinhas().map((b) => b.textContent)).toEqual(['ga', 'to']);
+    expect(screen.queryByTestId('eu-falei')).toBeNull();
+    await waitFor(() => expect(bolinhas()[0]!.disabled).toBe(false));
+    await userEvent.click(bolinhas()[0]!);
+    expect(onSolved).not.toHaveBeenCalled();
+    expect(screen.getByTestId('bolinhas').dataset.acesas).toBe('1');
+    await userEvent.click(bolinhas()[1]!);
     await waitFor(() =>
       expect(onSolved).toHaveBeenCalledWith(
         expect.objectContaining({

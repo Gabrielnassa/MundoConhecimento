@@ -5,7 +5,12 @@ import type { SpeechRating } from '@/engine/types';
 import { cn } from '@/lib/cn';
 import type { TurnPhase } from './useSpeechTurn';
 
-const NOTAS: { rating: SpeechRating; emoji: string; label: string; falar: (typeof FALA)[keyof typeof FALA] }[] = [
+const NOTAS: {
+  rating: SpeechRating;
+  emoji: string;
+  label: string;
+  falar: (typeof FALA)[keyof typeof FALA];
+}[] = [
   { rating: 'conseguiu', emoji: '😀', label: 'Conseguiu', falar: FALA.conseguiu },
   { rating: 'com_ajuda', emoji: '🙂', label: 'Com ajuda', falar: FALA.comAjuda },
   { rating: 'ainda_nao', emoji: '🌱', label: 'Ainda não', falar: FALA.aindaNao },
@@ -27,6 +32,8 @@ type Props = {
   fizConteudo?: ReactNode;
   /** Modo fono: o adulto já pode marcar antes da fala ser percebida ("Agora fale!"). */
   notasJa?: boolean;
+  /** Sem o botão "Eu fiz!": a criança fala tocando as bolinhas (ou figuras). */
+  semFiz?: boolean;
 };
 
 /**
@@ -46,6 +53,7 @@ export function SpeakControls({
   fizLabel = 'fiz',
   fizConteudo,
   notasJa = false,
+  semFiz = false,
 }: Props) {
   const barras = Math.round(nivel * 5);
   const notas = fonoMode && (fase === 'feito' || notasJa);
@@ -92,7 +100,8 @@ export function SpeakControls({
           </div>
         </div>
       ) : (
-        fase !== 'feito' && (
+        fase !== 'feito' &&
+        !semFiz && (
           <BigButton
             tom={brilhaFiz || !ouvindo ? 'estrela' : 'neutro'}
             onClick={onFiz}

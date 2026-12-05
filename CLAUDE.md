@@ -67,7 +67,11 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   (detalhes em `docs/supabase.md`). RLS em `supabase/migrations/0001_schema.sql` e `0002_fala.sql`, testada com PGlite
   em `supabase/tests/rls.test.ts`.
 - `src/engine/report.ts` (painel) e `src/engine/research.ts` (CSV anônimo + SUS): puros e testados.
-- Área do adulto em `src/features/adult/` (rotas lazy). Portão parental expira em 15 min e some ao recarregar.
+- Área dos pais em `src/features/adult/` (rotas lazy), **livre** (sem portão: pedido do usuário; desvio do SPEC
+  registrado em `docs/PLANO.md`). Aba "Relatório" (`ParentsReportPage`, `/adulto/relatorio/:childId?`):
+  `engine/parentReport.ts` (semana, palavras faladas) + dicas para casa em `content/dicasCasa.ts`.
+- Fala de palavras e frases: bolinhas por sílaba (`activities/SyllableBubbles.tsx`, sílabas de
+  `content/silabas.ts`); a criança fala e toca cada bolinha (ou o microfone acende). Sem botão "Eu falei!".
   Página da fono: `/adulto/crianca/:id/fala` (sons do treino = `settings.speechTargets`, só filtra o lugar "Falar").
 
 ## Documentos
