@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **308 de 1124** com arquivo: 0 gravados por pessoa, 308 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **310 de 1124** com arquivo: 0 gravados por pessoa, 310 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 160 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -62,7 +62,7 @@ com licença clara e registrada.
 | 🤖 | Hmm, olha de novo com calma. | `feedback/quase_04.mp3` |  |
 | 🤖 | Errar faz parte! Tenta de novo. | `feedback/quase_05.mp3` |  |
 
-## Frases do app (28/35)
+## Frases do app (30/35)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -94,8 +94,8 @@ com licença clara e registrada.
 | 🤖 | Achou o par! | `atividades/memoria_par.mp3` |  |
 | 🤖 | São diferentes! Tente outra. | `atividades/memoria_diferentes.mp3` |  |
 | 🤖 | Em qual cesta? | `atividades/separar_qual_cesta.mp3` |  |
-| ⏳ | Onde fica esta peça? | `atividades/quebra_cabeca_onde.mp3` |  |
-| ⏳ | Olha quem está aqui! | `atividades/esconde_olha.mp3` |  |
+| 🤖 | Onde fica esta peça? | `atividades/quebra_cabeca_onde.mp3` |  |
+| 🤖 | Olha quem está aqui! | `atividades/esconde_olha.mp3` |  |
 | ⏳ | Vai se esconder! | `atividades/esconde_vai.mp3` |  |
 | ⏳ | Olha! Trocaram de lugar! | `atividades/esconde_trocou.mp3` |  |
 | ⏳ | Aqui não está. Tente outro! | `atividades/esconde_aqui_nao.mp3` |  |
