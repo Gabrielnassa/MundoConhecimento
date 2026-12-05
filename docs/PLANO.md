@@ -27,6 +27,7 @@ Também traz as sugestões pedidas na seção 14 (nome, mascotes e paleta).
 | ------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Portão parental (segurar 3 s + conta) na área do adulto | Área dos pais livre, botão pequeno "👪 Para os pais" | Pedido do usuário ("deixe o app livre"). No iPhone o segurar ainda falhava às vezes. Proteção do aparelho: Acesso Guiado / Fixar app. |
 | "Eu falei!" depois do modelo de fala                    | Bolinhas por sílaba: a criança fala e toca cada uma  | Pedido do usuário; segmentação em sílabas e imitação têm evidência na SD (`docs/pesquisa-atividades.md`).                             |
+| 🏠 "Voltar" segurando 1 s na área da criança            | Um toque só                                          | Pedido do usuário. Risco: a criança sair sem querer; o mapa abre de novo com um toque e nada se perde.                                |
 
 ## 2. Pastas
 

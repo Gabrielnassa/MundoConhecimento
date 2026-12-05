@@ -40,6 +40,15 @@ const ClassroomsPage = lazy(() =>
 const ResearchPage = lazy(() =>
   import('./features/adult/ResearchPage').then((m) => ({ default: m.ResearchPage })),
 );
+// Lugares extras da criança (desenho, músicas, prancha, amigos): também sob demanda.
+const DesenharPage = lazy(() =>
+  import('./features/child/DesenharPage').then((m) => ({ default: m.DesenharPage })),
+);
+const CantarPage = lazy(() => import('./features/child/CantarPage').then((m) => ({ default: m.CantarPage })));
+const PranchaPage = lazy(() =>
+  import('./features/child/PranchaPage').then((m) => ({ default: m.PranchaPage })),
+);
+const AmigosPage = lazy(() => import('./features/child/AmigosPage').then((m) => ({ default: m.AmigosPage })));
 const DesignPage = lazy(() => import('./features/DesignPage').then((m) => ({ default: m.DesignPage })));
 
 const wait = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
@@ -54,6 +63,10 @@ const routes: RouteObject[] = [
       { path: '/jogar/:trailId/:phaseId', element: <SessionPage /> },
       { path: '/colecao', element: <CollectionPage /> },
       { path: '/dias', element: <PlayDaysPage /> },
+      { path: '/desenhar', element: wait(<DesenharPage />) },
+      { path: '/cantar', element: wait(<CantarPage />) },
+      { path: '/falar-figuras', element: wait(<PranchaPage />) },
+      { path: '/amigos', element: wait(<AmigosPage />) },
     ],
   },
   {

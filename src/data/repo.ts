@@ -13,6 +13,7 @@ import {
   type ChildSettings,
   type Classroom,
   type Consent,
+  type Drawing,
   type Reward,
   type Session,
   type SpeechTrial,
@@ -20,6 +21,8 @@ import {
 } from './types';
 
 const now = () => new Date().toISOString();
+/** Desenhos guardados por criança (os mais antigos saem). */
+export const MAX_DESENHOS = 30;
 
 /** Data local (AAAA-MM-DD) de um instante ISO — para "dias em que eu brinquei". */
 export function localDay(iso: string): string {
@@ -87,12 +90,22 @@ export const repo = {
   async deleteChild(childId: string): Promise<void> {
     const db = await getDB();
     const tx = db.transaction(
-      ['children', 'settings', 'sessions', 'attempts', 'speech', 'skillProgress', 'rewards', 'classrooms'],
+      [
+        'children',
+        'settings',
+        'sessions',
+        'attempts',
+        'speech',
+        'skillProgress',
+        'rewards',
+        'drawings',
+        'classrooms',
+      ],
       'readwrite',
     );
     await tx.objectStore('children').delete(childId);
     await tx.objectStore('settings').delete(childId);
-    for (const store of ['sessions', 'attempts', 'speech', 'skillProgress', 'rewards'] as const) {
+    for (const store of ['sessions', 'attempts', 'speech', 'skillProgress', 'rewards', 'drawings'] as const) {
       const idx = tx.objectStore(store).index('childId');
       let cursor = await idx.openCursor(IDBKeyRange.only(childId));
       while (cursor) {
@@ -221,6 +234,23 @@ export const repo = {
 
   async listRewards(childId: string): Promise<Reward[]> {
     return (await getDB()).getAllFromIndex('rewards', 'childId', childId);
+  },
+
+  // ---------- Desenhos (só no aparelho) ----------
+  /** Desenhos da criança, o mais novo primeiro. */
+  async listDrawings(childId: string): Promise<Drawing[]> {
+    const list = await (await getDB()).getAllFromIndex('drawings', 'childId', childId);
+    return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  },
+
+  /** Guarda um desenho; mantém só os `MAX_DESENHOS` mais novos de cada criança. */
+  async saveDrawing(childId: string, image: string): Promise<Drawing> {
+    const drawing: Drawing = { id: uid(), childId, image, createdAt: now() };
+    const db = await getDB();
+    await db.put('drawings', drawing);
+    const antigos = (await repo.listDrawings(childId)).slice(MAX_DESENHOS);
+    for (const d of antigos) await db.delete('drawings', d.id);
+    return drawing;
   },
 
   // ---------- Derivados ----------

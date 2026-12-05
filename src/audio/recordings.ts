@@ -49,3 +49,18 @@ export const storySpeech = (a: { id: string; scene: { story: string } }): Spoken
   text: a.scene.story,
   file: `atividades/${a.id}_historia.mp3`,
 });
+
+/** Bichinho da fazendinha dizendo o próprio som ("A vaca faz muuu!"). */
+export const amigoSpeech = (a: { id: string; nome: string; artigo: string; som: string }): Spoken => ({
+  text: `${a.artigo === 'a' ? 'A' : 'O'} ${a.nome} faz ${a.som}!`,
+  file: `amigos/${a.id}.mp3`,
+});
+
+/** Nome da música do lugar "Cantar". */
+export const cantigaSpeech = (c: { id: string; nome: string }): Spoken => ({
+  text: `${c.nome}!`,
+  file: `cantigas/${c.id}.mp3`,
+});
+
+/** Figura ou categoria da prancha de comunicação (frase curta: "Quero", "Água"). */
+export const pranchaSpeech = (texto: string): Spoken => ({ text: texto, file: `prancha/${slug(texto)}.mp3` });

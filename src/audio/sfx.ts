@@ -87,12 +87,112 @@ const SONS: Record<SfxName, Note[]> = {
   ],
 };
 
+/** Notas (Hz) para escrever as musiquinhas. */
+const N = {
+  G4: 392,
+  A4: 440,
+  B4: 494,
+  C5: 523,
+  D5: 587,
+  E5: 659,
+  F5: 698,
+  G5: 784,
+  A5: 880,
+  C4: 262,
+  G3: 196,
+  F4: 349,
+  E4: 330,
+};
+
+/** Melodia curta: [nota, duração em colcheias]; baixo suave na primeira nota. */
+function jingle(notas: [number, number][], baixo: number): Note[] {
+  const passo = 0.13;
+  let t = 0;
+  const out: Note[] = [{ freq: baixo, at: 0, dur: 0.9, gain: 0.07, type: 'sine' }];
+  for (const [freq, colcheias] of notas) {
+    out.push({ freq, at: t, dur: Math.max(0.16, colcheias * passo * 1.4), gain: 0.11, type: 'triangle' });
+    t += colcheias * passo;
+  }
+  return out;
+}
+
+/**
+ * Musiquinhas de acerto (~1 s, Dó maior, alegres e macias). Tocam em rodízio
+ * para não cansar. Feitas aqui, nota por nota: nenhuma música de terceiros.
+ */
+const MUSIQUINHAS: Note[][] = [
+  jingle(
+    [
+      [N.C5, 1],
+      [N.E5, 1],
+      [N.G5, 1],
+      [N.E5, 1],
+      [N.G5, 1],
+      [N.C5 * 2, 3],
+    ],
+    N.C4,
+  ),
+  jingle(
+    [
+      [N.G4, 1],
+      [N.C5, 1],
+      [N.D5, 1],
+      [N.E5, 2],
+      [N.D5, 1],
+      [N.E5, 3],
+    ],
+    N.C4,
+  ),
+  jingle(
+    [
+      [N.E5, 1],
+      [N.D5, 1],
+      [N.E5, 1],
+      [N.G5, 2],
+      [N.A5, 1],
+      [N.G5, 3],
+    ],
+    N.C4,
+  ),
+  jingle(
+    [
+      [N.C5, 1],
+      [N.C5, 1],
+      [N.G5, 2],
+      [N.E5, 1],
+      [N.F5, 1],
+      [N.G5, 3],
+    ],
+    N.C4,
+  ),
+  jingle(
+    [
+      [N.G4, 1],
+      [N.B4, 1],
+      [N.D5, 1],
+      [N.G5, 2],
+      [N.D5, 1],
+      [N.G5, 3],
+    ],
+    N.G3,
+  ),
+];
+let proxima = 0;
+
 export const sfx = {
   play(name: SfxName) {
     try {
       playNotes(SONS[name]);
     } catch {
       /* som nunca pode quebrar o jogo */
+    }
+  },
+  /** Musiquinha de comemoração (a próxima do rodízio). */
+  musiquinha() {
+    try {
+      playNotes(MUSIQUINHAS[proxima++ % MUSIQUINHAS.length]!);
+    } catch {
+      /* idem */
     }
   },
 };

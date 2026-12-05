@@ -5,18 +5,31 @@ import { Mascot } from '@/components/child/Mascot';
 import { Picture } from '@/components/pictures/Picture';
 import type { Sticker } from '@/content/schema';
 import { ACHIEVEMENTS } from '@/engine/achievements';
+import { BauSurpresa } from './BauSurpresa';
 
 type Props = {
   stars: number;
   sticker: Sticker | null;
   achievements?: string[];
+  /** Amigos novos do baú de surpresas. */
+  friends?: string[];
   mascot: string;
+  onFriends?: () => void;
   onPlayMore: () => void;
   onRest: () => void;
 };
 
 /** Fim de sessão: sempre uma celebração grande. Mostra estrelas e figurinha ganhas. */
-export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMore, onRest }: Props) {
+export function SessionEnd({
+  stars,
+  sticker,
+  achievements = [],
+  friends = [],
+  mascot,
+  onFriends = () => {},
+  onPlayMore,
+  onRest,
+}: Props) {
   const won = ACHIEVEMENTS.filter((a) => achievements.includes(a.id));
   return (
     <main
@@ -73,6 +86,7 @@ export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMo
           ))}
         </motion.ul>
       )}
+      {friends.length > 0 && <BauSurpresa ids={friends} onVerAmigos={onFriends} />}
       <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
         <BigButton
           tom="verde"

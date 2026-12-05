@@ -16,7 +16,7 @@ export function RestScreen() {
       <TopBar
         onListen={() => void voice.speak(FRASES.horaDescansar)}
         onHome={() => navigate('/')}
-        homeLabel="Trocar de criança (segure)"
+        homeLabel="Trocar de criança"
       />
       <main
         className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center"

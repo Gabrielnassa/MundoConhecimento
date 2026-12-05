@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
-import { FRASES } from '@/audio/phrases';
+import { EXTRAS, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
 import { trailSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
@@ -14,6 +14,13 @@ import { cn } from '@/lib/cn';
 import { useApp } from '@/store/appStore';
 import { RestScreen } from './RestScreen';
 import { useDailyLimitReached } from './useDailyLimit';
+
+const EXTRAS_MUNDO = [
+  { to: '/desenhar', icone: '🎨', nome: 'Desenhar', tom: 'pessego', falar: EXTRAS.desenhar },
+  { to: '/cantar', icone: '🎵', nome: 'Cantar', tom: 'lilas', falar: EXTRAS.cantar },
+  { to: '/falar-figuras', icone: '🗣️', nome: 'Falar com figuras', tom: 'azul', falar: EXTRAS.prancha },
+  { to: '/amigos', icone: '🏡', nome: 'Meus amigos', tom: 'verde', falar: EXTRAS.meusAmigos },
+] as const;
 
 /** Mundo: os lugares (trilhas) como ilhas com mascote. A voz diz o nome ao tocar. */
 export function WorldPage() {
@@ -34,7 +41,7 @@ export function WorldPage() {
           navigate('/');
         }}
         homeIcon="👥"
-        homeLabel="Trocar de criança (segure)"
+        homeLabel="Trocar de criança"
       >
         <div className="flex items-center justify-center gap-3">
           <Avatar id={child.avatar} className="h-14 w-14" />
@@ -74,6 +81,28 @@ export function WorldPage() {
                 <span className="text-[1.15em] leading-tight font-semibold">{t.name}</span>
               </button>
             </motion.li>
+          ))}
+        </ul>
+        {/* Brincar livre: sem acerto nem erro. */}
+        <ul
+          className="flex w-full max-w-5xl flex-wrap justify-center gap-3 sm:gap-4"
+          aria-label="Mais brincadeiras"
+        >
+          {EXTRAS_MUNDO.map((x) => (
+            <li key={x.to}>
+              <BigButton
+                tom={x.tom}
+                data-testid={`extra-${x.to.slice(1)}`}
+                className="h-28 w-36 flex-col gap-1 px-2 text-[0.95em] leading-tight sm:w-40"
+                onClick={() => navigate(x.to)}
+                falar={x.falar}
+              >
+                <span className="text-[2.6rem] leading-none" aria-hidden="true">
+                  {x.icone}
+                </span>
+                {x.nome}
+              </BigButton>
+            </li>
           ))}
         </ul>
         <div className="flex flex-wrap justify-center gap-4">

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { HoldButton } from './HoldButton';
 import { sfx } from '@/audio/sfx';
 import { cn } from '@/lib/cn';
 
@@ -35,7 +34,7 @@ function SpeakerIcon() {
 type Props = {
   /** Repete o enunciado em áudio. */
   onListen?: () => void;
-  /** Voltar (segurar 1 s). */
+  /** Voltar (um toque só, pedido do usuário; antes era segurar 1 s). */
   onHome?: () => void;
   homeIcon?: string;
   homeLabel?: string;
@@ -51,7 +50,7 @@ export function TopBar({
   onListen,
   onHome,
   homeIcon = '🏠',
-  homeLabel = 'Voltar ao mapa (segure)',
+  homeLabel = 'Voltar ao mapa',
   children,
   className,
 }: Props) {
@@ -77,9 +76,19 @@ export function TopBar({
       <div className="min-w-0 flex-1">{children}</div>
       <div className="h-20 w-20 shrink-0">
         {onHome && (
-          <HoldButton onConfirm={onHome} label={homeLabel}>
-            {homeIcon}
-          </HoldButton>
+          <button
+            type="button"
+            aria-label={homeLabel}
+            title={homeLabel}
+            data-testid="voltar"
+            className="borda-crianca flex h-20 w-20 items-center justify-center rounded-full bg-cartao text-[2.8rem] leading-none shadow-[0_5px_0_0_var(--color-borda)] active:translate-y-1 active:shadow-[0_2px_0_0_var(--color-borda)]"
+            onClick={() => {
+              sfx.play('pop');
+              onHome();
+            }}
+          >
+            <span aria-hidden="true">{homeIcon}</span>
+          </button>
         )}
       </div>
     </header>

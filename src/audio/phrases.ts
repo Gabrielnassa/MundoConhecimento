@@ -52,7 +52,6 @@ export const FRASES = {
   escolhaLugar: p('Escolha um lugar para brincar!', 'geral/escolha_lugar.mp3'),
   escolhaFase: p('Toque na parada que brilha!', 'geral/escolha_fase.mp3'),
   primeiroEsta: p('Primeiro, vamos nesta aqui!', 'geral/primeiro_esta.mp3'),
-  segureParaSair: p('Segure a casinha para sair.', 'geral/segure_sair.mp3'),
 
   fimSessao: p('Você terminou! Que orgulho!', 'sessao/fim_sessao.mp3'),
   ganhouFigurinha: p('Você ganhou uma figurinha!', 'sessao/ganhou_figurinha.mp3'),
@@ -143,6 +142,32 @@ export const CONQUISTAS = {
 } as const satisfies Record<string, Phrase>;
 
 /** Frases da coleção e do calendário. */
+/** Baú de surpresas, fazendinha, desenho, músicas e prancha (lugares extras). */
+export const EXTRAS = {
+  temBau: p('Tem um baú para você!', 'extras/tem_bau.mp3'),
+  toqueBau: p('Toque no baú!', 'extras/toque_bau.mp3'),
+  amigoNovo: p('Um amigo novo!', 'extras/amigo_novo.mp3'),
+  meusAmigos: p('Meus amigos!', 'extras/meus_amigos.mp3'),
+  toqueAmigo: p('Toque num amigo!', 'extras/toque_amigo.mp3'),
+  maisEstrelas: p('Mais estrelas, mais amigos!', 'extras/mais_estrelas.mp3'),
+  desenhar: p('Vamos desenhar!', 'extras/desenhar.mp3'),
+  escolhaCor: p('Escolha uma cor!', 'extras/escolha_cor.mp3'),
+  pintar: p('Toque para pintar!', 'extras/pintar.mp3'),
+  guardei: p('Guardei seu desenho!', 'extras/guardei.mp3'),
+  pincel: p('Pincel!', 'extras/pincel.mp3'),
+  balde: p('Balde de tinta!', 'extras/balde.mp3'),
+  borracha: p('Borracha!', 'extras/borracha.mp3'),
+  carimbo: p('Carimbo!', 'extras/carimbo.mp3'),
+  desfazer: p('Desfazer!', 'extras/desfazer.mp3'),
+  outroDesenho: p('Outro desenho!', 'extras/outro_desenho.mp3'),
+  folhaBranca: p('Folha em branco!', 'extras/folha_branca.mp3'),
+  cantar: p('Vamos cantar!', 'extras/cantar.mp3'),
+  escolhaMusica: p('Escolha uma música!', 'extras/escolha_musica.mp3'),
+  canteJunto: p('Cante junto comigo!', 'extras/cante_junto.mp3'),
+  prancha: p('Fale com figuras!', 'extras/prancha.mp3'),
+  toqueFigura: p('Toque nas figuras!', 'extras/toque_figura.mp3'),
+};
+
 export const COLECAO = {
   brinqueParaGanhar: p('Brinque para ganhar mais!', 'colecao/brinque_para_ganhar.mp3'),
   voceBrincouEm: p('Você brincou em', 'colecao/voce_brincou_em.mp3'),

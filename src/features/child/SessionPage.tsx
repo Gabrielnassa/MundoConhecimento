@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { ActivityRenderer } from '@/activities/ActivityRenderer';
 import { promptPhrase } from '@/activities/prompt';
-import { CONQUISTAS, FALA, FRASES } from '@/audio/phrases';
+import { CONQUISTAS, EXTRAS, FALA, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
 import { celebrateSpeech, nameSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
@@ -13,7 +13,7 @@ import { ProgressFruits } from '@/components/child/ProgressFruits';
 import { TopBar } from '@/components/child/TopBar';
 import { activitiesOfTrail, getPhase, getTrail } from '@/content';
 import { alvoFala, type AlvoFala } from '@/content/falaAlvo';
-import { takeNewAchievements } from '@/data/achievements';
+import { takeNewAchievements, takeNewFriends } from '@/data/achievements';
 import { requestSync } from '@/store/syncStore';
 import { abandonSession, finishSession, recordAttempt, recordSpeech, startSession } from '@/data/gameplay';
 import { repo } from '@/data/repo';
@@ -49,7 +49,9 @@ export function SessionPage() {
   const [flyingStar, setFlyingStar] = useState(0);
   const [descansando, setDescansando] = useState(false);
   /** "Agora fale!" aberto: a palavra e quem espera a resposta. */
-  const [fala, setFala] = useState<{ alvo: AlvoFala; resolve: (s: SpeechOutcome | null) => void } | null>(null);
+  const [fala, setFala] = useState<{ alvo: AlvoFala; resolve: (s: SpeechOutcome | null) => void } | null>(
+    null,
+  );
   const reduced = !!settings?.reducedMotion;
 
   const begin = useCallback(async () => {
@@ -104,10 +106,12 @@ export function SessionPage() {
     if (!s.session || !phase) return;
     const { newSticker } = await finishSession(s.session, phase);
     const fresh = await takeNewAchievements(s.session.childId);
+    const amigos = await takeNewFriends(s.session.childId);
     requestSync();
     useSessionStore.getState().finish(
       newSticker,
       fresh.map((a) => a.id),
+      amigos.map((a) => a.id),
     );
     sfx.play('fanfarra');
     soltarConfete('grande', reduced);
@@ -115,6 +119,7 @@ export function SessionPage() {
       FRASES.fimSessao,
       ...(newSticker ? [FRASES.ganhouFigurinha] : []),
       ...(fresh.length ? [CONQUISTAS.novaConquista, ...fresh.map((a) => a.speak)] : []),
+      ...(amigos.length ? [EXTRAS.temBau] : []),
     ]);
   }, [phase, reduced]);
 
@@ -130,13 +135,16 @@ export function SessionPage() {
       const planned = s.planned[s.index];
       if (!s.session || !planned || !child || !settings) return;
       const streak = s.celebrate(outcome.result === 'correct');
-      sfx.play('acerto');
+      // Todo acerto é festa: musiquinha + confete (com movimento reduzido, só o "plim").
+      if (reduced) sfx.play('acerto');
+      else sfx.musiquinha();
+      soltarConfete('pequeno', reduced);
       setFlyingStar((n) => n + 1);
       if (isStreakCelebration(streak)) {
         setTimeout(() => {
           sfx.play('festa');
-          soltarConfete('pequeno', reduced);
-        }, 350);
+          soltarConfete('grande', reduced);
+        }, 450);
       }
       const phrase =
         outcome.result === 'demonstrated' ? FRASES.aprendeu : nextSuccessPhrase(child.tratamento);
@@ -201,7 +209,12 @@ export function SessionPage() {
         stars={st.planned.length}
         sticker={st.newSticker ? phase.sticker : null}
         achievements={st.achievements}
+        friends={st.friends}
         mascot={trail.mascot}
+        onFriends={() => {
+          voice.stop();
+          navigate('/amigos');
+        }}
         onPlayMore={() => {
           voice.stop();
           void begin();

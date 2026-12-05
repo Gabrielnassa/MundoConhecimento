@@ -22,6 +22,8 @@ type SessionState = {
   newSticker: boolean;
   /** Conquistas ganhas nesta sessão (ids). */
   achievements: string[];
+  /** Amigos novos do baú de surpresas (ids). */
+  friends: string[];
   reset: () => void;
   start: (session: Session, planned: PlannedActivity[]) => void;
   setSession: (session: Session) => void;
@@ -29,7 +31,7 @@ type SessionState = {
   addStar: () => void;
   waitNext: () => void;
   next: () => void;
-  finish: (newSticker: boolean, achievements?: string[]) => void;
+  finish: (newSticker: boolean, achievements?: string[], friends?: string[]) => void;
   setMood: (mood: MascotMood) => void;
 };
 
@@ -44,6 +46,7 @@ const initial = {
   moodPulse: 0,
   newSticker: false,
   achievements: [] as string[],
+  friends: [] as string[],
 };
 
 export const useSessionStore = create<SessionState>((set, get) => ({
@@ -66,11 +69,12 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       mood: 'feliz',
       stars: Math.max(get().stars, get().index + 1),
     }),
-  finish: (newSticker, achievements = []) =>
+  finish: (newSticker, achievements = [], friends = []) =>
     set({
       status: 'fim',
       newSticker,
       achievements,
+      friends,
       mood: 'festa',
       moodPulse: get().moodPulse + 1,
       stars: get().planned.length,

@@ -219,6 +219,36 @@ palavra, livro de figuras, música com pausa, escolher no lanche, falar de
 frente e comemorar a tentativa [32] [33] [34]. A família é quem mais conversa
 com a criança: o app é um ponto de partida para brincar junto.
 
+### Lugares livres: desenhar, cantar, falar com figuras e amigos
+
+Pedido do usuário: mais festa no acerto, recompensa melhor, música infantil e
+área de desenho. O que entrou e por quê:
+
+- **Festa a cada acerto:** confete pequeno + uma musiquinha curta (5 jingles
+  sintetizados, volume baixo); sequência de acertos solta o confete grande.
+  Com "menos movimento" ligado, só o som. Nada se perde no erro: crianças com
+  SD tendem a evitar tarefas quando erram muito [28], então a festa é para a
+  tentativa e o acerto, nunca castigo.
+- **Recompensa que cresce:** cada 8 estrelas trazem um **amigo da fazendinha**
+  (24 bichos, cada um com o seu som). O baú abre no fim da sessão, a criança
+  toca e o bicho fala ("A vaca faz muuu!") — vocabulário e onomatopeia junto
+  da recompensa. A coleção não se perde nem expira.
+- **Cantar:** seis cantigas com **melodias de domínio público** e letra
+  própria, com a letra acendendo sílaba por sílaba, botão 🐢 Devagar e um
+  tambor para acompanhar. Música ajuda ritmo, atenção, memória e fala na SD
+  [29]. **Não** usamos músicas, personagens nem nomes de marcas (ex.: Galinha
+  Pintadinha): são obras protegidas.
+- **Desenhar:** pintar contornos com o balde (um toque pinta a área toda: bom
+  para quem ainda não controla o traço), pincel grosso, carimbos e folha
+  branca. Coordenação motora fina e escolha de cores, sem certo nem errado.
+- **Falar com figuras:** prancha de comunicação alternativa (6 grupos: quero,
+  comer, sinto, brincar, pessoas, ir para). A criança toca e o app fala; as
+  figuras formam uma frase curta. CAA não atrapalha a fala, ajuda [13] [15];
+  é útil também para crianças autistas.
+- **Limites saudáveis continuam:** o pedido falava em "deixar a criança presa
+  no app"; preferimos motivação boa: o limite diário e o "Descansar" ficam, e
+  as dicas para casa levam a brincadeira para fora da tela.
+
 ## Limitações
 
 - As imagens ainda são **emojis**. O _See and Learn_ recomenda fotos reais e

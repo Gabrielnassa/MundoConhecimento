@@ -25,7 +25,7 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   O teste `src/content/content.test.ts` barra palavras proibidas no conteúdo.
 - Alvos de toque ≥ 80 px na criança (mínimo absoluto 64 px), fonte ≥ 24 px.
 - Toda instrução: imagem + texto visível + voz, com botão 🔊 "Ouvir de novo" sempre no canto superior esquerdo
-  e 🏠 "Voltar" (segurar 1 s) no direito.
+  e 🏠 "Voltar" (um toque só, pedido do usuário) no direito.
 - Zero rastreadores de terceiros, zero anúncios, zero scripts externos. Fontes vêm do npm (@fontsource).
 - Não baixar imagens/sons/fontes da internet. Imagens são SVG próprios ou emoji (placeholder).
   O que falta produzir fica em `ASSETS-PENDENTES.md`.
@@ -74,11 +74,19 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   `content/silabas.ts`); a criança fala e toca cada bolinha (ou o microfone acende). Sem botão "Eu falei!".
   Página da fono: `/adulto/crianca/:id/fala` (sons do treino = `settings.speechTargets`, só filtra o lugar "Falar").
 
+- Lugares livres (sem pontos, ficam no mundo, rotas lazy): `/desenhar` (`DesenharPage`, contornos e cores em
+  `content/desenhos.ts`, balde em `features/child/desenho/floodFill.ts`; desenhos só no aparelho, store `drawings`
+  da IndexedDB v3, máx. `MAX_DESENHOS`), `/cantar` (`CantarPage`, cantigas de **domínio público** com letra própria em
+  `content/cantigas.ts`, tocadas por `audio/cantiga.ts`), `/falar-figuras` (prancha de comunicação, `content/prancha.ts`)
+  e `/amigos` (fazendinha: 1 amigo a cada `ESTRELAS_POR_AMIGO` estrelas, `content/amigos.ts`; o baú do fim da sessão
+  mostra os novos, `takeNewFriends`). Nunca usar músicas, nomes ou personagens de marcas (ex.: Galinha Pintadinha).
+- Acerto: confete pequeno + `sfx.musiquinha()` (jingles sintetizados); sequência de acertos = confete grande.
+
 ## Documentos
 
 `docs/PLANO.md` (plano, perguntas em aberto), `docs/adaptacao.md`, `docs/metricas.md`,
 `docs/privacidade.md`, `docs/supabase.md`, `docs/pesquisa-atividades.md` (base pedagógica e fontes),
-`docs/voz.md` (voz sintética e gravação), `ASSETS-PENDENTES.md` (gerado).
+`docs/voz.md` (voz sintética e gravação), `docs/MELHORIAS.md` (próximos passos), `ASSETS-PENDENTES.md` (gerado).
 
 - Imagens do conteúdo são strings: `emoji:🍎`, `shape:circulo:azul`, `face:feliz`, `money:nota-2`,
   `dots:3`, `text:A`, `color:azul`, `mascot:pingo`, `img:/arquivo.svg`, com `@0.5` para escala.

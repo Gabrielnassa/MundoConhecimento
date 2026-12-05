@@ -16,6 +16,10 @@ const rec = await import(ROOT + 'src/audio/recordings.ts');
 const { gerarNomes } = await import(ROOT + 'src/content/nomes.ts');
 const { ROUPAS } = await import(ROOT + 'src/content/roupas.ts');
 const { alvoFala } = await import(ROOT + 'src/content/falaAlvo.ts');
+const { AMIGOS } = await import(ROOT + 'src/content/amigos.ts');
+const { CONTORNOS, CORES_DESENHO } = await import(ROOT + 'src/content/desenhos.ts');
+const { CANTIGAS } = await import(ROOT + 'src/content/cantigas.ts');
+const { PRANCHA } = await import(ROOT + 'src/content/prancha.ts');
 
 /** Arquivos que existem em public/audio/ (manifest) e quais deles são voz sintética. */
 export function audioStatus() {
@@ -56,6 +60,29 @@ export function listarFalas() {
   for (const p of Object.values(phrases.BOCA)) add('Fala (boca esperta)', p.text, p.file);
   for (const p of Object.values(phrases.DANCA)) add('Música e dança (movimentos)', p.text, p.file);
   for (const p of Object.values(phrases.CONQUISTAS)) add('Conquistas', p.text, p.file);
+  for (const p of Object.values(phrases.EXTRAS))
+    add('Lugares extras (baú, desenho, músicas, prancha)', p.text, p.file);
+  for (const c of CORES_DESENHO) {
+    const f = rec.nameSpeech(c.nome);
+    add('Lugares extras (baú, desenho, músicas, prancha)', f.text, f.file);
+  }
+  for (const c of CONTORNOS) {
+    const f = rec.nameSpeech(c.nome);
+    add('Lugares extras (baú, desenho, músicas, prancha)', f.text, f.file);
+  }
+  for (const a of AMIGOS) {
+    const f = rec.amigoSpeech(a);
+    add('Meus amigos (bichos da fazendinha)', f.text, f.file);
+  }
+  for (const c of CANTIGAS) {
+    const f = rec.cantigaSpeech(c);
+    add('Cantigas (nome da música)', f.text, f.file);
+  }
+  for (const cat of PRANCHA)
+    for (const f of [cat.nome, ...cat.cartoes.flatMap((c) => [c.texto, ...(c.fem ? [c.fem] : [])])].map(
+      rec.pranchaSpeech,
+    ))
+      add('Prancha de comunicação', f.text, f.file);
   for (const p of Object.values(phrases.COLECAO)) add('Coleção e calendário', p.text, p.file);
   for (let n = 0; n <= 20; n++) {
     const p = phrases.numeroFalado(n);

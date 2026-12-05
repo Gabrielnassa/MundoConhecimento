@@ -10,6 +10,7 @@ import type {
   ChildSettings,
   Classroom,
   Consent,
+  Drawing,
   Reward,
   Session,
   SpeechTrial,
@@ -17,7 +18,7 @@ import type {
 } from './types';
 
 export const DB_NAME = 'mundo-do-conhecimento';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 export interface MundoDB extends DBSchema {
   children: { key: string; value: Child };
@@ -25,9 +26,15 @@ export interface MundoDB extends DBSchema {
   sessions: { key: string; value: Session; indexes: { childId: string; synced: number } };
   attempts: { key: string; value: Attempt; indexes: { childId: string; sessionId: string; synced: number } };
   /** Tentativas de fala (versão 2 do banco). */
-  speech: { key: string; value: SpeechTrial; indexes: { childId: string; sessionId: string; synced: number } };
+  speech: {
+    key: string;
+    value: SpeechTrial;
+    indexes: { childId: string; sessionId: string; synced: number };
+  };
   skillProgress: { key: [string, string]; value: SkillProgress; indexes: { childId: string } };
   rewards: { key: string; value: Reward; indexes: { childId: string } };
+  /** Desenhos (versão 3 do banco). Só no aparelho. */
+  drawings: { key: string; value: Drawing; indexes: { childId: string } };
   consents: { key: string; value: Consent };
   classrooms: { key: string; value: Classroom };
   sus: { key: string; value: SusResponse };
@@ -42,6 +49,7 @@ export type StoreName =
   | 'speech'
   | 'skillProgress'
   | 'rewards'
+  | 'drawings'
   | 'consents'
   | 'classrooms'
   | 'sus'
@@ -77,6 +85,9 @@ export function getDB(): Promise<IDBPDatabase<MundoDB>> {
           speech.createIndex('childId', 'childId');
           speech.createIndex('sessionId', 'sessionId');
           speech.createIndex('synced', 'synced');
+        }
+        if (oldVersion < 3) {
+          db.createObjectStore('drawings', { keyPath: 'id' }).createIndex('childId', 'childId');
         }
       },
     });

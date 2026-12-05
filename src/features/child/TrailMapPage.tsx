@@ -50,7 +50,7 @@ export function TrailMapPage() {
       <TopBar
         onListen={() => void voice.speak(FRASES.escolhaFase)}
         onHome={() => navigate('/mundo')}
-        homeLabel="Voltar ao mundo (segure)"
+        homeLabel="Voltar ao mundo"
       >
         <h1 className="text-center text-[1.2em] font-semibold">{trail.name}</h1>
       </TopBar>

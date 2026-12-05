@@ -1,4 +1,5 @@
 import { TRAILS, getActivity } from '@/content';
+import { AMIGOS, amigosGanhos } from '@/content/amigos';
 import {
   earnedAchievements,
   newAchievements,
@@ -43,4 +44,18 @@ export async function takeNewAchievements(childId: string) {
   const fresh = newAchievements(input, seen);
   if (fresh.length) await repo.setMeta(seenKey(childId), [...seen, ...fresh.map((a) => a.id)]);
   return fresh;
+}
+
+const amigosKey = (childId: string) => `amigosVistos:${childId}`;
+
+/**
+ * Amigos que o baú de surpresas ainda não mostrou (um a cada
+ * ESTRELAS_POR_AMIGO estrelas); marca como vistos.
+ */
+export async function takeNewFriends(childId: string) {
+  const ganhos = amigosGanhos(totalStars(await loadAchievementInput(childId)));
+  const vistos = (await repo.getMeta<number>(amigosKey(childId))) ?? 0;
+  if (ganhos <= vistos) return [];
+  await repo.setMeta(amigosKey(childId), ganhos);
+  return AMIGOS.slice(vistos, ganhos);
 }

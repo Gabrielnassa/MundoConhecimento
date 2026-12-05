@@ -120,6 +120,15 @@ export type SpeechTrial = SpeechOutcome & {
   synced: Synced;
 };
 
+/** Desenho da criança (lugar "Desenhar"). Fica só no aparelho: não sincroniza. */
+export type Drawing = {
+  id: string;
+  childId: string;
+  /** Imagem JPEG (data URL), no máximo ~800 px de largura. */
+  image: string;
+  createdAt: string;
+};
+
 export type Reward = {
   id: string;
   childId: string;
