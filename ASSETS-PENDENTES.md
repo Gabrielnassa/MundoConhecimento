@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **526 de 1125** com arquivo: 0 gravados por pessoa, 526 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **594 de 1125** com arquivo: 0 gravados por pessoa, 594 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 158 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -399,7 +399,7 @@ com licença clara e registrada.
 | 🤖 | Surpreso! | `palavras/surpreso.mp3` |  |
 | 🤖 | Morango! | `palavras/morango.mp3` |  |
 
-## Enunciados — nomes (99/399)
+## Enunciados — nomes (167/399)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -502,74 +502,74 @@ com licença clara e registrada.
 | 🤖 | Ache o biscoito igual. | `atividades/no-comidas-biscoito-igual.mp3` | no-comidas-biscoito-igual |
 | 🤖 | Toque no biscoito. | `atividades/no-comidas-biscoito-cade.mp3` | no-comidas-biscoito-cade |
 | 🤖 | Fale comigo: biscoito! | `atividades/no-comidas-biscoito-fale.mp3` | no-comidas-biscoito-fale |
-| ⏳ | Ache a palavra biscoito. | `atividades/no-comidas-biscoito-palavra.mp3` | no-comidas-biscoito-palavra |
-| ⏳ | Ache o queijo igual. | `atividades/no-comidas-queijo-igual.mp3` | no-comidas-queijo-igual |
-| ⏳ | Cadê o queijo? | `atividades/no-comidas-queijo-cade.mp3` | no-comidas-queijo-cade |
-| ⏳ | Fale comigo: queijo! | `atividades/no-comidas-queijo-fale.mp3` | no-comidas-queijo-fale |
-| ⏳ | Ache a palavra queijo. | `atividades/no-comidas-queijo-palavra.mp3` | no-comidas-queijo-palavra |
-| ⏳ | Ache a cenoura igual. | `atividades/no-comidas-cenoura-igual.mp3` | no-comidas-cenoura-igual |
-| ⏳ | Toque na cenoura. | `atividades/no-comidas-cenoura-cade.mp3` | no-comidas-cenoura-cade |
-| ⏳ | Fale comigo: cenoura! | `atividades/no-comidas-cenoura-fale.mp3` | no-comidas-cenoura-fale |
-| ⏳ | Ache a palavra cenoura. | `atividades/no-comidas-cenoura-palavra.mp3` | no-comidas-cenoura-palavra |
-| ⏳ | Ache o milho igual. | `atividades/no-comidas-milho-igual.mp3` | no-comidas-milho-igual |
-| ⏳ | Cadê o milho? | `atividades/no-comidas-milho-cade.mp3` | no-comidas-milho-cade |
-| ⏳ | Fale comigo: milho! | `atividades/no-comidas-milho-fale.mp3` | no-comidas-milho-fale |
-| ⏳ | Ache a palavra milho. | `atividades/no-comidas-milho-palavra.mp3` | no-comidas-milho-palavra |
-| ⏳ | O que a gente bebe? | `atividades/no-comidas-pergunta-1.mp3` | no-comidas-pergunta-1 |
-| ⏳ | Qual fruta é amarela? | `atividades/no-comidas-pergunta-2.mp3` | no-comidas-pergunta-2 |
-| ⏳ | Qual fruta é vermelha? | `atividades/no-comidas-pergunta-3.mp3` | no-comidas-pergunta-3 |
-| ⏳ | O que a galinha bota? | `atividades/no-comidas-pergunta-4.mp3` | no-comidas-pergunta-4 |
-| ⏳ | O que tem na festa? | `atividades/no-comidas-pergunta-5.mp3` | no-comidas-pergunta-5 |
-| ⏳ | O que o coelho come? | `atividades/no-comidas-pergunta-6.mp3` | no-comidas-pergunta-6 |
-| ⏳ | O que o rato come? | `atividades/no-comidas-pergunta-7.mp3` | no-comidas-pergunta-7 |
-| ⏳ | Qual é de comer? | `atividades/no-comidas-grupo-1.mp3` | no-comidas-grupo-1 |
-| ⏳ | Qual é de comer? | `atividades/no-comidas-grupo-2.mp3` | no-comidas-grupo-2 |
-| ⏳ | Comer ou vestir? | `atividades/no-comidas-separar.mp3` | no-comidas-separar |
-| ⏳ | Ache os pares! | `atividades/no-comidas-memoria.mp3` | no-comidas-memoria |
-| ⏳ | Ache a cama igual. | `atividades/no-casa-cama-igual.mp3` | no-casa-cama-igual |
-| ⏳ | Cadê a cama? | `atividades/no-casa-cama-cade.mp3` | no-casa-cama-cade |
-| ⏳ | Fale comigo: cama! | `atividades/no-casa-cama-fale.mp3` | no-casa-cama-fale |
-| ⏳ | Ache a palavra cama. | `atividades/no-casa-cama-palavra.mp3` | no-casa-cama-palavra |
-| ⏳ | Ache a cadeira igual. | `atividades/no-casa-cadeira-igual.mp3` | no-casa-cadeira-igual |
-| ⏳ | Toque na cadeira. | `atividades/no-casa-cadeira-cade.mp3` | no-casa-cadeira-cade |
-| ⏳ | Fale comigo: cadeira! | `atividades/no-casa-cadeira-fale.mp3` | no-casa-cadeira-fale |
-| ⏳ | Ache a palavra cadeira. | `atividades/no-casa-cadeira-palavra.mp3` | no-casa-cadeira-palavra |
-| ⏳ | Ache o sofá igual. | `atividades/no-casa-sofa-igual.mp3` | no-casa-sofa-igual |
-| ⏳ | Cadê o sofá? | `atividades/no-casa-sofa-cade.mp3` | no-casa-sofa-cade |
-| ⏳ | Fale comigo: sofá! | `atividades/no-casa-sofa-fale.mp3` | no-casa-sofa-fale |
-| ⏳ | Ache a palavra sofá. | `atividades/no-casa-sofa-palavra.mp3` | no-casa-sofa-palavra |
-| ⏳ | Ache a porta igual. | `atividades/no-casa-porta-igual.mp3` | no-casa-porta-igual |
-| ⏳ | Toque na porta. | `atividades/no-casa-porta-cade.mp3` | no-casa-porta-cade |
-| ⏳ | Fale comigo: porta! | `atividades/no-casa-porta-fale.mp3` | no-casa-porta-fale |
-| ⏳ | Ache a palavra porta. | `atividades/no-casa-porta-palavra.mp3` | no-casa-porta-palavra |
-| ⏳ | Ache a televisão igual. | `atividades/no-casa-televisao-igual.mp3` | no-casa-televisao-igual |
-| ⏳ | Cadê a televisão? | `atividades/no-casa-televisao-cade.mp3` | no-casa-televisao-cade |
-| ⏳ | Fale comigo: televisão! | `atividades/no-casa-televisao-fale.mp3` | no-casa-televisao-fale |
-| ⏳ | Ache a palavra televisão. | `atividades/no-casa-televisao-palavra.mp3` | no-casa-televisao-palavra |
-| ⏳ | Ache o chuveiro igual. | `atividades/no-casa-chuveiro-igual.mp3` | no-casa-chuveiro-igual |
-| ⏳ | Toque no chuveiro. | `atividades/no-casa-chuveiro-cade.mp3` | no-casa-chuveiro-cade |
-| ⏳ | Fale comigo: chuveiro! | `atividades/no-casa-chuveiro-fale.mp3` | no-casa-chuveiro-fale |
-| ⏳ | Ache a palavra chuveiro. | `atividades/no-casa-chuveiro-palavra.mp3` | no-casa-chuveiro-palavra |
-| ⏳ | Ache a privada igual. | `atividades/no-casa-privada-igual.mp3` | no-casa-privada-igual |
-| ⏳ | Cadê a privada? | `atividades/no-casa-privada-cade.mp3` | no-casa-privada-cade |
-| ⏳ | Fale comigo: privada! | `atividades/no-casa-privada-fale.mp3` | no-casa-privada-fale |
-| ⏳ | Ache a palavra privada. | `atividades/no-casa-privada-palavra.mp3` | no-casa-privada-palavra |
-| ⏳ | Ache a escova igual. | `atividades/no-casa-escova-igual.mp3` | no-casa-escova-igual |
-| ⏳ | Toque na escova. | `atividades/no-casa-escova-cade.mp3` | no-casa-escova-cade |
-| ⏳ | Fale comigo: escova! | `atividades/no-casa-escova-fale.mp3` | no-casa-escova-fale |
-| ⏳ | Ache a palavra escova. | `atividades/no-casa-escova-palavra.mp3` | no-casa-escova-palavra |
-| ⏳ | Ache o sabonete igual. | `atividades/no-casa-sabonete-igual.mp3` | no-casa-sabonete-igual |
-| ⏳ | Cadê o sabonete? | `atividades/no-casa-sabonete-cade.mp3` | no-casa-sabonete-cade |
-| ⏳ | Fale comigo: sabonete! | `atividades/no-casa-sabonete-fale.mp3` | no-casa-sabonete-fale |
-| ⏳ | Ache a palavra sabonete. | `atividades/no-casa-sabonete-palavra.mp3` | no-casa-sabonete-palavra |
-| ⏳ | Ache o copo igual. | `atividades/no-casa-copo-igual.mp3` | no-casa-copo-igual |
-| ⏳ | Toque no copo. | `atividades/no-casa-copo-cade.mp3` | no-casa-copo-cade |
-| ⏳ | Fale comigo: copo! | `atividades/no-casa-copo-fale.mp3` | no-casa-copo-fale |
-| ⏳ | Ache a palavra copo. | `atividades/no-casa-copo-palavra.mp3` | no-casa-copo-palavra |
-| ⏳ | Ache a colher igual. | `atividades/no-casa-colher-igual.mp3` | no-casa-colher-igual |
-| ⏳ | Cadê a colher? | `atividades/no-casa-colher-cade.mp3` | no-casa-colher-cade |
-| ⏳ | Fale comigo: colher! | `atividades/no-casa-colher-fale.mp3` | no-casa-colher-fale |
-| ⏳ | Ache a palavra colher. | `atividades/no-casa-colher-palavra.mp3` | no-casa-colher-palavra |
+| 🤖 | Ache a palavra biscoito. | `atividades/no-comidas-biscoito-palavra.mp3` | no-comidas-biscoito-palavra |
+| 🤖 | Ache o queijo igual. | `atividades/no-comidas-queijo-igual.mp3` | no-comidas-queijo-igual |
+| 🤖 | Cadê o queijo? | `atividades/no-comidas-queijo-cade.mp3` | no-comidas-queijo-cade |
+| 🤖 | Fale comigo: queijo! | `atividades/no-comidas-queijo-fale.mp3` | no-comidas-queijo-fale |
+| 🤖 | Ache a palavra queijo. | `atividades/no-comidas-queijo-palavra.mp3` | no-comidas-queijo-palavra |
+| 🤖 | Ache a cenoura igual. | `atividades/no-comidas-cenoura-igual.mp3` | no-comidas-cenoura-igual |
+| 🤖 | Toque na cenoura. | `atividades/no-comidas-cenoura-cade.mp3` | no-comidas-cenoura-cade |
+| 🤖 | Fale comigo: cenoura! | `atividades/no-comidas-cenoura-fale.mp3` | no-comidas-cenoura-fale |
+| 🤖 | Ache a palavra cenoura. | `atividades/no-comidas-cenoura-palavra.mp3` | no-comidas-cenoura-palavra |
+| 🤖 | Ache o milho igual. | `atividades/no-comidas-milho-igual.mp3` | no-comidas-milho-igual |
+| 🤖 | Cadê o milho? | `atividades/no-comidas-milho-cade.mp3` | no-comidas-milho-cade |
+| 🤖 | Fale comigo: milho! | `atividades/no-comidas-milho-fale.mp3` | no-comidas-milho-fale |
+| 🤖 | Ache a palavra milho. | `atividades/no-comidas-milho-palavra.mp3` | no-comidas-milho-palavra |
+| 🤖 | O que a gente bebe? | `atividades/no-comidas-pergunta-1.mp3` | no-comidas-pergunta-1 |
+| 🤖 | Qual fruta é amarela? | `atividades/no-comidas-pergunta-2.mp3` | no-comidas-pergunta-2 |
+| 🤖 | Qual fruta é vermelha? | `atividades/no-comidas-pergunta-3.mp3` | no-comidas-pergunta-3 |
+| 🤖 | O que a galinha bota? | `atividades/no-comidas-pergunta-4.mp3` | no-comidas-pergunta-4 |
+| 🤖 | O que tem na festa? | `atividades/no-comidas-pergunta-5.mp3` | no-comidas-pergunta-5 |
+| 🤖 | O que o coelho come? | `atividades/no-comidas-pergunta-6.mp3` | no-comidas-pergunta-6 |
+| 🤖 | O que o rato come? | `atividades/no-comidas-pergunta-7.mp3` | no-comidas-pergunta-7 |
+| 🤖 | Qual é de comer? | `atividades/no-comidas-grupo-1.mp3` | no-comidas-grupo-1 |
+| 🤖 | Qual é de comer? | `atividades/no-comidas-grupo-2.mp3` | no-comidas-grupo-2 |
+| 🤖 | Comer ou vestir? | `atividades/no-comidas-separar.mp3` | no-comidas-separar |
+| 🤖 | Ache os pares! | `atividades/no-comidas-memoria.mp3` | no-comidas-memoria |
+| 🤖 | Ache a cama igual. | `atividades/no-casa-cama-igual.mp3` | no-casa-cama-igual |
+| 🤖 | Cadê a cama? | `atividades/no-casa-cama-cade.mp3` | no-casa-cama-cade |
+| 🤖 | Fale comigo: cama! | `atividades/no-casa-cama-fale.mp3` | no-casa-cama-fale |
+| 🤖 | Ache a palavra cama. | `atividades/no-casa-cama-palavra.mp3` | no-casa-cama-palavra |
+| 🤖 | Ache a cadeira igual. | `atividades/no-casa-cadeira-igual.mp3` | no-casa-cadeira-igual |
+| 🤖 | Toque na cadeira. | `atividades/no-casa-cadeira-cade.mp3` | no-casa-cadeira-cade |
+| 🤖 | Fale comigo: cadeira! | `atividades/no-casa-cadeira-fale.mp3` | no-casa-cadeira-fale |
+| 🤖 | Ache a palavra cadeira. | `atividades/no-casa-cadeira-palavra.mp3` | no-casa-cadeira-palavra |
+| 🤖 | Ache o sofá igual. | `atividades/no-casa-sofa-igual.mp3` | no-casa-sofa-igual |
+| 🤖 | Cadê o sofá? | `atividades/no-casa-sofa-cade.mp3` | no-casa-sofa-cade |
+| 🤖 | Fale comigo: sofá! | `atividades/no-casa-sofa-fale.mp3` | no-casa-sofa-fale |
+| 🤖 | Ache a palavra sofá. | `atividades/no-casa-sofa-palavra.mp3` | no-casa-sofa-palavra |
+| 🤖 | Ache a porta igual. | `atividades/no-casa-porta-igual.mp3` | no-casa-porta-igual |
+| 🤖 | Toque na porta. | `atividades/no-casa-porta-cade.mp3` | no-casa-porta-cade |
+| 🤖 | Fale comigo: porta! | `atividades/no-casa-porta-fale.mp3` | no-casa-porta-fale |
+| 🤖 | Ache a palavra porta. | `atividades/no-casa-porta-palavra.mp3` | no-casa-porta-palavra |
+| 🤖 | Ache a televisão igual. | `atividades/no-casa-televisao-igual.mp3` | no-casa-televisao-igual |
+| 🤖 | Cadê a televisão? | `atividades/no-casa-televisao-cade.mp3` | no-casa-televisao-cade |
+| 🤖 | Fale comigo: televisão! | `atividades/no-casa-televisao-fale.mp3` | no-casa-televisao-fale |
+| 🤖 | Ache a palavra televisão. | `atividades/no-casa-televisao-palavra.mp3` | no-casa-televisao-palavra |
+| 🤖 | Ache o chuveiro igual. | `atividades/no-casa-chuveiro-igual.mp3` | no-casa-chuveiro-igual |
+| 🤖 | Toque no chuveiro. | `atividades/no-casa-chuveiro-cade.mp3` | no-casa-chuveiro-cade |
+| 🤖 | Fale comigo: chuveiro! | `atividades/no-casa-chuveiro-fale.mp3` | no-casa-chuveiro-fale |
+| 🤖 | Ache a palavra chuveiro. | `atividades/no-casa-chuveiro-palavra.mp3` | no-casa-chuveiro-palavra |
+| 🤖 | Ache a privada igual. | `atividades/no-casa-privada-igual.mp3` | no-casa-privada-igual |
+| 🤖 | Cadê a privada? | `atividades/no-casa-privada-cade.mp3` | no-casa-privada-cade |
+| 🤖 | Fale comigo: privada! | `atividades/no-casa-privada-fale.mp3` | no-casa-privada-fale |
+| 🤖 | Ache a palavra privada. | `atividades/no-casa-privada-palavra.mp3` | no-casa-privada-palavra |
+| 🤖 | Ache a escova igual. | `atividades/no-casa-escova-igual.mp3` | no-casa-escova-igual |
+| 🤖 | Toque na escova. | `atividades/no-casa-escova-cade.mp3` | no-casa-escova-cade |
+| 🤖 | Fale comigo: escova! | `atividades/no-casa-escova-fale.mp3` | no-casa-escova-fale |
+| 🤖 | Ache a palavra escova. | `atividades/no-casa-escova-palavra.mp3` | no-casa-escova-palavra |
+| 🤖 | Ache o sabonete igual. | `atividades/no-casa-sabonete-igual.mp3` | no-casa-sabonete-igual |
+| 🤖 | Cadê o sabonete? | `atividades/no-casa-sabonete-cade.mp3` | no-casa-sabonete-cade |
+| 🤖 | Fale comigo: sabonete! | `atividades/no-casa-sabonete-fale.mp3` | no-casa-sabonete-fale |
+| 🤖 | Ache a palavra sabonete. | `atividades/no-casa-sabonete-palavra.mp3` | no-casa-sabonete-palavra |
+| 🤖 | Ache o copo igual. | `atividades/no-casa-copo-igual.mp3` | no-casa-copo-igual |
+| 🤖 | Toque no copo. | `atividades/no-casa-copo-cade.mp3` | no-casa-copo-cade |
+| 🤖 | Fale comigo: copo! | `atividades/no-casa-copo-fale.mp3` | no-casa-copo-fale |
+| 🤖 | Ache a palavra copo. | `atividades/no-casa-copo-palavra.mp3` | no-casa-copo-palavra |
+| 🤖 | Ache a colher igual. | `atividades/no-casa-colher-igual.mp3` | no-casa-colher-igual |
+| 🤖 | Cadê a colher? | `atividades/no-casa-colher-cade.mp3` | no-casa-colher-cade |
+| 🤖 | Fale comigo: colher! | `atividades/no-casa-colher-fale.mp3` | no-casa-colher-fale |
+| 🤖 | Ache a palavra colher. | `atividades/no-casa-colher-palavra.mp3` | no-casa-colher-palavra |
 | ⏳ | Ache a chave igual. | `atividades/no-casa-chave-igual.mp3` | no-casa-chave-igual |
 | ⏳ | Toque na chave. | `atividades/no-casa-chave-cade.mp3` | no-casa-chave-cade |
 | ⏳ | Fale comigo: chave! | `atividades/no-casa-chave-fale.mp3` | no-casa-chave-fale |
