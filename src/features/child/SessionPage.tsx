@@ -150,7 +150,13 @@ export function SessionPage() {
         outcome.result === 'demonstrated' ? FRASES.aprendeu : nextSuccessPhrase(child.tratamento);
       const { id, celebrate, celebrateAudio } = planned.activity;
       const extra = celebrate ? celebrateSpeech({ id, celebrate, celebrateAudio }) : null;
-      const speech = voice.sequence(extra ? [phrase, extra] : [phrase]);
+      // Aviso de transição (ajuda muito no autismo): a próxima é a última.
+      const avisoFim = s.planned.length > 2 && s.index + 2 === s.planned.length;
+      const speech = voice.sequence([
+        phrase,
+        ...(extra ? [extra] : []),
+        ...(avisoFim ? [EXTRAS.maisUma] : []),
+      ]);
       const saved = recordAttempt({
         session: s.session,
         planned,
@@ -230,7 +236,11 @@ export function SessionPage() {
   return (
     <div className="flex h-full flex-col" data-testid="sessao" data-status={st.status}>
       <TopBar onListen={() => replay.current()} onHome={goHome}>
-        <ProgressFruits total={st.planned.length || 5} done={done} />
+        <ProgressFruits
+          total={st.planned.length || 5}
+          done={done}
+          ultima={st.planned.length > 2 && st.index === st.planned.length - 1}
+        />
       </TopBar>
 
       <main className="relative min-h-0 flex-1 pt-2">

@@ -190,6 +190,7 @@ export const sfx = {
   /** Musiquinha de comemoração (a próxima do rodízio). */
   musiquinha() {
     try {
+      if (!audioSettings.jinglesOn) return playNotes(SONS.acerto);
       playNotes(MUSIQUINHAS[proxima++ % MUSIQUINHAS.length]!);
     } catch {
       /* idem */

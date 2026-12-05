@@ -191,6 +191,13 @@ function SettingsForm({ child, initial }: { child: Child; initial: ChildSettings
             checked={s.musicOn}
             onChange={(v) => set('musicOn', v)}
           />
+          <Switch
+            id="musiquinha"
+            label="Musiquinha a cada acerto"
+            description='Desligada, o acerto toca só um "plim" curto.'
+            checked={s.jinglesOn ?? true}
+            onChange={(v) => set('jinglesOn', v)}
+          />
         </Card>
 
         <SpeechSettings childId={child.id} s={s} set={set} />
@@ -222,6 +229,35 @@ function SettingsForm({ child, initial }: { child: Child; initial: ChildSettings
             checked={s.reducedMotion}
             onChange={(v) => set('reducedMotion', v)}
           />
+          <Switch
+            id="confete"
+            label="Confete na comemoração"
+            description="Papel colorido caindo quando a criança acerta."
+            checked={s.confettiOn ?? true}
+            onChange={(v) => set('confettiOn', v)}
+          />
+          <div className="flex flex-col gap-1 rounded-xl bg-azul-claro/60 p-3">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setSalvo(false);
+                setS((cur) => ({
+                  ...cur,
+                  musicOn: false,
+                  jinglesOn: false,
+                  confettiOn: false,
+                  reducedMotion: true,
+                  volume: Math.min(cur.volume, 0.6),
+                }));
+              }}
+            >
+              🌙 Modo calmo
+            </Button>
+            <Hint>
+              Para quem se incomoda com barulho ou muito movimento (comum no autismo): sem música, sem
+              confete, festa curta e volume mais baixo. Depois é só tocar em Salvar.
+            </Hint>
+          </div>
         </Card>
 
         <Card className="flex flex-col gap-2">

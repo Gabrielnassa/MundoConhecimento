@@ -37,6 +37,11 @@ soar humano enquanto isso não acontece.
   O que continuar diferente vai para `revisar` em `sinteticos.json`: **ouça
   esses arquivos** antes de usar com crianças.
 - **Formato:** MP3 mono, 24 kHz, 48 kbps, volume normalizado (−16 LUFS).
+- **Mais animada** (pedido do usuário): depois de gerada, cada fala passa por
+  `scripts/voz/animar.py` (ffmpeg/rubberband): ritmo ×1,08, tom +1 semitom e
+  um pouco mais de brilho. O Whisper continua entendendo tudo. Cada arquivo é
+  processado uma vez (lista `animadas` em `sinteticos.json`); gravação humana
+  nunca é alterada. `npm run voz:gerar` já roda esse passo no fim.
 
 Por que este modelo: foram comparados Kokoro (voz pf_dora: monótona, tom grave),
 o modo "desenhar a voz" do próprio OmniVoice (timbre mudava a cada frase e

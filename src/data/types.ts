@@ -44,6 +44,10 @@ export type ChildSettings = {
   voiceRate: number;
   volume: number; // 0–1
   musicOn: boolean;
+  /** Musiquinha a cada acerto (desligada: só um "plim"). */
+  jinglesOn?: boolean;
+  /** Confete na comemoração. */
+  confettiOn?: boolean;
   reducedMotion: boolean;
   /** Exigir toque em "Próxima" em vez de avançar sozinho. */
   requireNextTap: boolean;
@@ -184,6 +188,8 @@ export function defaultSettings(childId: string): ChildSettings {
     voiceRate: 1,
     volume: 0.8,
     musicOn: false,
+    jinglesOn: true,
+    confettiOn: true,
     reducedMotion: false,
     requireNextTap: false,
     unlockAllPhases: false,

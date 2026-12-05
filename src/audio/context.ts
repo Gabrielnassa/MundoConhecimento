@@ -26,6 +26,7 @@ export const audioSettings = {
   voiceOn: true,
   voiceRate: 1,
   musicOn: false,
+  jinglesOn: true,
   childName: '',
 };
 

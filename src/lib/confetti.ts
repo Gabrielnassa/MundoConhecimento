@@ -2,9 +2,16 @@ import confetti from 'canvas-confetti';
 
 const CORES = ['#F2B705', '#1F6FB2', '#1E7A4C', '#5A44C2', '#EC6FA8', '#F57C00'];
 
-/** Confete curto (≤ 1,5 s). Não roda com movimento reduzido. */
+let ligado = true;
+
+/** O adulto pode desligar o confete (configurações da criança → Tela). */
+export function configurarConfete(on: boolean) {
+  ligado = on;
+}
+
+/** Confete curto (≤ 1,5 s). Não roda com movimento reduzido nem desligado. */
 export function soltarConfete(tamanho: 'pequeno' | 'grande', reduzido: boolean) {
-  if (reduzido) return;
+  if (reduzido || !ligado) return;
   try {
     if (tamanho === 'pequeno') {
       void confetti({

@@ -7,6 +7,7 @@ import { configureAudio } from '@/audio/context';
 import { mic } from '@/audio/mic';
 import { music } from '@/audio/music';
 import type { Child, ChildSettings } from '@/data/types';
+import { configurarConfete } from '@/lib/confetti';
 
 const CHILD_KEY = 'mdc:criancaAtual';
 
@@ -25,7 +26,9 @@ function applyAudio(child: Child | null, s: ChildSettings | null) {
     voiceOn: s?.voiceOn ?? true,
     voiceRate: s?.voiceRate ?? 1,
     musicOn: s?.musicOn ?? false,
+    jinglesOn: s?.jinglesOn ?? true,
   });
+  configurarConfete(s?.confettiOn ?? true);
   mic.configure(s?.micOn ?? false);
   music.sync();
 }

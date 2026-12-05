@@ -166,6 +166,7 @@ export const EXTRAS = {
   canteJunto: p('Cante junto comigo!', 'extras/cante_junto.mp3'),
   prancha: p('Fale com figuras!', 'extras/prancha.mp3'),
   toqueFigura: p('Toque nas figuras!', 'extras/toque_figura.mp3'),
+  maisUma: p('Mais uma e acabou!', 'extras/mais_uma.mp3'),
 };
 
 export const COLECAO = {

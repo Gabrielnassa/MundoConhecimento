@@ -18,7 +18,8 @@
     "e2e": "playwright test --trace off",
     "audio:manifest": "node scripts/audio-manifest.mjs",
     "assets:lista": "node scripts/lista-assets.mjs",
-    "voz:gerar": "node scripts/falas.mjs > .voz-falas.json && .venv-voz/bin/python -I scripts/voz/gerar_voz.py .voz-falas.json",
+    "voz:gerar": "node scripts/falas.mjs > .voz-falas.json && .venv-voz/bin/python -I scripts/voz/gerar_voz.py .voz-falas.json && python3 -I scripts/voz/animar.py",
+    "voz:animar": "python3 -I scripts/voz/animar.py",
     "check": "npm run lint && npm run typecheck && npm run test"
   },
   "dependencies": {
