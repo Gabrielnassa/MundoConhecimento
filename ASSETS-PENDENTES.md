@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **597 de 1345** com arquivo: 0 gravados por pessoa, 597 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **599 de 1345** com arquivo: 0 gravados por pessoa, 599 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -104,13 +104,13 @@ com licença clara e registrada.
 | 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
 | 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
-## Fala (exercícios de fala) (1/10)
+## Fala (exercícios de fala) (3/10)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
 | 🤖 | Sua vez! | `fala/sua_vez.mp3` |  |
-| ⏳ | Estou ouvindo! | `fala/estou_ouvindo.mp3` |  |
-| ⏳ | Isso! Mais um pouquinho! | `fala/mais_um_pouco.mp3` |  |
+| 🤖 | Estou ouvindo! | `fala/estou_ouvindo.mp3` |  |
+| 🤖 | Isso! Mais um pouquinho! | `fala/mais_um_pouco.mp3` |  |
 | ⏳ | Agora fale comigo! | `fala/agora_fale.mp3` |  |
 | ⏳ | Eu fiz! | `fala/eu_fiz.mp3` |  |
 | ⏳ | Eu falei! | `fala/eu_falei.mp3` |  |
