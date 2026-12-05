@@ -56,7 +56,8 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     set({ status: 'comemorando', streak, mood: 'festa', moodPulse: get().moodPulse + 1 });
     return streak;
   },
-  addStar: () => set({ stars: get().stars + 1 }),
+  // Uma estrela por atividade terminada, mesmo se a animação avisar duas vezes.
+  addStar: () => set({ stars: Math.min(get().stars + 1, get().index + 1) }),
   waitNext: () => set({ status: 'esperando-proxima' }),
   next: () =>
     set({

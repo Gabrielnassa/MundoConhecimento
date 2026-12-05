@@ -10,7 +10,7 @@ import { HIDE_COVERS_BY_LEVEL, HIDE_SWAP_BY_LEVEL } from '@/engine/support';
 import { cn } from '@/lib/cn';
 import { ActivityFrame } from './ActivityFrame';
 import { PointingHand } from './PointingHand';
-import { promptPhrase } from './prompt';
+import { HINT_DELAY_MS, promptPhrase } from './prompt';
 import type { ActivityProps } from './types';
 import { usePlacement } from './usePlacement';
 
@@ -18,6 +18,9 @@ import { usePlacement } from './usePlacement';
 const CORES = ['#E0352B', '#1E6FD9', '#2E9D4A'];
 
 type Fase = 'mostra' | 'esconde' | 'troca' | 'escolha';
+
+/** A fala nunca segura a brincadeira mais que isto (sem som, o aparelho pode demorar a avisar o fim). */
+const FALA_MAX_MS = 4000;
 
 /** Troca o copo com o objeto de lugar com o vizinho (só no nível 4, devagar). */
 function trocar(ordem: string[], alvo: string): string[] {
@@ -44,6 +47,8 @@ export function HideActivity({ activity, planned, onSolved, onMiss, setReplay }:
   const [ordem, setOrdem] = useState(covers);
   const [fase, setFase] = useState<Fase>('mostra');
   const [aberto, setAberto] = useState<string | null>(null);
+  // A dica por atraso só conta depois da pergunta: a criança precisa lembrar sozinha primeiro.
+  const [perguntou, setPerguntou] = useState(false);
   const fechar = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const items = useMemo(() => [{ id: 'objeto', target: alvo }], [alvo]);
@@ -58,14 +63,17 @@ export function HideActivity({ activity, planned, onSolved, onMiss, setReplay }:
     ask: pedir,
     retry,
     active: fase === 'escolha',
+    hintFrom: perguntou,
+    hintDelayMs: HINT_DELAY_MS * 2,
   });
 
   useEffect(() => {
     let vivo = true;
     const espera = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 150 : ms));
+    const falar = (p: Promise<unknown>) => Promise.race([p, new Promise((r) => setTimeout(r, FALA_MAX_MS))]);
     void (async () => {
       // A criança vê o objeto pelo menos ~2 s, mesmo se a fala for curta.
-      await Promise.all([voice.sequence([FRASES.escondeOlha, nameSpeech(name)]), espera(2200)]);
+      await Promise.all([falar(voice.sequence([FRASES.escondeOlha, nameSpeech(name)])), espera(2200)]);
       if (!vivo) return;
       setFase('esconde');
       sfx.play('woosh');
@@ -74,14 +82,15 @@ export function HideActivity({ activity, planned, onSolved, onMiss, setReplay }:
       if (!vivo) return;
       if (swap) {
         setFase('troca');
-        await voice.speak(FRASES.escondeTrocou);
+        await falar(voice.speak(FRASES.escondeTrocou));
         if (!vivo) return;
         setOrdem((o) => trocar(o, alvo));
         await espera(1700);
         if (!vivo) return;
       }
       setFase('escolha');
-      void voice.speak(promptPhrase(activity));
+      await falar(voice.speak(promptPhrase(activity)));
+      if (vivo) setPerguntou(true);
     })();
     return () => {
       vivo = false;

@@ -48,6 +48,7 @@
 
   --animate-pulsar: pulsar 1.8s ease-in-out infinite;
   --animate-brilhar: brilhar 1.6s ease-in-out infinite;
+  --animate-brilhar-dentro: brilhar-dentro 1.6s ease-in-out infinite;
 }
 
 @keyframes pulsar {
@@ -72,6 +73,48 @@
     box-shadow:
       0 0 0 10px var(--color-brilho),
       0 0 40px 16px rgb(255 226 122 / 0.9);
+  }
+}
+
+/* "Não é aqui": balança de leve, sem cor de erro. */
+@keyframes balancar {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.balancar {
+  animation: balancar 0.5s ease-in-out;
+}
+
+/* Mesmo brilho, por dentro: para lugares colados uns nos outros (tabuleiro do
+   quebra-cabeça), onde o brilho de fora cairia no vizinho. */
+@keyframes brilhar-dentro {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 0 0 6px var(--color-brilho),
+      inset 0 0 24px 10px rgb(255 226 122 / 0.8);
+    background-color: rgb(255 226 122 / 0.35);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 10px var(--color-brilho),
+      inset 0 0 40px 18px rgb(255 226 122 / 0.95);
+    background-color: rgb(255 226 122 / 0.55);
   }
 }
 
@@ -140,6 +183,10 @@ body {
   animation: var(--animate-brilhar);
 }
 
+.dica-brilho-dentro {
+  animation: var(--animate-brilhar-dentro);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -150,6 +197,10 @@ body {
   }
   .dica-brilho {
     box-shadow: 0 0 0 8px var(--color-brilho);
+  }
+  .dica-brilho-dentro {
+    box-shadow: inset 0 0 0 10px var(--color-brilho);
+    background-color: rgb(255 226 122 / 0.5);
   }
 }
 
@@ -163,6 +214,11 @@ body {
 
 .movimento-reduzido .dica-brilho {
   box-shadow: 0 0 0 8px var(--color-brilho);
+}
+
+.movimento-reduzido .dica-brilho-dentro {
+  box-shadow: inset 0 0 0 10px var(--color-brilho);
+  background-color: rgb(255 226 122 / 0.5);
 }
 
 /* Foco visível e grosso para teclado (área do adulto e acessibilidade). */

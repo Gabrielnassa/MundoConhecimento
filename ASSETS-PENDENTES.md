@@ -11,8 +11,8 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **310 de 1124** com arquivo: 0 gravados por pessoa, 310 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
-| Ilustrações | 160 emojis provisórios para trocar por desenhos próprios (SVG) |
+| Áudios | **526 de 1125** com arquivo: 0 gravados por pessoa, 526 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Ilustrações | 158 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
 | Música de fundo | Sintetizada (`src/audio/music.ts`), desligada por padrão |
@@ -62,7 +62,7 @@ com licença clara e registrada.
 | 🤖 | Hmm, olha de novo com calma. | `feedback/quase_04.mp3` |  |
 | 🤖 | Errar faz parte! Tenta de novo. | `feedback/quase_05.mp3` |  |
 
-## Frases do app (30/35)
+## Frases do app (35/37)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -82,6 +82,8 @@ com licença clara e registrada.
 | 🤖 | Jogar mais | `sessao/jogar_mais.mp3` |  |
 | 🤖 | Descansar | `sessao/descansar.mp3` |  |
 | 🤖 | Hora de descansar! Até amanhã! | `sessao/hora_descansar.mp3` |  |
+| ⏳ | Que bom brincar com você! Até logo! | `sessao/ate_logo.mp3` |  |
+| ⏳ | Voltar ao mundo | `sessao/voltar_mundo.mp3` |  |
 | 🤖 | Minha coleção de figurinhas! | `colecao/minha_colecao.mp3` |  |
 | 🤖 | Os dias em que eu brinquei! | `colecao/dias_brinquei.mp3` |  |
 | 🤖 | Comece na bolinha verde. | `atividades/tracar_comece.mp3` |  |
@@ -96,23 +98,23 @@ com licença clara e registrada.
 | 🤖 | Em qual cesta? | `atividades/separar_qual_cesta.mp3` |  |
 | 🤖 | Onde fica esta peça? | `atividades/quebra_cabeca_onde.mp3` |  |
 | 🤖 | Olha quem está aqui! | `atividades/esconde_olha.mp3` |  |
-| ⏳ | Vai se esconder! | `atividades/esconde_vai.mp3` |  |
-| ⏳ | Olha! Trocaram de lugar! | `atividades/esconde_trocou.mp3` |  |
-| ⏳ | Aqui não está. Tente outro! | `atividades/esconde_aqui_nao.mp3` |  |
-| ⏳ | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
-| ⏳ | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
+| 🤖 | Vai se esconder! | `atividades/esconde_vai.mp3` |  |
+| 🤖 | Olha! Trocaram de lugar! | `atividades/esconde_trocou.mp3` |  |
+| 🤖 | Aqui não está. Tente outro! | `atividades/esconde_aqui_nao.mp3` |  |
+| 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
+| 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
-## Música e dança (movimentos) (0/7)
+## Música e dança (movimentos) (7/7)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Bata palmas! | `atividades/danca_palmas.mp3` |  |
-| ⏳ | Mãos para cima! | `atividades/danca_bracos.mp3` |  |
-| ⏳ | Pule bem alto! | `atividades/danca_pular.mp3` |  |
-| ⏳ | Dê uma voltinha! | `atividades/danca_girar.mp3` |  |
-| ⏳ | Bata o pé! | `atividades/danca_pe.mp3` |  |
-| ⏳ | Balance a cabeça! | `atividades/danca_cabeca.mp3` |  |
-| ⏳ | Mexa a barriguinha! | `atividades/danca_barriga.mp3` |  |
+| 🤖 | Bata palmas! | `atividades/danca_palmas.mp3` |  |
+| 🤖 | Mãos para cima! | `atividades/danca_bracos.mp3` |  |
+| 🤖 | Pule bem alto! | `atividades/danca_pular.mp3` |  |
+| 🤖 | Dê uma voltinha! | `atividades/danca_girar.mp3` |  |
+| 🤖 | Bata o pé! | `atividades/danca_pe.mp3` |  |
+| 🤖 | Balance a cabeça! | `atividades/danca_cabeca.mp3` |  |
+| 🤖 | Mexa a barriguinha! | `atividades/danca_barriga.mp3` |  |
 
 ## Conquistas (10/10)
 
@@ -139,7 +141,7 @@ com licença clara e registrada.
 | 🤖 | Você brincou 1 dia! | `colecao/um_dia.mp3` |  |
 | 🤖 | Minhas estrelas! | `colecao/minhas_estrelas.mp3` |  |
 
-## Números falados (contagem) (14/21)
+## Números falados (contagem) (21/21)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -157,15 +159,15 @@ com licença clara e registrada.
 | 🤖 | onze | `numeros/11.mp3` |  |
 | 🤖 | doze | `numeros/12.mp3` |  |
 | 🤖 | treze | `numeros/13.mp3` |  |
-| ⏳ | catorze | `numeros/14.mp3` |  |
-| ⏳ | quinze | `numeros/15.mp3` |  |
-| ⏳ | dezesseis | `numeros/16.mp3` |  |
-| ⏳ | dezessete | `numeros/17.mp3` |  |
-| ⏳ | dezoito | `numeros/18.mp3` |  |
-| ⏳ | dezenove | `numeros/19.mp3` |  |
-| ⏳ | vinte | `numeros/20.mp3` |  |
+| 🤖 | catorze | `numeros/14.mp3` |  |
+| 🤖 | quinze | `numeros/15.mp3` |  |
+| 🤖 | dezesseis | `numeros/16.mp3` |  |
+| 🤖 | dezessete | `numeros/17.mp3` |  |
+| 🤖 | dezoito | `numeros/18.mp3` |  |
+| 🤖 | dezenove | `numeros/19.mp3` |  |
+| 🤖 | vinte | `numeros/20.mp3` |  |
 
-## Nomes dos lugares (5/6)
+## Nomes dos lugares (6/6)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -174,9 +176,9 @@ com licença clara e registrada.
 | 🤖 | Letras e palavras, com a Lila! | `trilhas/letras.mp3` |  |
 | 🤖 | Números, com o Pingo! | `trilhas/numeros.mp3` |  |
 | 🤖 | Meu dia a dia, com a Nina! | `trilhas/dia-a-dia.mp3` |  |
-| ⏳ | Brincar e pensar! Vamos jogar e dançar! | `trilhas/brincar.mp3` |  |
+| 🤖 | Brincar e pensar! Vamos jogar e dançar! | `trilhas/brincar.mp3` |  |
 
-## Nomes das fases (32/41)
+## Nomes das fases (41/41)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -208,21 +210,21 @@ com licença clara e registrada.
 | 🤖 | Tirar | `fases/numeros_tirar.mp3` |  |
 | 🤖 | Minha rotina | `fases/dia-a-dia_rotina.mp3` |  |
 | 🤖 | Meu corpo | `fases/dia-a-dia_corpo.mp3` |  |
-| ⏳ | Vista-se | `fases/dia-a-dia_vestir.mp3` |  |
+| 🤖 | Vista-se | `fases/dia-a-dia_vestir.mp3` |  |
 | 🤖 | Cuidar de mim | `fases/dia-a-dia_higiene.mp3` |  |
 | 🤖 | Comidas | `fases/dia-a-dia_alimentos.mp3` |  |
 | 🤖 | Dia e noite | `fases/dia-a-dia_tempo.mp3` |  |
 | 🤖 | Dinheiro | `fases/dia-a-dia_dinheiro.mp3` |  |
-| ⏳ | No mercado | `fases/dia-a-dia_mercado.mp3` |  |
-| ⏳ | Arrumar a casa | `fases/dia-a-dia_arrumar.mp3` |  |
-| ⏳ | Quebra-cabeça | `fases/brincar_quebra-cabeca.mp3` |  |
-| ⏳ | Esconde-esconde | `fases/brincar_esconde.mp3` |  |
-| ⏳ | Pregadores | `fases/brincar_pregadores.mp3` |  |
-| ⏳ | Livrinho | `fases/brincar_livrinho.mp3` |  |
-| ⏳ | Música e dança | `fases/brincar_musica.mp3` |  |
-| ⏳ | Jogo da memória | `fases/brincar_memoria.mp3` |  |
+| 🤖 | No mercado | `fases/dia-a-dia_mercado.mp3` |  |
+| 🤖 | Arrumar a casa | `fases/dia-a-dia_arrumar.mp3` |  |
+| 🤖 | Quebra-cabeça | `fases/brincar_quebra-cabeca.mp3` |  |
+| 🤖 | Esconde-esconde | `fases/brincar_esconde.mp3` |  |
+| 🤖 | Pregadores | `fases/brincar_pregadores.mp3` |  |
+| 🤖 | Livrinho | `fases/brincar_livrinho.mp3` |  |
+| 🤖 | Música e dança | `fases/brincar_musica.mp3` |  |
+| 🤖 | Jogo da memória | `fases/brincar_memoria.mp3` |  |
 
-## Nomes das figurinhas (32/41)
+## Nomes das figurinhas (41/41)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -254,21 +256,21 @@ com licença clara e registrada.
 | 🤖 | Passarinho | `figurinhas/fig-passaro.mp3` |  |
 | 🤖 | Sol | `figurinhas/fig-sol.mp3` |  |
 | 🤖 | Mãozinha | `figurinhas/fig-mao.mp3` |  |
-| ⏳ | Camiseta | `figurinhas/fig-camiseta.mp3` |  |
+| 🤖 | Camiseta | `figurinhas/fig-camiseta.mp3` |  |
 | 🤖 | Banho | `figurinhas/fig-banho.mp3` |  |
 | 🤖 | Melancia | `figurinhas/fig-melancia.mp3` |  |
 | 🤖 | Lua | `figurinhas/fig-lua.mp3` |  |
 | 🤖 | Cofrinho | `figurinhas/fig-cofrinho.mp3` |  |
-| ⏳ | Carrinho de compras | `figurinhas/fig-carrinho-compras.mp3` |  |
-| ⏳ | Vassoura | `figurinhas/fig-vassoura.mp3` |  |
-| ⏳ | Quebra-cabeça | `figurinhas/fig-quebra-cabeca.mp3` |  |
-| ⏳ | Macaquinho | `figurinhas/fig-macaquinho.mp3` |  |
-| ⏳ | Pregador | `figurinhas/fig-pregador.mp3` |  |
-| ⏳ | Livros | `figurinhas/fig-livro.mp3` |  |
-| ⏳ | Tambor | `figurinhas/fig-tambor.mp3` |  |
-| ⏳ | Cartas | `figurinhas/fig-cartas.mp3` |  |
+| 🤖 | Carrinho de compras | `figurinhas/fig-carrinho-compras.mp3` |  |
+| 🤖 | Vassoura | `figurinhas/fig-vassoura.mp3` |  |
+| 🤖 | Quebra-cabeça | `figurinhas/fig-quebra-cabeca.mp3` |  |
+| 🤖 | Macaquinho | `figurinhas/fig-macaquinho.mp3` |  |
+| 🤖 | Pregador | `figurinhas/fig-pregador.mp3` |  |
+| 🤖 | Livros | `figurinhas/fig-livro.mp3` |  |
+| 🤖 | Tambor | `figurinhas/fig-tambor.mp3` |  |
+| 🤖 | Cartas | `figurinhas/fig-cartas.mp3` |  |
 
-## Palavras (vocabulário) (82/125)
+## Palavras (vocabulário) (124/124)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -354,51 +356,50 @@ com licença clara e registrada.
 | 🤖 | Chorando! | `palavras/chorando.mp3` |  |
 | 🤖 | Rindo! | `palavras/rindo.mp3` |  |
 | 🤖 | Tomando banho! | `palavras/tomando_banho.mp3` |  |
-| ⏳ | Bermuda! | `palavras/bermuda.mp3` |  |
-| ⏳ | Sapato! | `palavras/sapato.mp3` |  |
-| ⏳ | Carrinho! | `palavras/carrinho.mp3` |  |
-| ⏳ | Prato! | `palavras/prato.mp3` |  |
-| ⏳ | Xícara! | `palavras/xicara.mp3` |  |
-| ⏳ | Papel! | `palavras/papel.mp3` |  |
-| ⏳ | Elefante! | `palavras/elefante.mp3` |  |
-| ⏳ | Casa! | `palavras/casa.mp3` |  |
-| ⏳ | Borboleta! | `palavras/borboleta.mp3` |  |
-| ⏳ | Arco-íris! | `palavras/arco_iris.mp3` |  |
-| ⏳ | Girafa! | `palavras/girafa.mp3` |  |
-| ⏳ | Foguete! | `palavras/foguete.mp3` |  |
-| ⏳ | Tartaruga! | `palavras/tartaruga.mp3` |  |
-| ⏳ | Tudo preso! | `atividades/pregador_tudo_preso.mp3` |  |
-| ⏳ | Azul! | `palavras/azul.mp3` |  |
-| ⏳ | Vermelho! | `palavras/vermelho.mp3` |  |
-| ⏳ | Amarelo! | `palavras/amarelo.mp3` |  |
-| ⏳ | Verde! | `palavras/verde.mp3` |  |
-| ⏳ | Roxo! | `palavras/roxo.mp3` |  |
-| ⏳ | Rosa! | `palavras/rosa.mp3` |  |
-| ⏳ | Marrom! | `palavras/marrom.mp3` |  |
-| ⏳ | Um! | `palavras/um.mp3` |  |
-| ⏳ | Dois! | `palavras/dois.mp3` |  |
-| ⏳ | Três! | `palavras/tres.mp3` |  |
-| ⏳ | Quatro! | `palavras/quatro.mp3` |  |
-| ⏳ | Cinco! | `palavras/cinco.mp3` |  |
-| ⏳ | A de abelha! | `palavras/a_de_abelha.mp3` |  |
-| ⏳ | B de bola! | `palavras/b_de_bola.mp3` |  |
-| ⏳ | C de casa! | `palavras/c_de_casa.mp3` |  |
-| ⏳ | D de dado! | `palavras/d_de_dado.mp3` |  |
-| ⏳ | E de elefante! | `palavras/e_de_elefante.mp3` |  |
-| ⏳ | O de ovo! | `palavras/o_de_ovo.mp3` |  |
-| ⏳ | U de uva! | `palavras/u_de_uva.mp3` |  |
-| ⏳ | Que dança linda! | `atividades/danca_linda.mp3` |  |
-| ⏳ | Círculo! | `palavras/circulo.mp3` |  |
-| ⏳ | Quadrado! | `palavras/quadrado.mp3` |  |
-| ⏳ | Triângulo! | `palavras/triangulo.mp3` |  |
-| ⏳ | Estrela! | `palavras/estrela.mp3` |  |
-| ⏳ | Feliz! | `palavras/feliz.mp3` |  |
-| ⏳ | Triste! | `palavras/triste.mp3` |  |
-| ⏳ | Bravo! | `palavras/bravo.mp3` |  |
-| ⏳ | Surpreso! | `palavras/surpreso.mp3` |  |
-| ⏳ | Morango! | `palavras/morango.mp3` |  |
+| 🤖 | Bermuda! | `palavras/bermuda.mp3` |  |
+| 🤖 | Sapato! | `palavras/sapato.mp3` |  |
+| 🤖 | Carrinho! | `palavras/carrinho.mp3` |  |
+| 🤖 | Prato! | `palavras/prato.mp3` |  |
+| 🤖 | Xícara! | `palavras/xicara.mp3` |  |
+| 🤖 | Papel! | `palavras/papel.mp3` |  |
+| 🤖 | Elefante! | `palavras/elefante.mp3` |  |
+| 🤖 | Casa! | `palavras/casa.mp3` |  |
+| 🤖 | Borboleta! | `palavras/borboleta.mp3` |  |
+| 🤖 | Girafa! | `palavras/girafa.mp3` |  |
+| 🤖 | Foguete! | `palavras/foguete.mp3` |  |
+| 🤖 | Tartaruga! | `palavras/tartaruga.mp3` |  |
+| 🤖 | Tudo preso! | `atividades/pregador_tudo_preso.mp3` |  |
+| 🤖 | Azul! | `palavras/azul.mp3` |  |
+| 🤖 | Amarelo! | `palavras/amarelo.mp3` |  |
+| 🤖 | Vermelho! | `palavras/vermelho.mp3` |  |
+| 🤖 | Roxo! | `palavras/roxo.mp3` |  |
+| 🤖 | Verde! | `palavras/verde.mp3` |  |
+| 🤖 | Rosa! | `palavras/rosa.mp3` |  |
+| 🤖 | Marrom! | `palavras/marrom.mp3` |  |
+| 🤖 | Um! | `palavras/um.mp3` |  |
+| 🤖 | Dois! | `palavras/dois.mp3` |  |
+| 🤖 | Três! | `palavras/tres.mp3` |  |
+| 🤖 | Quatro! | `palavras/quatro.mp3` |  |
+| 🤖 | Cinco! | `palavras/cinco.mp3` |  |
+| 🤖 | A de abelha! | `palavras/a_de_abelha.mp3` |  |
+| 🤖 | B de bola! | `palavras/b_de_bola.mp3` |  |
+| 🤖 | C de casa! | `palavras/c_de_casa.mp3` |  |
+| 🤖 | D de dado! | `palavras/d_de_dado.mp3` |  |
+| 🤖 | E de elefante! | `palavras/e_de_elefante.mp3` |  |
+| 🤖 | O de ovo! | `palavras/o_de_ovo.mp3` |  |
+| 🤖 | U de uva! | `palavras/u_de_uva.mp3` |  |
+| 🤖 | Que dança linda! | `atividades/danca_linda.mp3` |  |
+| 🤖 | Círculo! | `palavras/circulo.mp3` |  |
+| 🤖 | Quadrado! | `palavras/quadrado.mp3` |  |
+| 🤖 | Triângulo! | `palavras/triangulo.mp3` |  |
+| 🤖 | Estrela! | `palavras/estrela.mp3` |  |
+| 🤖 | Feliz! | `palavras/feliz.mp3` |  |
+| 🤖 | Triste! | `palavras/triste.mp3` |  |
+| 🤖 | Bravo! | `palavras/bravo.mp3` |  |
+| 🤖 | Surpreso! | `palavras/surpreso.mp3` |  |
+| 🤖 | Morango! | `palavras/morango.mp3` |  |
 
-## Enunciados — nomes (83/399)
+## Enunciados — nomes (99/399)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -485,22 +486,22 @@ com licença clara e registrada.
 | 🤖 | Ache o pão igual. | `atividades/no-comidas-pao-igual.mp3` | no-comidas-pao-igual |
 | 🤖 | Toque no pão. | `atividades/no-comidas-pao-cade.mp3` | no-comidas-pao-cade |
 | 🤖 | Fale comigo: pão! | `atividades/no-comidas-pao-fale.mp3` | no-comidas-pao-fale |
-| ⏳ | Ache a palavra pão. | `atividades/no-comidas-pao-palavra.mp3` | no-comidas-pao-palavra |
-| ⏳ | Ache o leite igual. | `atividades/no-comidas-leite-igual.mp3` | no-comidas-leite-igual |
-| ⏳ | Cadê o leite? | `atividades/no-comidas-leite-cade.mp3` | no-comidas-leite-cade |
-| ⏳ | Fale comigo: leite! | `atividades/no-comidas-leite-fale.mp3` | no-comidas-leite-fale |
-| ⏳ | Ache a palavra leite. | `atividades/no-comidas-leite-palavra.mp3` | no-comidas-leite-palavra |
-| ⏳ | Ache o ovo igual. | `atividades/no-comidas-ovo-igual.mp3` | no-comidas-ovo-igual |
-| ⏳ | Toque no ovo. | `atividades/no-comidas-ovo-cade.mp3` | no-comidas-ovo-cade |
-| ⏳ | Fale comigo: ovo! | `atividades/no-comidas-ovo-fale.mp3` | no-comidas-ovo-fale |
-| ⏳ | Ache a palavra ovo. | `atividades/no-comidas-ovo-palavra.mp3` | no-comidas-ovo-palavra |
-| ⏳ | Ache o bolo igual. | `atividades/no-comidas-bolo-igual.mp3` | no-comidas-bolo-igual |
-| ⏳ | Cadê o bolo? | `atividades/no-comidas-bolo-cade.mp3` | no-comidas-bolo-cade |
-| ⏳ | Fale comigo: bolo! | `atividades/no-comidas-bolo-fale.mp3` | no-comidas-bolo-fale |
-| ⏳ | Ache a palavra bolo. | `atividades/no-comidas-bolo-palavra.mp3` | no-comidas-bolo-palavra |
-| ⏳ | Ache o biscoito igual. | `atividades/no-comidas-biscoito-igual.mp3` | no-comidas-biscoito-igual |
-| ⏳ | Toque no biscoito. | `atividades/no-comidas-biscoito-cade.mp3` | no-comidas-biscoito-cade |
-| ⏳ | Fale comigo: biscoito! | `atividades/no-comidas-biscoito-fale.mp3` | no-comidas-biscoito-fale |
+| 🤖 | Ache a palavra pão. | `atividades/no-comidas-pao-palavra.mp3` | no-comidas-pao-palavra |
+| 🤖 | Ache o leite igual. | `atividades/no-comidas-leite-igual.mp3` | no-comidas-leite-igual |
+| 🤖 | Cadê o leite? | `atividades/no-comidas-leite-cade.mp3` | no-comidas-leite-cade |
+| 🤖 | Fale comigo: leite! | `atividades/no-comidas-leite-fale.mp3` | no-comidas-leite-fale |
+| 🤖 | Ache a palavra leite. | `atividades/no-comidas-leite-palavra.mp3` | no-comidas-leite-palavra |
+| 🤖 | Ache o ovo igual. | `atividades/no-comidas-ovo-igual.mp3` | no-comidas-ovo-igual |
+| 🤖 | Toque no ovo. | `atividades/no-comidas-ovo-cade.mp3` | no-comidas-ovo-cade |
+| 🤖 | Fale comigo: ovo! | `atividades/no-comidas-ovo-fale.mp3` | no-comidas-ovo-fale |
+| 🤖 | Ache a palavra ovo. | `atividades/no-comidas-ovo-palavra.mp3` | no-comidas-ovo-palavra |
+| 🤖 | Ache o bolo igual. | `atividades/no-comidas-bolo-igual.mp3` | no-comidas-bolo-igual |
+| 🤖 | Cadê o bolo? | `atividades/no-comidas-bolo-cade.mp3` | no-comidas-bolo-cade |
+| 🤖 | Fale comigo: bolo! | `atividades/no-comidas-bolo-fale.mp3` | no-comidas-bolo-fale |
+| 🤖 | Ache a palavra bolo. | `atividades/no-comidas-bolo-palavra.mp3` | no-comidas-bolo-palavra |
+| 🤖 | Ache o biscoito igual. | `atividades/no-comidas-biscoito-igual.mp3` | no-comidas-biscoito-igual |
+| 🤖 | Toque no biscoito. | `atividades/no-comidas-biscoito-cade.mp3` | no-comidas-biscoito-cade |
+| 🤖 | Fale comigo: biscoito! | `atividades/no-comidas-biscoito-fale.mp3` | no-comidas-biscoito-fale |
 | ⏳ | Ache a palavra biscoito. | `atividades/no-comidas-biscoito-palavra.mp3` | no-comidas-biscoito-palavra |
 | ⏳ | Ache o queijo igual. | `atividades/no-comidas-queijo-igual.mp3` | no-comidas-queijo-igual |
 | ⏳ | Cadê o queijo? | `atividades/no-comidas-queijo-cade.mp3` | no-comidas-queijo-cade |
@@ -855,38 +856,38 @@ com licença clara e registrada.
 | ⏳ | Está chorando. Vamos dar um abraço? | `atividades/no-acoes-pergunta-5_comemora.mp3` | no-acoes-pergunta-5 |
 | ⏳ | Está rindo de alegria! | `atividades/no-acoes-pergunta-6_comemora.mp3` | no-acoes-pergunta-6 |
 
-## Enunciados — primeiros-passos (0/28)
+## Enunciados — primeiros-passos (28/28)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Toque na tela! | `atividades/pp-toque-001.mp3` | pp-toque-001 |
-| ⏳ | Toque e ache os bichos! | `atividades/pp-toque-002.mp3` | pp-toque-002 |
-| ⏳ | Toque e faça bolhas! | `atividades/pp-toque-003.mp3` | pp-toque-003 |
-| ⏳ | Toque no vermelho. | `atividades/pp-cores-001.mp3` | pp-cores-001 |
-| ⏳ | Toque no azul. | `atividades/pp-cores-002.mp3` | pp-cores-002 |
-| ⏳ | Toque no amarelo. | `atividades/pp-cores-003.mp3` | pp-cores-003 |
-| ⏳ | Toque no verde. | `atividades/pp-cores-004.mp3` | pp-cores-004 |
-| ⏳ | Toque no laranja. | `atividades/pp-cores-005.mp3` | pp-cores-005 |
-| ⏳ | Qual fruta é vermelha? | `atividades/pp-cores-006.mp3` | pp-cores-006 |
-| ⏳ | Qual fruta é amarela? | `atividades/pp-cores-007.mp3` | pp-cores-007 |
-| ⏳ | Toque na forma igual. | `atividades/pp-formas-001.mp3` | pp-formas-001 |
-| ⏳ | Toque na forma igual. | `atividades/pp-formas-002.mp3` | pp-formas-002 |
-| ⏳ | Toque na forma igual. | `atividades/pp-formas-003.mp3` | pp-formas-003 |
-| ⏳ | Toque na forma igual. | `atividades/pp-formas-004.mp3` | pp-formas-004 |
-| ⏳ | Toque na forma igual. | `atividades/pp-formas-005.mp3` | pp-formas-005 |
-| ⏳ | Qual é igual? | `atividades/pp-igual-001.mp3` | pp-igual-001 |
-| ⏳ | Qual é igual? | `atividades/pp-igual-002.mp3` | pp-igual-002 |
-| ⏳ | Qual é igual? | `atividades/pp-igual-003.mp3` | pp-igual-003 |
-| ⏳ | Qual é igual? | `atividades/pp-igual-004.mp3` | pp-igual-004 |
-| ⏳ | Toque no elefante grande. | `atividades/pp-tamanho-001.mp3` | pp-tamanho-001 |
-| ⏳ | Toque na bola pequena. | `atividades/pp-tamanho-002.mp3` | pp-tamanho-002 |
-| ⏳ | Toque no cachorro grande. | `atividades/pp-tamanho-003.mp3` | pp-tamanho-003 |
-| ⏳ | Toque na casa pequena. | `atividades/pp-tamanho-004.mp3` | pp-tamanho-004 |
-| ⏳ | Qual está feliz? | `atividades/pp-emocoes-001.mp3` | pp-emocoes-001 |
-| ⏳ | Qual está triste? | `atividades/pp-emocoes-002.mp3` | pp-emocoes-002 |
-| ⏳ | Qual está bravo? | `atividades/pp-emocoes-003.mp3` | pp-emocoes-003 |
-| ⏳ | Qual está surpreso? | `atividades/pp-emocoes-004.mp3` | pp-emocoes-004 |
-| ⏳ | Qual está com medo? | `atividades/pp-emocoes-005.mp3` | pp-emocoes-005 |
+| 🤖 | Toque na tela! | `atividades/pp-toque-001.mp3` | pp-toque-001 |
+| 🤖 | Toque e ache os bichos! | `atividades/pp-toque-002.mp3` | pp-toque-002 |
+| 🤖 | Toque e faça bolhas! | `atividades/pp-toque-003.mp3` | pp-toque-003 |
+| 🤖 | Toque no vermelho. | `atividades/pp-cores-001.mp3` | pp-cores-001 |
+| 🤖 | Toque no azul. | `atividades/pp-cores-002.mp3` | pp-cores-002 |
+| 🤖 | Toque no amarelo. | `atividades/pp-cores-003.mp3` | pp-cores-003 |
+| 🤖 | Toque no verde. | `atividades/pp-cores-004.mp3` | pp-cores-004 |
+| 🤖 | Toque no laranja. | `atividades/pp-cores-005.mp3` | pp-cores-005 |
+| 🤖 | Qual fruta é vermelha? | `atividades/pp-cores-006.mp3` | pp-cores-006 |
+| 🤖 | Qual fruta é amarela? | `atividades/pp-cores-007.mp3` | pp-cores-007 |
+| 🤖 | Toque na forma igual. | `atividades/pp-formas-001.mp3` | pp-formas-001 |
+| 🤖 | Toque na forma igual. | `atividades/pp-formas-002.mp3` | pp-formas-002 |
+| 🤖 | Toque na forma igual. | `atividades/pp-formas-003.mp3` | pp-formas-003 |
+| 🤖 | Toque na forma igual. | `atividades/pp-formas-004.mp3` | pp-formas-004 |
+| 🤖 | Toque na forma igual. | `atividades/pp-formas-005.mp3` | pp-formas-005 |
+| 🤖 | Qual é igual? | `atividades/pp-igual-001.mp3` | pp-igual-001 |
+| 🤖 | Qual é igual? | `atividades/pp-igual-002.mp3` | pp-igual-002 |
+| 🤖 | Qual é igual? | `atividades/pp-igual-003.mp3` | pp-igual-003 |
+| 🤖 | Qual é igual? | `atividades/pp-igual-004.mp3` | pp-igual-004 |
+| 🤖 | Toque no elefante grande. | `atividades/pp-tamanho-001.mp3` | pp-tamanho-001 |
+| 🤖 | Toque na bola pequena. | `atividades/pp-tamanho-002.mp3` | pp-tamanho-002 |
+| 🤖 | Toque no cachorro grande. | `atividades/pp-tamanho-003.mp3` | pp-tamanho-003 |
+| 🤖 | Toque na casa pequena. | `atividades/pp-tamanho-004.mp3` | pp-tamanho-004 |
+| 🤖 | Qual está feliz? | `atividades/pp-emocoes-001.mp3` | pp-emocoes-001 |
+| 🤖 | Qual está triste? | `atividades/pp-emocoes-002.mp3` | pp-emocoes-002 |
+| 🤖 | Qual está bravo? | `atividades/pp-emocoes-003.mp3` | pp-emocoes-003 |
+| 🤖 | Qual está surpreso? | `atividades/pp-emocoes-004.mp3` | pp-emocoes-004 |
+| 🤖 | Qual está com medo? | `atividades/pp-emocoes-005.mp3` | pp-emocoes-005 |
 
 ## Comemorações — primeiros-passos (0/12)
 
@@ -1101,62 +1102,62 @@ com licença clara e registrada.
 | ⏳ | Ficaram quatro! | `atividades/nu-tirar-003_comemora.mp3` | nu-tirar-003 |
 | ⏳ | Ficou uma! | `atividades/nu-tirar-004_comemora.mp3` | nu-tirar-004 |
 
-## Enunciados — dia-a-dia (0/52)
+## Enunciados — dia-a-dia (52/52)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | O que vem primeiro? | `atividades/dd-rotina-001.mp3` | dd-rotina-001 |
-| ⏳ | O que vem primeiro? | `atividades/dd-rotina-002.mp3` | dd-rotina-002 |
-| ⏳ | O que vem primeiro? | `atividades/dd-rotina-003.mp3` | dd-rotina-003 |
-| ⏳ | O que vem primeiro? | `atividades/dd-rotina-004.mp3` | dd-rotina-004 |
-| ⏳ | O que vem primeiro? | `atividades/dd-rotina-005.mp3` | dd-rotina-005 |
-| ⏳ | Onde está o nariz? | `atividades/dd-corpo-001.mp3` | dd-corpo-001 |
-| ⏳ | Onde está a orelha? | `atividades/dd-corpo-002.mp3` | dd-corpo-002 |
-| ⏳ | Onde está a mão? | `atividades/dd-corpo-003.mp3` | dd-corpo-003 |
-| ⏳ | Onde está o pé? | `atividades/dd-corpo-004.mp3` | dd-corpo-004 |
-| ⏳ | Onde está o olho? | `atividades/dd-corpo-005.mp3` | dd-corpo-005 |
-| ⏳ | Toque no nariz. | `atividades/dd-corpo-toque-nariz.mp3` | dd-corpo-toque-nariz |
-| ⏳ | Toque nos olhos. | `atividades/dd-corpo-toque-olhos.mp3` | dd-corpo-toque-olhos |
-| ⏳ | Cadê a boca? | `atividades/dd-corpo-toque-boca.mp3` | dd-corpo-toque-boca |
-| ⏳ | Toque na orelha. | `atividades/dd-corpo-toque-orelha.mp3` | dd-corpo-toque-orelha |
-| ⏳ | Cadê o cabelo? | `atividades/dd-corpo-toque-cabelo.mp3` | dd-corpo-toque-cabelo |
-| ⏳ | Toque na mão. | `atividades/dd-corpo-toque-mao.mp3` | dd-corpo-toque-mao |
-| ⏳ | Cadê o pé? | `atividades/dd-corpo-toque-pe.mp3` | dd-corpo-toque-pe |
-| ⏳ | Toque na barriga. | `atividades/dd-corpo-toque-barriga.mp3` | dd-corpo-toque-barriga |
-| ⏳ | Toque na cabeça. | `atividades/dd-corpo-toque-cabeca.mp3` | dd-corpo-toque-cabeca |
-| ⏳ | Cadê o braço? | `atividades/dd-corpo-toque-braco.mp3` | dd-corpo-toque-braco |
-| ⏳ | Toque na perna. | `atividades/dd-corpo-toque-perna.mp3` | dd-corpo-toque-perna |
-| ⏳ | Com o que lavamos as mãos? | `atividades/dd-higiene-001.mp3` | dd-higiene-001 |
-| ⏳ | Com o que escovamos os dentes? | `atividades/dd-higiene-002.mp3` | dd-higiene-002 |
-| ⏳ | Jogue o papel no lixo. | `atividades/dd-higiene-003.mp3` | dd-higiene-003 |
-| ⏳ | Guarde os brinquedos na caixa. | `atividades/dd-higiene-004.mp3` | dd-higiene-004 |
-| ⏳ | Coloque as frutas na cesta. | `atividades/dd-alimentos-001.mp3` | dd-alimentos-001 |
-| ⏳ | Coloque a fruta na cesta. | `atividades/dd-alimentos-002.mp3` | dd-alimentos-002 |
-| ⏳ | Qual é de comer? | `atividades/dd-alimentos-003.mp3` | dd-alimentos-003 |
-| ⏳ | Qual é de beber? | `atividades/dd-alimentos-004.mp3` | dd-alimentos-004 |
-| ⏳ | Toque na noite. | `atividades/dd-tempo-001.mp3` | dd-tempo-001 |
-| ⏳ | Toque no dia. | `atividades/dd-tempo-002.mp3` | dd-tempo-002 |
-| ⏳ | De noite a gente… | `atividades/dd-tempo-003.mp3` | dd-tempo-003 |
-| ⏳ | Primeiro o ovo. E depois? | `atividades/dd-tempo-004.mp3` | dd-tempo-004 |
-| ⏳ | Depois da semente vem… | `atividades/dd-tempo-005.mp3` | dd-tempo-005 |
-| ⏳ | Toque na moeda de 1 real. | `atividades/dd-dinheiro-001.mp3` | dd-dinheiro-001 |
-| ⏳ | Toque na nota de 2 reais. | `atividades/dd-dinheiro-002.mp3` | dd-dinheiro-002 |
-| ⏳ | Qual é dinheiro? | `atividades/dd-dinheiro-003.mp3` | dd-dinheiro-003 |
-| ⏳ | Você tem 1 real. O que compra? | `atividades/dd-dinheiro-004.mp3` | dd-dinheiro-004 |
-| ⏳ | Você tem 5 reais. O que compra? | `atividades/dd-dinheiro-005.mp3` | dd-dinheiro-005 |
-| ⏳ | Vamos vestir para brincar! | `atividades/dd-vestir-001.mp3` | dd-vestir-001 |
-| ⏳ | Está frio! Vamos vestir. | `atividades/dd-vestir-002.mp3` | dd-vestir-002 |
-| ⏳ | Dia de sol! Vamos vestir. | `atividades/dd-vestir-003.mp3` | dd-vestir-003 |
-| ⏳ | Vamos vestir para a festa! | `atividades/dd-vestir-004.mp3` | dd-vestir-004 |
-| ⏳ | Vamos vestir para a escola! | `atividades/dd-vestir-005.mp3` | dd-vestir-005 |
-| ⏳ | Vamos vestir para passear! | `atividades/dd-vestir-006.mp3` | dd-vestir-006 |
-| ⏳ | Coloque o pão no carrinho. | `atividades/dd-mercado-001.mp3` | dd-mercado-001 |
-| ⏳ | Coloque o leite no carrinho. | `atividades/dd-mercado-002.mp3` | dd-mercado-002 |
-| ⏳ | Coloque as frutas no carrinho. | `atividades/dd-mercado-003.mp3` | dd-mercado-003 |
-| ⏳ | Compre pão e leite. | `atividades/dd-mercado-004.mp3` | dd-mercado-004 |
-| ⏳ | Onde a gente compra comida? | `atividades/dd-mercado-005.mp3` | dd-mercado-005 |
-| ⏳ | Arrume o quarto! | `atividades/dd-arrumar-001.mp3` | dd-arrumar-001 |
-| ⏳ | Cozinha ou banheiro? | `atividades/dd-arrumar-002.mp3` | dd-arrumar-002 |
+| 🤖 | O que vem primeiro? | `atividades/dd-rotina-001.mp3` | dd-rotina-001 |
+| 🤖 | O que vem primeiro? | `atividades/dd-rotina-002.mp3` | dd-rotina-002 |
+| 🤖 | O que vem primeiro? | `atividades/dd-rotina-003.mp3` | dd-rotina-003 |
+| 🤖 | O que vem primeiro? | `atividades/dd-rotina-004.mp3` | dd-rotina-004 |
+| 🤖 | O que vem primeiro? | `atividades/dd-rotina-005.mp3` | dd-rotina-005 |
+| 🤖 | Onde está o nariz? | `atividades/dd-corpo-001.mp3` | dd-corpo-001 |
+| 🤖 | Onde está a orelha? | `atividades/dd-corpo-002.mp3` | dd-corpo-002 |
+| 🤖 | Onde está a mão? | `atividades/dd-corpo-003.mp3` | dd-corpo-003 |
+| 🤖 | Onde está o pé? | `atividades/dd-corpo-004.mp3` | dd-corpo-004 |
+| 🤖 | Onde está o olho? | `atividades/dd-corpo-005.mp3` | dd-corpo-005 |
+| 🤖 | Toque no nariz. | `atividades/dd-corpo-toque-nariz.mp3` | dd-corpo-toque-nariz |
+| 🤖 | Toque nos olhos. | `atividades/dd-corpo-toque-olhos.mp3` | dd-corpo-toque-olhos |
+| 🤖 | Cadê a boca? | `atividades/dd-corpo-toque-boca.mp3` | dd-corpo-toque-boca |
+| 🤖 | Toque na orelha. | `atividades/dd-corpo-toque-orelha.mp3` | dd-corpo-toque-orelha |
+| 🤖 | Cadê o cabelo? | `atividades/dd-corpo-toque-cabelo.mp3` | dd-corpo-toque-cabelo |
+| 🤖 | Toque na mão. | `atividades/dd-corpo-toque-mao.mp3` | dd-corpo-toque-mao |
+| 🤖 | Cadê o pé? | `atividades/dd-corpo-toque-pe.mp3` | dd-corpo-toque-pe |
+| 🤖 | Toque na barriga. | `atividades/dd-corpo-toque-barriga.mp3` | dd-corpo-toque-barriga |
+| 🤖 | Toque na cabeça. | `atividades/dd-corpo-toque-cabeca.mp3` | dd-corpo-toque-cabeca |
+| 🤖 | Cadê o braço? | `atividades/dd-corpo-toque-braco.mp3` | dd-corpo-toque-braco |
+| 🤖 | Toque na perna. | `atividades/dd-corpo-toque-perna.mp3` | dd-corpo-toque-perna |
+| 🤖 | Com o que lavamos as mãos? | `atividades/dd-higiene-001.mp3` | dd-higiene-001 |
+| 🤖 | Com o que escovamos os dentes? | `atividades/dd-higiene-002.mp3` | dd-higiene-002 |
+| 🤖 | Jogue o papel no lixo. | `atividades/dd-higiene-003.mp3` | dd-higiene-003 |
+| 🤖 | Guarde os brinquedos na caixa. | `atividades/dd-higiene-004.mp3` | dd-higiene-004 |
+| 🤖 | Coloque as frutas na cesta. | `atividades/dd-alimentos-001.mp3` | dd-alimentos-001 |
+| 🤖 | Coloque a fruta na cesta. | `atividades/dd-alimentos-002.mp3` | dd-alimentos-002 |
+| 🤖 | Qual é de comer? | `atividades/dd-alimentos-003.mp3` | dd-alimentos-003 |
+| 🤖 | Qual é de beber? | `atividades/dd-alimentos-004.mp3` | dd-alimentos-004 |
+| 🤖 | Toque na noite. | `atividades/dd-tempo-001.mp3` | dd-tempo-001 |
+| 🤖 | Toque no dia. | `atividades/dd-tempo-002.mp3` | dd-tempo-002 |
+| 🤖 | De noite a gente… | `atividades/dd-tempo-003.mp3` | dd-tempo-003 |
+| 🤖 | Primeiro o ovo. E depois? | `atividades/dd-tempo-004.mp3` | dd-tempo-004 |
+| 🤖 | Depois da semente vem… | `atividades/dd-tempo-005.mp3` | dd-tempo-005 |
+| 🤖 | Toque na moeda de 1 real. | `atividades/dd-dinheiro-001.mp3` | dd-dinheiro-001 |
+| 🤖 | Toque na nota de 2 reais. | `atividades/dd-dinheiro-002.mp3` | dd-dinheiro-002 |
+| 🤖 | Qual é dinheiro? | `atividades/dd-dinheiro-003.mp3` | dd-dinheiro-003 |
+| 🤖 | Você tem 1 real. O que compra? | `atividades/dd-dinheiro-004.mp3` | dd-dinheiro-004 |
+| 🤖 | Você tem 5 reais. O que compra? | `atividades/dd-dinheiro-005.mp3` | dd-dinheiro-005 |
+| 🤖 | Vamos vestir para brincar! | `atividades/dd-vestir-001.mp3` | dd-vestir-001 |
+| 🤖 | Está frio! Vamos vestir. | `atividades/dd-vestir-002.mp3` | dd-vestir-002 |
+| 🤖 | Dia de sol! Vamos vestir. | `atividades/dd-vestir-003.mp3` | dd-vestir-003 |
+| 🤖 | Vamos vestir para a festa! | `atividades/dd-vestir-004.mp3` | dd-vestir-004 |
+| 🤖 | Vamos vestir para a escola! | `atividades/dd-vestir-005.mp3` | dd-vestir-005 |
+| 🤖 | Vamos vestir para passear! | `atividades/dd-vestir-006.mp3` | dd-vestir-006 |
+| 🤖 | Coloque o pão no carrinho. | `atividades/dd-mercado-001.mp3` | dd-mercado-001 |
+| 🤖 | Coloque o leite no carrinho. | `atividades/dd-mercado-002.mp3` | dd-mercado-002 |
+| 🤖 | Coloque as frutas no carrinho. | `atividades/dd-mercado-003.mp3` | dd-mercado-003 |
+| 🤖 | Compre pão e leite. | `atividades/dd-mercado-004.mp3` | dd-mercado-004 |
+| 🤖 | Onde a gente compra comida? | `atividades/dd-mercado-005.mp3` | dd-mercado-005 |
+| 🤖 | Arrume o quarto! | `atividades/dd-arrumar-001.mp3` | dd-arrumar-001 |
+| 🤖 | Cozinha ou banheiro? | `atividades/dd-arrumar-002.mp3` | dd-arrumar-002 |
 
 ## Palavras (sequências) (0/11)
 
@@ -1226,58 +1227,58 @@ com licença clara e registrada.
 | ⏳ | Quarto arrumado! | `atividades/dd-arrumar-001_comemora.mp3` | dd-arrumar-001 |
 | ⏳ | Tudo no lugar! | `atividades/dd-arrumar-002_comemora.mp3` | dd-arrumar-002 |
 
-## Enunciados — brincar (0/33)
+## Enunciados — brincar (33/33)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Monte o elefante! | `atividades/br-quebra-01.mp3` | br-quebra-01 |
-| ⏳ | Monte o carro! | `atividades/br-quebra-02.mp3` | br-quebra-02 |
-| ⏳ | Monte a casa! | `atividades/br-quebra-03.mp3` | br-quebra-03 |
-| ⏳ | Monte a borboleta! | `atividades/br-quebra-04.mp3` | br-quebra-04 |
-| ⏳ | Monte o peixe! | `atividades/br-quebra-05.mp3` | br-quebra-05 |
-| ⏳ | Monte o arco-íris! | `atividades/br-quebra-06.mp3` | br-quebra-06 |
-| ⏳ | Monte a melancia! | `atividades/br-quebra-07.mp3` | br-quebra-07 |
-| ⏳ | Monte a girafa! | `atividades/br-quebra-08.mp3` | br-quebra-08 |
-| ⏳ | Monte o foguete! | `atividades/br-quebra-09.mp3` | br-quebra-09 |
-| ⏳ | Monte a tartaruga! | `atividades/br-quebra-10.mp3` | br-quebra-10 |
-| ⏳ | Onde está o gato? | `atividades/br-esconde-01.mp3` | br-esconde-01 |
-| ⏳ | Onde está a bola? | `atividades/br-esconde-02.mp3` | br-esconde-02 |
-| ⏳ | Onde está o pato? | `atividades/br-esconde-03.mp3` | br-esconde-03 |
-| ⏳ | Onde está o carro? | `atividades/br-esconde-04.mp3` | br-esconde-04 |
-| ⏳ | Onde está a maçã? | `atividades/br-esconde-05.mp3` | br-esconde-05 |
-| ⏳ | Onde está o cachorro? | `atividades/br-esconde-06.mp3` | br-esconde-06 |
-| ⏳ | Onde está o ursinho? | `atividades/br-esconde-07.mp3` | br-esconde-07 |
-| ⏳ | Onde está o peixe? | `atividades/br-esconde-08.mp3` | br-esconde-08 |
-| ⏳ | Prenda na cor igual. | `atividades/pregador_cor.mp3` | br-pregador-cor-1 |
-| ⏳ | Conte e prenda o número. | `atividades/pregador_numero.mp3` | br-pregador-num-1 |
-| ⏳ | Prenda a letra na figura. | `atividades/pregador_letra.mp3` | br-pregador-letra-1 |
-| ⏳ | Cadê a vaca? | `atividades/br-livro-01.mp3` | br-livro-01 |
-| ⏳ | Cadê o ovo? | `atividades/br-livro-02.mp3` | br-livro-02 |
-| ⏳ | Cadê o gato? | `atividades/br-livro-03.mp3` | br-livro-03 |
-| ⏳ | Cadê o peixe? | `atividades/br-livro-04.mp3` | br-livro-04 |
-| ⏳ | Cadê a bola? | `atividades/br-livro-05.mp3` | br-livro-05 |
-| ⏳ | Cadê o bolo? | `atividades/br-livro-06.mp3` | br-livro-06 |
-| ⏳ | Cadê o ursinho? | `atividades/br-livro-07.mp3` | br-livro-07 |
-| ⏳ | Cadê o barco? | `atividades/br-livro-08.mp3` | br-livro-08 |
-| ⏳ | Cadê o passarinho? | `atividades/br-livro-09.mp3` | br-livro-09 |
-| ⏳ | Cadê a maçã? | `atividades/br-livro-10.mp3` | br-livro-10 |
-| ⏳ | Dance com a Bia! | `atividades/danca_comece.mp3` | br-danca-01 |
-| ⏳ | Ache os pares! | `atividades/memoria_ache_pares.mp3` | br-memoria-01 |
+| 🤖 | Monte o elefante! | `atividades/br-quebra-01.mp3` | br-quebra-01 |
+| 🤖 | Monte o carro! | `atividades/br-quebra-02.mp3` | br-quebra-02 |
+| 🤖 | Monte a casa! | `atividades/br-quebra-03.mp3` | br-quebra-03 |
+| 🤖 | Monte a borboleta! | `atividades/br-quebra-04.mp3` | br-quebra-04 |
+| 🤖 | Monte o peixe! | `atividades/br-quebra-05.mp3` | br-quebra-05 |
+| 🤖 | Monte o trem! | `atividades/br-quebra-06.mp3` | br-quebra-06 |
+| 🤖 | Monte a melancia! | `atividades/br-quebra-07.mp3` | br-quebra-07 |
+| 🤖 | Monte a girafa! | `atividades/br-quebra-08.mp3` | br-quebra-08 |
+| 🤖 | Monte o foguete! | `atividades/br-quebra-09.mp3` | br-quebra-09 |
+| 🤖 | Monte a tartaruga! | `atividades/br-quebra-10.mp3` | br-quebra-10 |
+| 🤖 | Onde está o gato? | `atividades/br-esconde-01.mp3` | br-esconde-01 |
+| 🤖 | Onde está a bola? | `atividades/br-esconde-02.mp3` | br-esconde-02 |
+| 🤖 | Onde está o pato? | `atividades/br-esconde-03.mp3` | br-esconde-03 |
+| 🤖 | Onde está o carro? | `atividades/br-esconde-04.mp3` | br-esconde-04 |
+| 🤖 | Onde está a maçã? | `atividades/br-esconde-05.mp3` | br-esconde-05 |
+| 🤖 | Onde está o cachorro? | `atividades/br-esconde-06.mp3` | br-esconde-06 |
+| 🤖 | Onde está o ursinho? | `atividades/br-esconde-07.mp3` | br-esconde-07 |
+| 🤖 | Onde está o peixe? | `atividades/br-esconde-08.mp3` | br-esconde-08 |
+| 🤖 | Prenda na cor igual. | `atividades/pregador_cor.mp3` | br-pregador-cor-1 |
+| 🤖 | Conte e prenda o número. | `atividades/pregador_numero.mp3` | br-pregador-num-1 |
+| 🤖 | Prenda a letra na figura. | `atividades/pregador_letra.mp3` | br-pregador-letra-1 |
+| 🤖 | Cadê a vaca? | `atividades/br-livro-01.mp3` | br-livro-01 |
+| 🤖 | Cadê o ovo? | `atividades/br-livro-02.mp3` | br-livro-02 |
+| 🤖 | Cadê o gato? | `atividades/br-livro-03.mp3` | br-livro-03 |
+| 🤖 | Cadê o peixe? | `atividades/br-livro-04.mp3` | br-livro-04 |
+| 🤖 | Cadê a bola? | `atividades/br-livro-05.mp3` | br-livro-05 |
+| 🤖 | Cadê o bolo? | `atividades/br-livro-06.mp3` | br-livro-06 |
+| 🤖 | Cadê o ursinho? | `atividades/br-livro-07.mp3` | br-livro-07 |
+| 🤖 | Cadê o barco? | `atividades/br-livro-08.mp3` | br-livro-08 |
+| 🤖 | Cadê o passarinho? | `atividades/br-livro-09.mp3` | br-livro-09 |
+| 🤖 | Cadê a maçã? | `atividades/br-livro-10.mp3` | br-livro-10 |
+| 🤖 | Dance com a Bia! | `atividades/danca_comece.mp3` | br-danca-01 |
+| 🤖 | Ache os pares! | `atividades/memoria_ache_pares.mp3` | br-memoria-01 |
 
-## Livrinho (frases das páginas) (0/10)
+## Livrinho (frases das páginas) (7/10)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Na fazenda tem muitos bichos. | `atividades/br-livro-01_historia.mp3` | br-livro-01 |
-| ⏳ | A galinha botou um ovo. | `atividades/br-livro-02_historia.mp3` | br-livro-02 |
-| ⏳ | O gato dorme no sofá. | `atividades/br-livro-03_historia.mp3` | br-livro-03 |
-| ⏳ | Na praia tem sol e mar. | `atividades/br-livro-04_historia.mp3` | br-livro-04 |
-| ⏳ | No parque eu brinco de bola. | `atividades/br-livro-05_historia.mp3` | br-livro-05 |
-| ⏳ | A vovó fez um bolo. | `atividades/br-livro-06_historia.mp3` | br-livro-06 |
-| ⏳ | Hora de dormir com o ursinho. | `atividades/br-livro-07_historia.mp3` | br-livro-07 |
-| ⏳ | O barco passeia no mar. | `atividades/br-livro-08_historia.mp3` | br-livro-08 |
-| ⏳ | O passarinho canta na árvore. | `atividades/br-livro-09_historia.mp3` | br-livro-09 |
-| ⏳ | Vamos comer frutas! | `atividades/br-livro-10_historia.mp3` | br-livro-10 |
+| ⏳ | A vaca mora na fazenda. | `atividades/br-livro-01_historia.mp3` | br-livro-01 |
+| 🤖 | A galinha botou um ovo. | `atividades/br-livro-02_historia.mp3` | br-livro-02 |
+| 🤖 | O gato dorme no sofá. | `atividades/br-livro-03_historia.mp3` | br-livro-03 |
+| ⏳ | O peixe nada no mar. | `atividades/br-livro-04_historia.mp3` | br-livro-04 |
+| 🤖 | No parque eu brinco de bola. | `atividades/br-livro-05_historia.mp3` | br-livro-05 |
+| 🤖 | A vovó fez um bolo. | `atividades/br-livro-06_historia.mp3` | br-livro-06 |
+| 🤖 | Hora de dormir com o ursinho. | `atividades/br-livro-07_historia.mp3` | br-livro-07 |
+| 🤖 | O barco passeia no mar. | `atividades/br-livro-08_historia.mp3` | br-livro-08 |
+| 🤖 | O passarinho canta na árvore. | `atividades/br-livro-09_historia.mp3` | br-livro-09 |
+| ⏳ | A maçã é uma fruta gostosa. | `atividades/br-livro-10_historia.mp3` | br-livro-10 |
 
 ## Ilustrações (trocar emoji por SVG próprio)
 
@@ -1445,5 +1446,3 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🐠 | numeros (figurinha) |
 | 📚 | brincar (figurinha) |
 | 🎵 | brincar |
-| 🃏 | brincar |
-| 🎴 | brincar (figurinha) |

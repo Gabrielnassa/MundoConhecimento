@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Activity, SupportLevel } from '@/content/schema';
 import type { Outcome, PlannedActivity } from '@/engine/types';
@@ -8,6 +8,7 @@ import { DressActivity } from './DressActivity';
 import { HideActivity } from './HideActivity';
 import { PuzzleActivity } from './PuzzleActivity';
 import { SceneActivity } from './SceneActivity';
+import { posicoes } from './scenePlaces';
 
 type Of<T extends Activity['type']> = Extract<Activity, { type: T }>;
 
@@ -67,6 +68,26 @@ describe('Quebra-cabeça', () => {
     expect(all('[data-filled]')).toHaveLength(4);
   });
 
+  it('lugar errado balança de leve; o brilho de ajuda fica dentro do lugar certo', async () => {
+    render(<PuzzleActivity activity={a} planned={plan(a, 1)} {...props()} />);
+    const certo = q('[data-testid="peca"]').dataset.piece!;
+    const errado = all('[data-slot]').find((s) => s.dataset.slot !== certo)!.dataset.slot!;
+    await userEvent.click(q(`[data-slot="${errado}"]`));
+    expect(q(`[data-slot="${errado}"]`).className).toContain('balancar');
+  });
+
+  it('nível 2: depois de dois erros, só o lugar certo brilha, por dentro', async () => {
+    const a2 = { ...a, puzzle: { ...a.puzzle } };
+    render(<PuzzleActivity activity={a2} planned={plan(a2, 2)} {...props()} />);
+    const certo = q('[data-testid="peca"]').dataset.piece!;
+    const errado = all('[data-slot]').find((s) => s.dataset.slot !== certo)!.dataset.slot!;
+    await userEvent.click(q(`[data-slot="${errado}"]`));
+    await userEvent.click(q(`[data-slot="${errado}"]`));
+    const brilho = all('[data-glow]');
+    expect(brilho.map((b) => b.dataset.slot)).toEqual([certo]);
+    expect(brilho[0]!.className).toContain('dica-brilho-dentro');
+  });
+
   it('três lugares errados: a mãozinha mostra e o resultado é "demonstrado"', async () => {
     const p = props();
     render(<PuzzleActivity activity={a} planned={plan(a, 4)} {...p} />);
@@ -112,6 +133,22 @@ describe('Esconde-esconde', () => {
     );
   });
 
+  it('nível 1: a dica só brilha bem depois da pergunta (a criança tenta lembrar primeiro)', async () => {
+    vi.useFakeTimers();
+    try {
+      render(<HideActivity activity={a} planned={{ ...plan(a, 1), delayedHint: true }} {...props()} />);
+      await act(() => vi.advanceTimersByTimeAsync(4500));
+      expect(q('[data-testid="esconde"]').dataset.fase).toBe('escolha');
+      expect(all('[data-glow]')).toHaveLength(0);
+      await act(() => vi.advanceTimersByTimeAsync(7000));
+      expect(all('[data-glow]')).toHaveLength(0);
+      await act(() => vi.advanceTimersByTimeAsync(6000));
+      expect(all('[data-glow]')).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('nível 3: três copos', () => {
     render(<HideActivity activity={a} planned={plan(a, 3)} {...props()} />);
     expect(all('[data-cover]')).toHaveLength(3);
@@ -146,6 +183,24 @@ describe('Pregadores', () => {
   });
 });
 
+describe('Pregadores de cor', () => {
+  it('pregador e cartão da mesma cor levam o mesmo desenho (daltonismo)', () => {
+    const a = {
+      ...base,
+      skill: 'pregadores',
+      id: 'br-pregador-cor-1',
+      type: 'clip',
+      prompt: { text: 'Prenda na cor igual.' },
+      clip: {
+        pairs: (['azul', 'amarelo'] as const).map((c) => ({ id: c, card: `color:${c}`, color: c, name: c })),
+      },
+    } as Of<'clip'>;
+    render(<ClipActivity activity={a} planned={plan(a, 2)} {...props()} />);
+    expect(all('[data-card] svg path, [data-card] svg circle').length).toBeGreaterThan(2);
+    expect(q('[data-testid="pregador"] svg svg')).not.toBeNull();
+  });
+});
+
 describe('Livrinho', () => {
   const a = {
     ...base,
@@ -153,7 +208,7 @@ describe('Livrinho', () => {
     id: 'br-livro-01',
     type: 'scene',
     prompt: { text: 'Cadê a vaca?' },
-    scene: { background: 'campo', story: 'Na fazenda tem muitos bichos.', page: 1 },
+    scene: { background: 'campo', story: 'A vaca mora na fazenda.' },
     options: [
       { id: 'vaca', image: 'emoji:🐄', text: 'vaca' },
       { id: 'galinha', image: 'emoji:🐔', text: 'galinha' },
@@ -165,10 +220,20 @@ describe('Livrinho', () => {
   it('mostra a frase da página e as figuras; tocar na vaca = correct', async () => {
     const p = props();
     render(<SceneActivity activity={a} planned={plan(a, 3, a.options as never)} {...p} />);
-    expect(screen.getByTestId('historia')).toHaveTextContent('Na fazenda');
+    expect(screen.getByTestId('historia')).toHaveTextContent('A vaca mora');
     expect(all('[data-option]')).toHaveLength(3);
     await userEvent.click(screen.getByRole('button', { name: 'vaca' }));
     expect(p.onSolved).toHaveBeenCalledWith(expect.objectContaining({ result: 'correct' }));
+  });
+});
+
+describe('Livrinho: lugar de cada figura', () => {
+  it('na praia, peixe e barco ficam na água; a concha, na areia', () => {
+    const [peixe, barco, concha] = posicoes('mar', ['peixe', 'barco', 'concha'], { peixe: 'agua', barco: 'agua' });
+    expect(peixe![1]).toBeLessThan(70);
+    expect(barco![1]).toBeLessThan(70);
+    expect(concha![1]).toBeGreaterThan(80);
+    expect(peixe![0]).not.toBe(barco![0]);
   });
 });
 

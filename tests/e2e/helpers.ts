@@ -146,6 +146,9 @@ export async function playSession(page: Page) {
       null,
       { timeout: 20_000 },
     );
+    // Uma frutinha acesa por atividade terminada (nunca duas).
+    if (!(await page.getByTestId('fim-sessao').count()))
+      expect(await page.locator('[data-testid=progresso-frutas] [data-cheia=true]').count()).toBe(i + 1);
   }
   await expect(page.getByTestId('fim-sessao')).toBeVisible();
 }

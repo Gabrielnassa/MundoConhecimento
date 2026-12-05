@@ -32,7 +32,16 @@ type Args<T extends PlacementItem> = Pick<ActivityProps, 'planned' | 'onSolved' 
   retry?: (item: T) => Spoken[];
   /** Falso enquanto a atividade ainda está se apresentando (toques e dica por atraso esperam). */
   active?: boolean;
+  /**
+   * Quando a dica por atraso (nível 1) começa a contar. Padrão: junto com `active`.
+   * No esconde-esconde ela só conta depois da pergunta e espera mais.
+   */
+  hintFrom?: boolean;
+  hintDelayMs?: number;
 };
+
+/** O último lugar errado tocado (para ele balançar de leve). */
+export type MissMark = { target: string; n: number } | null;
 
 export function usePlacement<T extends PlacementItem>({
   items,
@@ -44,13 +53,17 @@ export function usePlacement<T extends PlacementItem>({
   onPlaced,
   retry,
   active = true,
+  hintFrom,
+  hintDelayMs = HINT_DELAY_MS,
 }: Args<T>) {
+  const hintOn = hintFrom ?? active;
   const [index, setIndex] = useState(0);
   const [placed, setPlaced] = useState<Record<string, string>>({});
   const [miss, setMiss] = useState(0);
   const [faded, setFaded] = useState<Set<string>>(new Set());
   const [wiggle, setWiggle] = useState(0);
   const [hintAt, setHintAt] = useState(-1);
+  const [missAt, setMissAt] = useState<MissMark>(null);
   const totalErrors = useRef(0);
   const demonstrated = useRef(false);
   const waited = useRef(false);
@@ -63,13 +76,13 @@ export function usePlacement<T extends PlacementItem>({
   }, [active]);
 
   useEffect(() => {
-    if (!active || !planned.delayedHint || index >= items.length) return;
+    if (!active || !hintOn || !planned.delayedHint || index >= items.length) return;
     const t = setTimeout(() => {
       setHintAt(index);
       waited.current = true;
-    }, HINT_DELAY_MS);
+    }, hintDelayMs);
     return () => clearTimeout(t);
-  }, [active, planned.delayedHint, index, items.length]);
+  }, [active, hintOn, hintDelayMs, planned.delayedHint, index, items.length]);
 
   const choose = useCallback(
     (target: string) => {
@@ -78,6 +91,7 @@ export function usePlacement<T extends PlacementItem>({
         sfx.play('pop');
         setPlaced((p) => ({ ...p, [target]: item.id }));
         setMiss(0);
+        setMissAt(null);
         setFaded(new Set());
         const next = index + 1;
         setIndex(next);
@@ -99,6 +113,7 @@ export function usePlacement<T extends PlacementItem>({
       const e = miss + 1;
       totalErrors.current += 1;
       setMiss(e);
+      setMissAt((m) => ({ target, n: (m?.n ?? 0) + 1 }));
       sfx.play('bloop');
       const stage = errorStage(e);
       onMiss(stage);
@@ -127,5 +142,5 @@ export function usePlacement<T extends PlacementItem>({
     };
   };
 
-  return { item, index, choose, stateFor, wiggle, done: index >= items.length };
+  return { item, index, choose, stateFor, wiggle, missAt, done: index >= items.length };
 }

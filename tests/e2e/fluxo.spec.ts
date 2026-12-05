@@ -65,9 +65,15 @@ test.describe('Mundo do Conhecimento', () => {
     await playSession(page);
     await expect(page.getByTestId('figurinha-nova')).toBeVisible();
     await expect(page.getByTestId('conquista-nova')).toBeVisible();
+    // Os botões do fim aparecem sem rolar a tela.
+    await expect(page.getByRole('button', { name: /Jogar mais/ })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: /Descansar/ })).toBeInViewport({ ratio: 1 });
 
     // Coleção mostra a figurinha ganha
     await page.getByRole('button', { name: /Descansar/ }).click();
+    await expect(page.getByTestId('despedida')).toBeVisible();
+    await page.getByRole('button', { name: /Voltar ao mundo/ }).click();
+    await page.waitForURL('**/mundo');
     await page.goto('/colecao');
     await expect(page.locator('[data-figurinha=fig-polvo][data-ganhou]')).toBeVisible();
 

@@ -59,6 +59,8 @@ export const FRASES = {
   jogarMais: p('Jogar mais', 'sessao/jogar_mais.mp3'),
   descansar: p('Descansar', 'sessao/descansar.mp3'),
   horaDescansar: p('Hora de descansar! Até amanhã!', 'sessao/hora_descansar.mp3'),
+  ateLogo: p('Que bom brincar com você! Até logo!', 'sessao/ate_logo.mp3'),
+  voltarMundo: p('Voltar ao mundo', 'sessao/voltar_mundo.mp3'),
 
   minhaColecao: p('Minha coleção de figurinhas!', 'colecao/minha_colecao.mp3'),
   diasQueBrinquei: p('Os dias em que eu brinquei!', 'colecao/dias_brinquei.mp3'),

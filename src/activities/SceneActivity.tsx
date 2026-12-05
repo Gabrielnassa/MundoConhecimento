@@ -8,16 +8,9 @@ import { cn } from '@/lib/cn';
 import { ActivityFrame } from './ActivityFrame';
 import { PointingHand } from './PointingHand';
 import { promptPhrase } from './prompt';
+import { posicoes } from './scenePlaces';
 import type { ActivityProps } from './types';
 import { useChoiceFeedback } from './useChoiceFeedback';
-
-/** Onde cada figura fica na página (centro, em % da cena), sem se encostar. */
-const LUGARES: [number, number][] = [
-  [18, 70],
-  [42, 80],
-  [66, 68],
-  [86, 82],
-];
 
 /**
  * Livrinho (nomeação de figuras em livros, leitura compartilhada): uma página
@@ -27,7 +20,12 @@ const LUGARES: [number, number][] = [
 export function SceneActivity({ activity, planned, onSolved, onMiss, setReplay }: ActivityProps<'scene'>) {
   const reduce = useReducedMotion();
   const fb = useChoiceFeedback({ planned, onSolved, onMiss, answer: activity.answer });
-  const { background, story, page } = activity.scene;
+  const { background, story, places } = activity.scene;
+  const pontos = posicoes(
+    background,
+    planned.options.map((o) => o.id),
+    places,
+  );
 
   useEffect(() => {
     const ler = () => void voice.sequence([storySpeech(activity), promptPhrase(activity)]);
@@ -46,7 +44,7 @@ export function SceneActivity({ activity, planned, onSolved, onMiss, setReplay }
           <SceneBackground kind={background} />
           {planned.options.map((o, i) => {
             const st = fb.stateFor(o.id);
-            const [x, y] = LUGARES[i] ?? [50, 70];
+            const [x, y] = pontos[i] ?? [50, 70];
             return (
               <motion.button
                 key={`${o.id}-${st.wiggle}`}
@@ -79,15 +77,10 @@ export function SceneActivity({ activity, planned, onSolved, onMiss, setReplay }
             );
           })}
         </div>
-        <div className="flex items-end justify-between gap-3 border-t-4 border-borda px-4 py-3">
+        <div className="border-t-4 border-borda px-4 py-3">
           <p className="font-titulo text-[1.15em] leading-snug font-semibold" data-testid="historia">
             {story}
           </p>
-          {page && (
-            <span className="shrink-0 text-[0.8em] text-tinta-suave" aria-hidden="true">
-              {page}
-            </span>
-          )}
         </div>
       </div>
     </ActivityFrame>

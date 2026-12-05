@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 
 /**
  * Arrastar uma peça até um lugar (quebra-cabeça, pregadores, roupas).
@@ -9,6 +9,8 @@ import { useRef, useState, type PointerEvent } from 'react';
 export function useDragPiece(onDrop: (targetId: string) => void) {
   const [offset, setOffset] = useState<{ dx: number; dy: number } | null>(null);
   const p = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  // Depois de arrastar, o navegador ainda manda um "click": ele não conta como toque na peça.
+  const arrastou = useRef(false);
 
   const alvoEm = (x: number, y: number): string | null => {
     const els = document.elementsFromPoint?.(x, y) ?? [];
@@ -37,6 +39,7 @@ export function useDragPiece(onDrop: (targetId: string) => void) {
       const cur = p.current;
       p.current = null;
       setOffset(null);
+      arrastou.current = !!cur?.moved;
       if (!cur?.moved) return;
       const alvo = alvoEm(e.clientX, e.clientY);
       if (alvo) onDrop(alvo);
@@ -44,6 +47,12 @@ export function useDragPiece(onDrop: (targetId: string) => void) {
     onPointerCancel() {
       p.current = null;
       setOffset(null);
+    },
+    onClickCapture(e: MouseEvent<HTMLElement>) {
+      if (!arrastou.current) return;
+      arrastou.current = false;
+      e.stopPropagation();
+      e.preventDefault();
     },
   };
 

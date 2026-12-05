@@ -5,6 +5,8 @@ import { nameSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { ClothespinSvg } from '@/components/pictures/Clothespin';
 import { Picture } from '@/components/pictures/Picture';
+import { SIMBOLO_COR } from '@/components/pictures/palette';
+import { ShapeSvg } from '@/components/pictures/Shapes';
 import { CLIP_PAIRS_BY_LEVEL } from '@/engine/support';
 import { cn } from '@/lib/cn';
 import { shuffle } from '@/lib/random';
@@ -17,6 +19,9 @@ import { usePlacement } from './usePlacement';
 
 type Par = ActivityProps<'clip'>['activity']['clip']['pairs'][number];
 type Pregador = Par & { target: string };
+
+/** Nos cartões de cor, pregador e cartão levam o mesmo desenho (daltonismo). */
+const simbolo = (p: Par) => (p.card.startsWith('color:') && !p.label ? SIMBOLO_COR[p.color] : undefined);
 
 /**
  * Pregadores (pareamento, como nas salas de AEE com pregadores coloridos):
@@ -34,7 +39,7 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
   const proximo = useCallback((_: Pregador, next: Pregador | undefined) => {
     if (next) void voice.speak(nameSpeech(next.name));
   }, []);
-  const { item, choose, stateFor, wiggle, done } = usePlacement({
+  const { item, choose, stateFor, wiggle, missAt, done } = usePlacement({
     items: pregadores,
     targets: cartoes.map((c) => c.id),
     planned,
@@ -61,33 +66,33 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
           <AnimatePresence mode="wait">
             {item && !done && (
               <motion.div
-                key={`${item.id}-${wiggle}`}
+                key={item.id}
                 initial={reduce ? false : { y: -40, opacity: 0 }}
-                animate={
-                  reduce
-                    ? undefined
-                    : wiggle
-                      ? { x: [0, -10, 10, -6, 6, 0], opacity: 1, y: 0 }
-                      : { y: 0, opacity: 1 }
-                }
+                animate={reduce ? undefined : { y: 0, opacity: 1 }}
                 exit={reduce ? undefined : { y: 80, opacity: 0, scale: 0.6 }}
-                className={cn('h-full', drag.dragging && 'z-30')}
+                className={cn('relative h-full', drag.dragging && 'z-30')}
                 style={
                   drag.offset
                     ? { transform: `translate(${drag.offset.dx}px, ${drag.offset.dy}px) scale(1.05)` }
                     : undefined
                 }
               >
+                {/* Halo: este é o pregador da vez. */}
+                <span
+                  className="absolute inset-x-[-1.25rem] inset-y-[-0.5rem] rounded-[2rem] bg-estrela-claro"
+                  aria-hidden="true"
+                />
                 <button
+                  key={wiggle}
                   type="button"
                   data-testid="pregador"
                   data-pin={item.id}
                   aria-label={item.name}
                   onClick={() => void voice.speak(nameSpeech(item.name))}
-                  className="h-full w-24 touch-none sm:w-28"
+                  className={cn('relative h-full w-24 touch-none sm:w-28', wiggle > 0 && !reduce && 'balancar')}
                   {...drag.handlers}
                 >
-                  <ClothespinSvg cor={item.color} label={item.label} />
+                  <ClothespinSvg cor={item.color} label={item.label} simbolo={simbolo(item)} />
                 </button>
               </motion.div>
             )}
@@ -103,9 +108,11 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
           {cartoes.map((c, i) => {
             const st = stateFor(c.id);
             const preso = st.filledBy ? pregadores.find((p) => p.id === st.filledBy) : undefined;
+            const tremeu = missAt?.target === c.id;
+            const marca = simbolo(c);
             return (
               <button
-                key={c.id}
+                key={tremeu ? `${c.id}-${missAt.n}` : c.id}
                 type="button"
                 data-drop={c.id}
                 data-card={c.id}
@@ -118,16 +125,25 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
                   st.faded && 'opacity-30',
                   st.glow && 'dica-brilho',
                   preso && 'opacity-100',
+                  tremeu && !reduce && 'balancar',
                 )}
               >
                 <Picture src={c.card} className="h-full w-full" />
+                {marca && (
+                  <span
+                    className="absolute right-2 bottom-2 h-9 w-9 rounded-xl border-[3px] border-borda bg-white p-1"
+                    aria-hidden="true"
+                  >
+                    <ShapeSvg forma={marca} cor={c.color} traco={8} />
+                  </span>
+                )}
                 {preso && (
                   <motion.span
                     className="absolute -top-10 left-1/2 h-20 w-10 -translate-x-1/2"
                     initial={reduce ? false : { y: -60, rotate: -20 }}
                     animate={{ y: 0, rotate: 0 }}
                   >
-                    <ClothespinSvg cor={preso.color} label={preso.label} />
+                    <ClothespinSvg cor={preso.color} label={preso.label} simbolo={simbolo(preso)} />
                   </motion.span>
                 )}
                 {st.pointing && <PointingHand />}

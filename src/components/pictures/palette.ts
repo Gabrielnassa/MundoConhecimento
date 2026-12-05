@@ -18,3 +18,21 @@ export type CorConteudo = keyof typeof CORES_CONTEUDO;
 export function corHex(nome: string): string {
   return (CORES_CONTEUDO as Record<string, { hex: string }>)[nome]?.hex ?? '#9AA0A6';
 }
+
+/**
+ * Um desenho para cada cor, para quem não distingue bem as cores (daltonismo):
+ * o pregador e o cartão da mesma cor levam o mesmo desenho.
+ */
+export const SIMBOLO_COR: Record<CorConteudo, string> = {
+  vermelho: 'coracao',
+  azul: 'circulo',
+  amarelo: 'estrela',
+  verde: 'triangulo',
+  laranja: 'quadrado',
+  roxo: 'losango',
+  rosa: 'lua',
+  marrom: 'retangulo',
+  preto: 'circulo',
+  branco: 'circulo',
+  cinza: 'circulo',
+};

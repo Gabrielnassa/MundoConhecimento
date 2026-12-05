@@ -20,16 +20,21 @@ export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMo
   const won = ACHIEVEMENTS.filter((a) => achievements.includes(a.id));
   return (
     <main
-      className="flex h-full flex-col items-center justify-center-safe gap-6 overflow-y-auto p-6 text-center"
+      className="flex h-full flex-col items-center justify-center-safe gap-[clamp(0.5rem,2.2vh,1.5rem)] overflow-y-auto p-4 text-center sm:p-6"
       data-testid="fim-sessao"
     >
-      <Mascot id={mascot} mood="festa" className="h-40 w-40 sm:h-52 sm:w-52" />
-      <h1 className="text-[1.7em] font-semibold">Você terminou! Que orgulho!</h1>
+      {/* Tamanhos pela altura da tela: os botões aparecem sem precisar rolar. */}
+      <Mascot
+        id={mascot}
+        mood="festa"
+        className="h-[clamp(4.5rem,20vh,13rem)] w-[clamp(4.5rem,20vh,13rem)] [@media(max-height:420px)]:hidden"
+      />
+      <h1 className="text-[1.6em] leading-tight font-semibold">Você terminou! Que orgulho!</h1>
       <div className="flex flex-wrap justify-center gap-2" aria-label={`${stars} estrelas`}>
         {Array.from({ length: stars }, (_, i) => (
           <motion.span
             key={i}
-            className="text-[2.4em]"
+            className="text-[clamp(1.6rem,6vh,2.8rem)] leading-none"
             initial={{ scale: 0, rotate: -40 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{ delay: 0.15 * i, type: 'spring', stiffness: 300, damping: 12 }}
@@ -40,13 +45,13 @@ export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMo
       </div>
       {sticker && (
         <motion.div
-          className="borda-crianca flex items-center gap-4 rounded-[2rem] bg-estrela-claro px-6 py-3"
+          className="borda-crianca flex items-center gap-4 rounded-[2rem] bg-estrela-claro px-6 py-2"
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.15 * stars + 0.2 }}
           data-testid="figurinha-nova"
         >
-          <Picture src={sticker.image} className="h-20 w-20" />
+          <Picture src={sticker.image} className="h-[clamp(3rem,9vh,5rem)] w-[clamp(3rem,9vh,5rem)]" />
           <span className="text-[1.1em] font-semibold">Figurinha nova: {sticker.name}!</span>
         </motion.div>
       )}
@@ -68,7 +73,7 @@ export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMo
           ))}
         </motion.ul>
       )}
-      <div className="mt-2 flex flex-wrap justify-center gap-5">
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
         <BigButton
           tom="verde"
           className="min-w-56 text-[1.2em]"

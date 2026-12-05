@@ -389,7 +389,7 @@
       {
         "id": "pregadores",
         "name": "Pregadores",
-        "icon": "pin:azul",
+        "icon": "icon:pregadores",
         "skills": ["pregadores"],
         "sticker": {
           "id": "fig-pregador",
@@ -422,11 +422,11 @@
       {
         "id": "memoria",
         "name": "Jogo da memória",
-        "icon": "emoji:🃏",
+        "icon": "icon:memoria",
         "skills": ["memoria"],
         "sticker": {
           "id": "fig-cartas",
-          "image": "emoji:🎴",
+          "image": "icon:memoria",
           "name": "Cartas"
         }
       }

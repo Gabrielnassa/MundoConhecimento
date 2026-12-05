@@ -80,14 +80,14 @@
     "skill": "quebra-cabeca",
     "type": "puzzle",
     "prompt": {
-      "text": "Monte o arco-íris!"
+      "text": "Monte o trem!"
     },
     "puzzle": {
-      "image": "emoji:🌈",
-      "name": "arco-íris"
+      "image": "emoji:🚂",
+      "name": "trem"
     },
-    "celebrate": "Arco-íris!",
-    "celebrateAudio": "palavras/arco_iris.mp3"
+    "celebrate": "Trem!",
+    "celebrateAudio": "palavras/trem.mp3"
   },
   {
     "id": "br-quebra-07",
@@ -295,22 +295,22 @@
           "name": "azul"
         },
         {
-          "id": "vermelho",
-          "card": "color:vermelho",
-          "color": "vermelho",
-          "name": "vermelho"
-        },
-        {
           "id": "amarelo",
           "card": "color:amarelo",
           "color": "amarelo",
           "name": "amarelo"
         },
         {
-          "id": "verde",
-          "card": "color:verde",
-          "color": "verde",
-          "name": "verde"
+          "id": "vermelho",
+          "card": "color:vermelho",
+          "color": "vermelho",
+          "name": "vermelho"
+        },
+        {
+          "id": "roxo",
+          "card": "color:roxo",
+          "color": "roxo",
+          "name": "roxo"
         }
       ]
     },
@@ -329,12 +329,6 @@
     "clip": {
       "pairs": [
         {
-          "id": "vermelho",
-          "card": "color:vermelho",
-          "color": "vermelho",
-          "name": "vermelho"
-        },
-        {
           "id": "verde",
           "card": "color:verde",
           "color": "verde",
@@ -345,6 +339,12 @@
           "card": "color:roxo",
           "color": "roxo",
           "name": "roxo"
+        },
+        {
+          "id": "azul",
+          "card": "color:azul",
+          "color": "azul",
+          "name": "azul"
         },
         {
           "id": "laranja",
@@ -587,8 +587,7 @@
     },
     "scene": {
       "background": "campo",
-      "story": "Na fazenda tem muitos bichos.",
-      "page": 1
+      "story": "A vaca mora na fazenda."
     },
     "options": [
       {
@@ -626,8 +625,7 @@
     },
     "scene": {
       "background": "campo",
-      "story": "A galinha botou um ovo.",
-      "page": 2
+      "story": "A galinha botou um ovo."
     },
     "options": [
       {
@@ -665,8 +663,7 @@
     },
     "scene": {
       "background": "casa",
-      "story": "O gato dorme no sofá.",
-      "page": 3
+      "story": "O gato dorme no sofá."
     },
     "options": [
       {
@@ -704,8 +701,11 @@
     },
     "scene": {
       "background": "mar",
-      "story": "Na praia tem sol e mar.",
-      "page": 4
+      "story": "O peixe nada no mar.",
+      "places": {
+        "peixe": "agua",
+        "barco": "agua"
+      }
     },
     "options": [
       {
@@ -744,7 +744,9 @@
     "scene": {
       "background": "parque",
       "story": "No parque eu brinco de bola.",
-      "page": 5
+      "places": {
+        "pipa": "ceu"
+      }
     },
     "options": [
       {
@@ -782,8 +784,7 @@
     },
     "scene": {
       "background": "cozinha",
-      "story": "A vovó fez um bolo.",
-      "page": 6
+      "story": "A vovó fez um bolo."
     },
     "options": [
       {
@@ -822,7 +823,9 @@
     "scene": {
       "background": "quarto",
       "story": "Hora de dormir com o ursinho.",
-      "page": 7
+      "places": {
+        "lua": "ceu"
+      }
     },
     "options": [
       {
@@ -861,7 +864,11 @@
     "scene": {
       "background": "mar",
       "story": "O barco passeia no mar.",
-      "page": 8
+      "places": {
+        "barco": "agua",
+        "sol": "ceu",
+        "peixe": "agua"
+      }
     },
     "options": [
       {
@@ -900,7 +907,9 @@
     "scene": {
       "background": "parque",
       "story": "O passarinho canta na árvore.",
-      "page": 9
+      "places": {
+        "passarinho": "ceu"
+      }
     },
     "options": [
       {
@@ -938,8 +947,7 @@
     },
     "scene": {
       "background": "cozinha",
-      "story": "Vamos comer frutas!",
-      "page": 10
+      "story": "A maçã é uma fruta gostosa."
     },
     "options": [
       {

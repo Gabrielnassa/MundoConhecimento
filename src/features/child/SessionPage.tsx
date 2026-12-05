@@ -24,6 +24,7 @@ import { soltarConfete } from '@/lib/confetti';
 import { sleep } from '@/lib/random';
 import { useApp } from '@/store/appStore';
 import { useSessionStore } from '@/store/sessionStore';
+import { Despedida } from './Despedida';
 import { SessionEnd } from './SessionEnd';
 
 /**
@@ -43,6 +44,7 @@ export function SessionPage() {
   const replay = useRef<() => void>(() => {});
   const started = useRef(false);
   const [flyingStar, setFlyingStar] = useState(0);
+  const [descansando, setDescansando] = useState(false);
   const reduced = !!settings?.reducedMotion;
 
   const begin = useCallback(async () => {
@@ -162,6 +164,8 @@ export function SessionPage() {
   const current = st.planned[st.index];
   const done = st.stars;
 
+  if (descansando) return <Despedida mascot={trail.mascot} onBack={() => navigate('/mundo')} />;
+
   if (st.status === 'fim') {
     return (
       <SessionEnd
@@ -173,7 +177,10 @@ export function SessionPage() {
           voice.stop();
           void begin();
         }}
-        onRest={() => navigate(`/trilha/${trail.id}`)}
+        onRest={() => {
+          voice.stop();
+          setDescansando(true);
+        }}
       />
     );
   }
@@ -226,7 +233,9 @@ export function SessionPage() {
             animate={{ top: '1.2rem', scale: 0.6, opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0.01 : 0.75, ease: 'easeInOut' }}
-            onAnimationComplete={() => {
+            onAnimationComplete={(def) => {
+              // A saída (opacity 0) também termina uma animação: só conta a chegada.
+              if (def && typeof def === 'object' && !('top' in def)) return;
               sfx.play('estrela');
               useSessionStore.getState().addStar();
               setFlyingStar(0);

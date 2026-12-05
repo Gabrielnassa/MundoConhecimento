@@ -2,10 +2,10 @@ import { corHex } from './palette';
 
 const STROKE = '#1F2A44';
 
-/** Formas geométricas. `forma`: circulo | quadrado | triangulo | retangulo | estrela | coracao | losango. */
-export function ShapeSvg({ forma, cor }: { forma: string; cor: string }) {
+/** Formas geométricas. `forma`: circulo | quadrado | triangulo | retangulo | estrela | coracao | losango | lua. */
+export function ShapeSvg({ forma, cor, traco = 5 }: { forma: string; cor: string; traco?: number }) {
   const fill = corHex(cor);
-  const common = { fill, stroke: STROKE, strokeWidth: 5, strokeLinejoin: 'round' as const };
+  const common = { fill, stroke: STROKE, strokeWidth: traco, strokeLinejoin: 'round' as const };
   let el: React.ReactNode;
   switch (forma) {
     case 'circulo':
@@ -33,6 +33,9 @@ export function ShapeSvg({ forma, cor }: { forma: string; cor: string }) {
       break;
     case 'losango':
       el = <path d="M50 6 L90 50 L50 94 L10 50 Z" {...common} />;
+      break;
+    case 'lua':
+      el = <path d="M62 8 A42 42 0 1 0 92 66 A34 34 0 1 1 62 8 Z" {...common} />;
       break;
     default:
       el = <circle cx="50" cy="50" r="38" {...common} />;

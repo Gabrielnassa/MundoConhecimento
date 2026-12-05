@@ -13,6 +13,7 @@
  *   many:🍪:5           → grupo com N objetos (mais/menos)
  *   price:🍭:1          → objeto com etiqueta de preço em reais
  *   pin:azul:3          → pregador de roupa (cor e, opcional, letra/número)
+ *   icon:memoria        → ícone próprio de fase (memoria, pregadores)
  *   img:/imagens/x.svg  → arquivo em public/ (ilustração final)
  *
  * Sufixo opcional `@0.5` muda o tamanho (ex.: `emoji:🐘@0.5` = elefante pequeno).
@@ -22,6 +23,7 @@ import { MascotSvg, type MascotMood } from './Mascots';
 import { parsePicture } from './parsePicture';
 import { ColorBlobSvg, DotsSvg, MoneySvg, ShapeSvg } from './Shapes';
 import { ClothespinSvg } from './Clothespin';
+import { IconSvg } from './Icons';
 import { ManyPicture, PricePicture } from './Groups';
 import { asset } from '@/lib/asset';
 
@@ -66,6 +68,8 @@ export function Picture({ src, className = '', alt, mood }: Props) {
         return <PricePicture emoji={a0} value={args[1] ?? '1'} />;
       case 'pin':
         return <ClothespinSvg cor={a0} label={args[1]} />;
+      case 'icon':
+        return <IconSvg nome={a0} />;
       case 'img':
         return <img src={asset(a0)} alt="" className="h-full w-full object-contain" draggable={false} />;
       case 'text':

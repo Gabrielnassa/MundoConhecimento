@@ -55,6 +55,15 @@ describe('conteúdo', () => {
     }
   });
 
+  it('livrinho: a frase da página fala da figura que a pergunta pede', () => {
+    const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (const a of ACTIVITIES) {
+      if (a.type !== 'scene') continue;
+      const certa = a.options.find((o) => o.id === a.answer);
+      expect(sem(a.scene.story), a.id).toContain(sem(certa?.text ?? a.answer));
+    }
+  });
+
   it('livrinho: frase da página curta (até 8 palavras)', () => {
     for (const a of ACTIVITIES) {
       if (a.type !== 'scene') continue;

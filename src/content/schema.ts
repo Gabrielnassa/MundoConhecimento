@@ -46,7 +46,7 @@ const Texto = z
 
 const Picture = z
   .string()
-  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img|many|price|pin):.+/, 'Imagem inválida');
+  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img|many|price|pin|icon):.+/, 'Imagem inválida');
 
 const Prompt = z.object({
   text: Texto,
@@ -276,6 +276,7 @@ const Clip = z.object({
   }),
 });
 
+export const SCENE_PLACES = ['chao', 'agua', 'ceu'] as const;
 export const SCENE_BACKGROUNDS = ['campo', 'casa', 'mar', 'parque', 'cozinha', 'quarto'] as const;
 
 /** Livrinho: uma página com uma cena; a voz lê a frase e pergunta "Cadê…?". */
@@ -286,7 +287,8 @@ const Scene = z.object({
     background: z.enum(SCENE_BACKGROUNDS),
     /** Frase da página, lida antes da pergunta (frase curta). */
     story: Texto,
-    page: z.number().int().min(1).max(20).optional(),
+    /** Onde a figura fica na cena (padrão: no chão). Ex.: o peixe na água. */
+    places: z.record(z.string(), z.enum(SCENE_PLACES)).optional(),
   }),
 });
 
@@ -366,6 +368,14 @@ export const Activity = z
     if (a.type === 'clip') {
       if (new Set(a.clip.pairs.map((c) => c.id)).size !== a.clip.pairs.length)
         ctx.addIssue({ code: 'custom', message: `${a.id}: pregadores repetidos` });
+      const cores = new Set(a.clip.pairs.filter((c) => c.card.startsWith('color:')).map((c) => c.color));
+      if (cores.has('vermelho') && cores.has('verde'))
+        ctx.addIssue({ code: 'custom', message: `${a.id}: vermelho e verde juntos confundem quem é daltônico` });
+    }
+    if (a.type === 'scene') {
+      for (const id of Object.keys(a.scene.places ?? {}))
+        if (!a.options.some((o) => o.id === id))
+          ctx.addIssue({ code: 'custom', message: `${a.id}: lugar para "${id}", que não está nas opções` });
     }
     if (a.type === 'dance' && new Set(a.dance.moves).size !== a.dance.moves.length) {
       ctx.addIssue({ code: 'custom', message: `${a.id}: movimento repetido na dança` });
