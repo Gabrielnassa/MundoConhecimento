@@ -46,9 +46,20 @@ PASSOS = 16
 TENTATIVAS = 3
 
 
+# Nome das letras em "Q de queijo!": sozinha, a letra é lida errado (o "Q"
+# chegou a sair como palavrão no teste do Whisper).
+NOME_LETRA = {
+    "A": "Á", "B": "Bê", "C": "Cê", "D": "Dê", "E": "É", "F": "Éfe", "G": "Gê", "H": "Agá",
+    "I": "I", "J": "Jota", "K": "Cá", "L": "Éle", "M": "Ême", "N": "Êne", "O": "Ó", "P": "Pê",
+    "Q": "Quê", "R": "Érre", "S": "Ésse", "T": "Tê", "U": "U", "V": "Vê", "W": "Dáblio",
+    "X": "Xis", "Y": "Ípsilon", "Z": "Zê",
+}
+
+
 def para_falar(texto: str) -> str:
-    """Escreve números por extenso e tira o que a voz não deve ler."""
+    """Escreve números e nomes de letras por extenso e tira o que a voz não deve ler."""
     t = texto.replace("…", "...")
+    t = re.sub(r"^([A-Z]) de ", lambda m: f"{NOME_LETRA[m.group(1)]} de ", t)
     t = re.sub(r"R\$\s*(\d+)", lambda m: f"{m.group(1)} {'real' if m.group(1) == '1' else 'reais'}", t)
     t = re.sub(r"\d+", lambda m: num2words(int(m.group(0)), lang="pt_BR"), t)
     t = t.strip()
