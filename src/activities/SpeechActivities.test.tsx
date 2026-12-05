@@ -52,7 +52,11 @@ const plan = (activity: Activity, supportLevel: SupportLevel = 1): PlannedActivi
   delayedHint: false,
   review: false,
 });
-const props = (onSolved = vi.fn<(o: Outcome) => void>()) => ({ onSolved, onMiss: vi.fn(), setReplay: () => {} });
+const props = (onSolved = vi.fn<(o: Outcome) => void>()) => ({
+  onSolved,
+  onMiss: vi.fn(),
+  setReplay: () => {},
+});
 const base = { trail: 'falar' } as const;
 const fala = (o: ReturnType<typeof vi.fn>) => (o.mock.calls[0]?.[0] as Outcome | undefined)?.speech;
 
@@ -133,6 +137,17 @@ describe('Soprar', () => {
     await waitFor(() => expect(onSolved).toHaveBeenCalled(), { timeout: 3000 });
     expect(fala(onSolved)).toMatchObject({ target: 'vela', source: 'microfone' });
   });
+
+  it('2 s depois da vez da criança, o barquinho anda sozinho e a festa vem', async () => {
+    const barco = { ...a, id: 'fa-sopro-barco', blow: { toy: 'barco' } } as Of<'blow'>;
+    const onSolved = vi.fn<(o: Outcome) => void>();
+    render(<BlowActivity activity={barco} planned={plan(barco, 1)} {...props(onSolved)} />);
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(screen.getByTestId('sopro').dataset.feito).toBeUndefined();
+    await waitFor(() => expect(screen.getByTestId('sopro').dataset.feito).toBe('true'), { timeout: 6000 });
+    await waitFor(() => expect(onSolved).toHaveBeenCalled(), { timeout: 3000 });
+    expect(fala(onSolved)).toMatchObject({ target: 'barco', source: 'toque' });
+  }, 12_000);
 });
 
 describe('Sílabas', () => {
@@ -302,7 +317,12 @@ describe('"Agora fale!" depois do acerto', () => {
     await waitFor(() => expect(bolinhas()[0]!.disabled).toBe(false));
     for (const b of bolinhas()) await userEvent.click(b);
     await waitFor(() => expect(onDone).toHaveBeenCalled(), { timeout: 3000 });
-    expect(onDone.mock.calls[0]?.[0]).toMatchObject({ target: 'Gato', phonemes: ['g'], source: 'toque', rating: null });
+    expect(onDone.mock.calls[0]?.[0]).toMatchObject({
+      target: 'Gato',
+      phonemes: ['g'],
+      source: 'toque',
+      rating: null,
+    });
   });
 
   it('com microfone: percebe a fala e segue sozinho', async () => {
