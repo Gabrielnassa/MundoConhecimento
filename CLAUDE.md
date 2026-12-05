@@ -51,7 +51,9 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
 - `src/activities/`: um componente por tipo; `ActivityRenderer` escolhe pelo `type`.
   Atividades de escolha usam o hook `useChoiceFeedback` (1º erro acolhe, 2º reduz e brilha, 3º demonstra).
 - `src/audio/voice.ts`: `voice.speak(frase | texto)` → arquivo de voz (se listado em
-  `public/audio/manifest.json`) ou TTS pt-BR (vozes naturais primeiro, Google por último). Nunca rejeita.
+  `public/audio/manifest.json`) ou TTS pt-BR só com voz natural do aparelho (a do Google **nunca**: pedido do usuário). Nunca rejeita.
+  No demo (`build:demo`) os MP3 vão em pacotes (`scripts/audio-pacotes.mjs` → `audio/pacotes.json`), por causa do
+  limite de 512 arquivos da página hospedada.
   Arquivos 🤖 sintéticos (OmniVoice, offline) estão em `public/audio/sinteticos.json`; gravação humana
   no mesmo caminho os substitui.
 - `src/audio/mic.ts`: microfone **opcional e só no aparelho** (o adulto liga em Configurações → Fala).

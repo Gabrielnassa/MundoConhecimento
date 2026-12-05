@@ -6,7 +6,11 @@
  *    gerados offline com voz neural (`docs/voz.md`).
  * 2. Senão, usa a síntese de fala do navegador (Web Speech API, pt-BR),
  *    velocidade 0,9 e tom levemente mais agudo, preferindo vozes naturais
- *    (neurais) às robóticas; a voz do Google fica por último.
+ *    (neurais). A voz do Google **nunca** é usada (pedido do usuário: soa
+ *    robótica); sem outra voz no aparelho, a frase fica só escrita.
+ *
+ * Na demonstração (página hospedada, com limite de arquivos) os áudios vêm
+ * juntos em pacotes (`audio/pacotes.json`, `scripts/audio-pacotes.mjs`).
  *
  * Sempre devolve uma Promise que resolve quando a fala termina (ou é
  * interrompida). Nunca rejeita: voz nunca pode travar o jogo.
@@ -24,11 +28,26 @@ const BASE_PITCH = 1.15;
 let manifest: Set<string> = new Set();
 let manifestLoaded: Promise<void> | null = null;
 
+/** Índice dos pacotes da demonstração: arquivo → [pacote, início, tamanho]. */
+type IndicePacotes = { pacotes: string[]; arquivos: Record<string, [number, number, number]> };
+let indicePacotes: IndicePacotes | null = null;
+const pacotes = new Map<number, Promise<ArrayBuffer | null>>();
+const urlsDePacote = new Map<string, Promise<string | null>>();
+const EM_PACOTES = import.meta.env.MODE === 'demo';
+
 /** Lê a lista de áudios gravados disponíveis (gerada por `npm run audio:manifest`). */
 export function loadAudioManifest(): Promise<void> {
   if (manifestLoaded) return manifestLoaded;
   manifestLoaded = (async () => {
     try {
+      if (EM_PACOTES) {
+        const res = await fetch(asset('audio/pacotes.json'), { cache: 'no-cache' });
+        if (res.ok) {
+          indicePacotes = (await res.json()) as IndicePacotes;
+          manifest = new Set(Object.keys(indicePacotes.arquivos));
+          return;
+        }
+      }
       const res = await fetch(asset('audio/manifest.json'), { cache: 'no-cache' });
       if (res.ok) {
         const list = (await res.json()) as string[];
@@ -39,6 +58,40 @@ export function loadAudioManifest(): Promise<void> {
     }
   })();
   return manifestLoaded;
+}
+
+function lerPacote(i: number): Promise<ArrayBuffer | null> {
+  let p = pacotes.get(i);
+  if (!p) {
+    const nome = indicePacotes?.pacotes[i];
+    p = nome
+      ? fetch(asset(`audio/${nome}`))
+          .then((r) => (r.ok ? r.arrayBuffer() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
+    // Falhou: tenta de novo na próxima fala.
+    void p.then((b) => b || pacotes.delete(i));
+    pacotes.set(i, p);
+  }
+  return p;
+}
+
+/** Endereço tocável do arquivo: o próprio caminho ou um pedaço do pacote (demonstração). */
+function enderecoDe(file: string): Promise<string | null> {
+  const pos = indicePacotes?.arquivos[file];
+  if (!pos) return Promise.resolve(asset(`audio/${file}`));
+  let u = urlsDePacote.get(file);
+  if (!u) {
+    const [i, inicio, tamanho] = pos;
+    u = lerPacote(i).then((buf) =>
+      buf
+        ? URL.createObjectURL(new Blob([buf.slice(inicio, inicio + tamanho)], { type: 'audio/mpeg' }))
+        : null,
+    );
+    void u.then((x) => x || urlsDePacote.delete(file));
+    urlsDePacote.set(file, u);
+  }
+  return u;
 }
 
 export function hasRecording(file?: string): boolean {
@@ -64,16 +117,19 @@ function nota(v: SpeechSynthesisVoice): number {
   const i = PREFERIDAS.findIndex((p) => nome.includes(p));
   if (i >= 0) n += 3 - i * 0.1;
   if (v.localService) n += 0.5;
-  if (nome.includes('google')) n -= 10;
   return n;
 }
+
+/** Voz do Google: nunca (soa robótica; pedido do usuário). */
+const ehGoogle = (v: SpeechSynthesisVoice) => /google/i.test(v.name);
 
 export function pickVoice(
   voices: SpeechSynthesisVoice[] = synth()?.getVoices() ?? [],
 ): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
-  const br = voices.filter((v) => /pt[-_]BR/i.test(v.lang));
-  const pool = br.length ? br : voices.filter((v) => /^pt/i.test(v.lang));
+  const ok = voices.filter((v) => !ehGoogle(v));
+  const br = ok.filter((v) => /pt[-_]BR/i.test(v.lang));
+  const pool = br.length ? br : ok.filter((v) => /^pt/i.test(v.lang));
   if (!pool.length) return null;
   return [...pool].sort((a, b) => nota(b) - nota(a))[0] ?? null;
 }
@@ -107,12 +163,12 @@ function setSpeaking(delta: number) {
  * elemento <audio> (html5), que muda a velocidade SEM deixar a voz grossa ou
  * fina — no Web Audio, mudar a velocidade muda também o tom.
  */
-function getHowl(file: string): Howl {
+function getHowl(file: string, src: string): Howl {
   const html5 = audioSettings.voiceRate !== 1;
   const key = `${file}|${html5 ? 'h' : 'w'}`;
   let h = howls.get(key);
   if (!h) {
-    h = new Howl({ src: [asset(`audio/${file}`)], preload: true, html5 });
+    h = new Howl({ src: [src], format: ['mp3'], preload: true, html5 });
     howls.set(key, h);
   }
   return h;
@@ -130,6 +186,10 @@ function estimateMs(text: string, rate: number) {
 function speakTTS(text: string, token: number): Promise<boolean> {
   const s = synth();
   if (!s || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve(true);
+  if (!chosenVoice) chosenVoice = pickVoice();
+  // Sem voz boa no aparelho (só a do Google): a frase fica só escrita.
+  const voz = chosenVoice;
+  if (!voz) return Promise.resolve(true);
   return new Promise<boolean>((resolve) => {
     let done = false;
     const rate = BASE_RATE * audioSettings.voiceRate;
@@ -143,8 +203,7 @@ function speakTTS(text: string, token: number): Promise<boolean> {
     currentFinish = () => finish(false);
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'pt-BR';
-    if (!chosenVoice) chosenVoice = pickVoice();
-    if (chosenVoice) u.voice = chosenVoice;
+    u.voice = voz;
     u.rate = rate;
     u.pitch = BASE_PITCH;
     u.volume = Math.min(1, audioSettings.volume);
@@ -158,9 +217,12 @@ function speakTTS(text: string, token: number): Promise<boolean> {
   });
 }
 
-function speakFile(file: string, text: string, token: number): Promise<boolean> {
+async function speakFile(file: string, text: string, token: number): Promise<boolean> {
+  const src = await enderecoDe(file);
+  if (token !== currentToken) return false;
+  if (!src) return speakTTS(text, token);
   return new Promise<boolean>((resolve) => {
-    const h = getHowl(file);
+    const h = getHowl(file, src);
     currentHowl = h;
     let done = false;
     const finish = (ok: boolean) => {
@@ -226,7 +288,11 @@ export const voice = {
 
   /** Pré-carrega arquivos gravados da sessão (evita atraso no feedback). */
   preload(files: (string | undefined)[]) {
-    for (const f of files) if (f && hasRecording(f)) getHowl(f);
+    for (const f of files)
+      if (f && hasRecording(f))
+        void enderecoDe(f).then((src) => {
+          if (src) getHowl(f, src);
+        });
   },
 
   isSpeaking() {

@@ -3,15 +3,17 @@
 A criança ouve **uma única voz feminina**, calorosa e um pouco mais lenta que o
 normal, em todo o app. Ela vem de arquivos MP3 em `public/audio/`, tocados sem
 internet. A voz do aparelho (síntese do navegador) só é usada para o que ainda
-não tem arquivo, e a do Google é a **última** opção.
+não tem arquivo, e a do Google **nunca** é usada (pedido do usuário: soa
+robótica). Sem outra voz boa no aparelho, a frase fica só escrita — por isso
+toda fala do app tem arquivo.
 
 ## De onde vêm os arquivos
 
-| Situação                    | Como fica                                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| 🤖 Voz sintética provisória | Gerada no computador da equipe com `npm run voz:gerar` (listada em `public/audio/sinteticos.json`)    |
-| ✅ Gravação humana          | Gravada pela equipe/escola no mesmo caminho (ver `ASSETS-PENDENTES.md`)                               |
-| ⏳ Sem arquivo              | Voz do aparelho: prefere vozes naturais/neurais (ex.: Francisca, Thalita, Luciana); Google por último |
+| Situação                    | Como fica                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| 🤖 Voz sintética provisória | Gerada no computador da equipe com `npm run voz:gerar` (listada em `public/audio/sinteticos.json`) |
+| ✅ Gravação humana          | Gravada pela equipe/escola no mesmo caminho (ver `ASSETS-PENDENTES.md`)                            |
+| ⏳ Sem arquivo              | Voz do aparelho: só vozes naturais/neurais (ex.: Francisca, Thalita, Luciana); Google nunca        |
 
 A gravação humana é o ideal para a pesquisa (uma pessoa de verdade, com a
 entonação de quem trabalha com crianças). A voz sintética existe para o app já
@@ -82,7 +84,11 @@ tudo) e `--revisar` (refaz só as da lista `revisar`).
 ## No app
 
 - `src/audio/voice.ts`: toca o arquivo se ele estiver em
-  `public/audio/manifest.json`; senão, síntese do navegador.
+  `public/audio/manifest.json`; senão, síntese do navegador (nunca a do Google).
+- Demonstração hospedada (`npm run build:demo`): a página aceita no máximo 512
+  arquivos, então `scripts/audio-pacotes.mjs` junta os MP3 em pacotes de ~1 MB
+  por pasta (`audio/pacotes/*.bin` + `audio/pacotes.json`); o app baixa o
+  pacote na primeira fala daquela pasta e toca o pedaço certo.
 - Velocidade da voz (configuração do adulto): na velocidade normal o arquivo
   toca pelo Web Audio; devagar ou rápido, toca por `<audio>`, que muda a
   velocidade **sem deixar a voz grossa ou fina**.
