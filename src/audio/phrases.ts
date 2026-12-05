@@ -27,6 +27,8 @@ export const ACERTO: Phrase[] = [
   p('Mandou bem!', 'feedback/acerto_09.mp3'),
   p('Estou orgulhoso de você!', 'feedback/acerto_10.mp3'),
   p('Muito bem, {nome}!', 'feedback/acerto_11.mp3'),
+  // Variante feminina: o app escolhe pela opção "Como a voz fala com a criança".
+  p('Você é muito esperta!', 'feedback/acerto_07a.mp3'),
 ];
 
 /** Acolhimento no 1º erro (sorteado sem repetir a anterior). */

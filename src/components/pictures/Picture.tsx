@@ -10,6 +10,8 @@
  *   dots:3              → pontinhos de dado (quantidade)
  *   money:moeda-1       → dinheiro (moeda-10c, moeda-25c, moeda-50c, moeda-1, nota-2, nota-5, nota-10, nota-20)
  *   mascot:pingo        → mascote
+ *   many:🍪:5           → grupo com N objetos (mais/menos)
+ *   price:🍭:1          → objeto com etiqueta de preço em reais
  *   img:/imagens/x.svg  → arquivo em public/ (ilustração final)
  *
  * Sufixo opcional `@0.5` muda o tamanho (ex.: `emoji:🐘@0.5` = elefante pequeno).
@@ -18,6 +20,7 @@ import { FaceSvg } from './Faces';
 import { MascotSvg, type MascotMood } from './Mascots';
 import { parsePicture } from './parsePicture';
 import { ColorBlobSvg, DotsSvg, MoneySvg, ShapeSvg } from './Shapes';
+import { ManyPicture, PricePicture } from './Groups';
 
 type Props = {
   src: string;
@@ -54,6 +57,10 @@ export function Picture({ src, className = '', alt, mood }: Props) {
         return <MoneySvg id={a0} />;
       case 'mascot':
         return <MascotSvg id={a0} mood={mood} />;
+      case 'many':
+        return <ManyPicture emoji={a0} n={Number(args[1]) || 1} />;
+      case 'price':
+        return <PricePicture emoji={a0} value={args[1] ?? '1'} />;
       case 'img':
         return <img src={a0} alt="" className="h-full w-full object-contain" draggable={false} />;
       case 'text':

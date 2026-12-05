@@ -36,7 +36,7 @@ const Texto = z
 
 const Picture = z
   .string()
-  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img):.+/, 'Imagem inválida');
+  .regex(/^(emoji|shape|color|face|text|dots|money|mascot|img|many|price):.+/, 'Imagem inválida');
 
 const Prompt = z.object({
   text: Texto,

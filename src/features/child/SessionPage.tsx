@@ -1,0 +1,228 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router';
+import { ActivityRenderer } from '@/activities/ActivityRenderer';
+import { promptPhrase } from '@/activities/prompt';
+import { FRASES } from '@/audio/phrases';
+import { sfx } from '@/audio/sfx';
+import { voice } from '@/audio/voice';
+import { BigButton } from '@/components/child/BigButton';
+import { Mascot } from '@/components/child/Mascot';
+import { ProgressFruits } from '@/components/child/ProgressFruits';
+import { TopBar } from '@/components/child/TopBar';
+import { activitiesOfTrail, getPhase, getTrail } from '@/content';
+import { abandonSession, finishSession, recordAttempt, startSession } from '@/data/gameplay';
+import { repo } from '@/data/repo';
+import { isStreakCelebration, nextSuccessPhrase } from '@/engine/feedback';
+import { buildSession } from '@/engine/session';
+import { maxLevelFor } from '@/engine/support';
+import type { ErrorStage, Outcome } from '@/engine/types';
+import { soltarConfete } from '@/lib/confetti';
+import { sleep } from '@/lib/random';
+import { useApp } from '@/store/appStore';
+import { useSessionStore } from '@/store/sessionStore';
+import { SessionEnd } from './SessionEnd';
+
+/**
+ * Sessão curta (padrão 5 atividades). Para cada atividade:
+ * acerto → plim + pulo + mascote comemorando + frase falada (sem repetir) +
+ * estrela voando até a barra; a cada 3 acertos seguidos, confete.
+ * Erro → acolhimento (ver useChoiceFeedback). Nunca há "game over".
+ */
+export function SessionPage() {
+  const { trailId = '', phaseId = '' } = useParams();
+  const navigate = useNavigate();
+  const child = useApp((s) => s.child);
+  const settings = useApp((s) => s.settings);
+  const trail = getTrail(trailId);
+  const phase = getPhase(trailId, phaseId);
+  const st = useSessionStore();
+  const replay = useRef<() => void>(() => {});
+  const started = useRef(false);
+  const [flyingStar, setFlyingStar] = useState(0);
+  const reduced = !!settings?.reducedMotion;
+
+  const begin = useCallback(async () => {
+    if (!child || !settings || !trail || !phase) return;
+    useSessionStore.getState().reset();
+    const progress = await repo.getProgressMap(child.id);
+    const planned = buildSession({
+      phase,
+      trailActivities: activitiesOfTrail(trail.id),
+      progress,
+      size: settings.activitiesPerSession,
+      maxLevel: maxLevelFor(settings.maxOptions),
+    });
+    const session = await startSession({
+      childId: child.id,
+      trail: trail.id,
+      phaseId: phase.id,
+      activityIds: planned.map((p) => p.activity.id),
+    });
+    voice.preload(planned.map((p) => promptPhrase(p.activity).file));
+    useSessionStore.getState().start(session, planned);
+  }, [child, settings, trail, phase]);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    void begin();
+  }, [begin]);
+
+  const setReplay = useCallback((fn: () => void) => {
+    replay.current = fn;
+  }, []);
+
+  const onMiss = useCallback((_stage: ErrorStage) => {
+    const s = useSessionStore.getState();
+    s.setMood('hmm');
+    setTimeout(() => {
+      if (useSessionStore.getState().status === 'jogando') useSessionStore.getState().setMood('feliz');
+    }, 1600);
+  }, []);
+
+  const finish = useCallback(async () => {
+    const s = useSessionStore.getState();
+    if (!s.session || !phase) return;
+    const { newSticker } = await finishSession(s.session, phase);
+    useSessionStore.getState().finish(newSticker);
+    sfx.play('fanfarra');
+    soltarConfete('grande', reduced);
+    await voice.sequence(newSticker ? [FRASES.fimSessao, FRASES.ganhouFigurinha] : [FRASES.fimSessao]);
+  }, [phase, reduced]);
+
+  const goNext = useCallback(() => {
+    const s = useSessionStore.getState();
+    if (s.index + 1 >= s.planned.length) void finish();
+    else s.next();
+  }, [finish]);
+
+  const onSolved = useCallback(
+    async (outcome: Outcome) => {
+      const s = useSessionStore.getState();
+      const planned = s.planned[s.index];
+      if (!s.session || !planned || !child || !settings) return;
+      const streak = s.celebrate(outcome.result === 'correct');
+      sfx.play('acerto');
+      setFlyingStar((n) => n + 1);
+      if (isStreakCelebration(streak)) {
+        setTimeout(() => {
+          sfx.play('festa');
+          soltarConfete('pequeno', reduced);
+        }, 350);
+      }
+      const phrase =
+        outcome.result === 'demonstrated' ? FRASES.aprendeu : nextSuccessPhrase(child.tratamento);
+      const extra = planned.activity.celebrate;
+      const speech = voice.sequence(extra ? [phrase, extra] : [phrase]);
+      const saved = recordAttempt({
+        session: s.session,
+        planned,
+        outcome,
+        maxLevel: maxLevelFor(settings.maxOptions),
+      });
+      await Promise.all([speech, sleep(1300)]);
+      try {
+        const { session } = await saved;
+        useSessionStore.getState().setSession(session);
+      } catch (e) {
+        console.error('Falha ao salvar tentativa', e);
+      }
+      if (useSessionStore.getState().status !== 'comemorando') return;
+      if (settings.requireNextTap) useSessionStore.getState().waitNext();
+      else goNext();
+    },
+    [child, settings, reduced, goNext],
+  );
+
+  const goHome = useCallback(async () => {
+    voice.stop();
+    const s = useSessionStore.getState();
+    if (s.session && s.status !== 'fim') {
+      await abandonSession(s.session, s.index, s.planned[s.index]?.activity.id ?? null);
+    }
+    navigate(`/trilha/${trailId}`);
+  }, [navigate, trailId]);
+
+  if (!trail || !phase) return <Navigate to="/mundo" replace />;
+
+  const current = st.planned[st.index];
+  const done = st.stars;
+
+  if (st.status === 'fim') {
+    return (
+      <SessionEnd
+        stars={st.planned.length}
+        sticker={st.newSticker ? phase.sticker : null}
+        mascot={trail.mascot}
+        onPlayMore={() => {
+          voice.stop();
+          void begin();
+        }}
+        onRest={() => navigate(`/trilha/${trail.id}`)}
+      />
+    );
+  }
+
+  return (
+    <div className="flex h-full flex-col" data-testid="sessao" data-status={st.status}>
+      <TopBar onListen={() => replay.current()} onHome={goHome}>
+        <ProgressFruits total={st.planned.length || 5} done={done} />
+      </TopBar>
+
+      <main className="relative min-h-0 flex-1 pt-2">
+        {current && (
+          <div
+            key={current.key}
+            className="h-full"
+            data-activity={current.activity.id}
+            data-type={current.activity.type}
+          >
+            <ActivityRenderer
+              activity={current.activity}
+              planned={current}
+              onSolved={(o) => void onSolved(o)}
+              onMiss={onMiss}
+              setReplay={setReplay}
+            />
+          </div>
+        )}
+        {st.status === 'comemorando' && <div className="absolute inset-0 z-20" aria-hidden="true" />}
+      </main>
+
+      <div className="pointer-events-none fixed bottom-2 left-2 h-24 w-24 sm:h-28 sm:w-28">
+        <Mascot id={trail.mascot} mood={st.mood} pulse={st.moodPulse} className="h-full w-full" />
+      </div>
+
+      {st.status === 'esperando-proxima' && (
+        <div className="fixed right-4 bottom-4 z-30">
+          <BigButton tom="estrela" className="text-[1.2em]" onClick={goNext} falar="Próxima">
+            Próxima ▶
+          </BigButton>
+        </div>
+      )}
+
+      <AnimatePresence>
+        {flyingStar > 0 && st.status === 'comemorando' && (
+          <motion.span
+            key={flyingStar}
+            className="pointer-events-none fixed z-40 text-[3em]"
+            style={{ left: '50%', marginLeft: '-0.5em' }}
+            initial={{ top: '55%', scale: 1.6, opacity: 1 }}
+            animate={{ top: '1.2rem', scale: 0.6, opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0.01 : 0.75, ease: 'easeInOut' }}
+            onAnimationComplete={() => {
+              sfx.play('estrela');
+              useSessionStore.getState().addStar();
+              setFlyingStar(0);
+            }}
+            aria-hidden="true"
+          >
+            ⭐
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

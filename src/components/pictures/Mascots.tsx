@@ -88,9 +88,10 @@ function Face({
           />
         );
       case 'hmm':
+        // "Hmm" carinhoso: meio sorriso de lado, nunca cara triste.
         return (
           <path
-            d={`M${cx - 8} ${my + 2} Q${cx + 2} ${my - 4} ${cx + 10} ${my + 2}`}
+            d={`M${cx - 10} ${my} Q${cx + 2} ${my + 6} ${cx + 12} ${my - 3}`}
             stroke={INK}
             strokeWidth={4}
             fill="none"

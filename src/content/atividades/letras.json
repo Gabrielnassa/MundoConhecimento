@@ -1,0 +1,1231 @@
+[
+  {
+    "id": "le-vogais-001",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na letra A."
+    },
+    "options": [
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "i",
+        "image": "text:I",
+        "speak": "i"
+      },
+      {
+        "id": "e",
+        "image": "text:E",
+        "speak": "e"
+      }
+    ],
+    "answer": "a",
+    "celebrate": "A de abelha!"
+  },
+  {
+    "id": "le-vogais-002",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na letra E."
+    },
+    "options": [
+      {
+        "id": "e",
+        "image": "text:E",
+        "speak": "e"
+      },
+      {
+        "id": "u",
+        "image": "text:U",
+        "speak": "u"
+      },
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      }
+    ],
+    "answer": "e",
+    "celebrate": "E de elefante!"
+  },
+  {
+    "id": "le-vogais-003",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na letra I."
+    },
+    "options": [
+      {
+        "id": "i",
+        "image": "text:I",
+        "speak": "i"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "e",
+        "image": "text:E",
+        "speak": "e"
+      },
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      }
+    ],
+    "answer": "i",
+    "celebrate": "I de ilha!"
+  },
+  {
+    "id": "le-vogais-004",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na letra O."
+    },
+    "options": [
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "i",
+        "image": "text:I",
+        "speak": "i"
+      },
+      {
+        "id": "u",
+        "image": "text:U",
+        "speak": "u"
+      },
+      {
+        "id": "e",
+        "image": "text:E",
+        "speak": "e"
+      }
+    ],
+    "answer": "o",
+    "celebrate": "O de ovo!"
+  },
+  {
+    "id": "le-vogais-005",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na letra U."
+    },
+    "options": [
+      {
+        "id": "u",
+        "image": "text:U",
+        "speak": "u"
+      },
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "i",
+        "image": "text:I",
+        "speak": "i"
+      }
+    ],
+    "answer": "u",
+    "celebrate": "U de uva!"
+  },
+  {
+    "id": "le-vogais-006",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "match",
+    "prompt": {
+      "text": "Qual letra é igual?",
+      "image": "text:A"
+    },
+    "options": [
+      {
+        "id": "a",
+        "image": "text:A"
+      },
+      {
+        "id": "u",
+        "image": "text:U"
+      },
+      {
+        "id": "e",
+        "image": "text:E"
+      },
+      {
+        "id": "o",
+        "image": "text:O"
+      }
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "le-vogais-007",
+    "trail": "letras",
+    "skill": "vogais",
+    "type": "match",
+    "prompt": {
+      "text": "Qual letra é igual?",
+      "image": "text:O"
+    },
+    "options": [
+      {
+        "id": "o",
+        "image": "text:O"
+      },
+      {
+        "id": "i",
+        "image": "text:I"
+      },
+      {
+        "id": "a",
+        "image": "text:A"
+      },
+      {
+        "id": "u",
+        "image": "text:U"
+      }
+    ],
+    "answer": "o"
+  },
+  {
+    "id": "le-tracar-a",
+    "trail": "letras",
+    "skill": "tracar-vogais",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra A!"
+    },
+    "answer": "A",
+    "trace": {
+      "glyph": "A",
+      "word": "abelha",
+      "image": "emoji:🐝"
+    },
+    "celebrate": "A de abelha!"
+  },
+  {
+    "id": "le-tracar-e",
+    "trail": "letras",
+    "skill": "tracar-vogais",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra E!"
+    },
+    "answer": "E",
+    "trace": {
+      "glyph": "E",
+      "word": "elefante",
+      "image": "emoji:🐘"
+    },
+    "celebrate": "E de elefante!"
+  },
+  {
+    "id": "le-tracar-i",
+    "trail": "letras",
+    "skill": "tracar-vogais",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra I!"
+    },
+    "answer": "I",
+    "trace": {
+      "glyph": "I",
+      "word": "ilha",
+      "image": "emoji:🏝️"
+    },
+    "celebrate": "I de ilha!"
+  },
+  {
+    "id": "le-tracar-o",
+    "trail": "letras",
+    "skill": "tracar-vogais",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra O!"
+    },
+    "answer": "O",
+    "trace": {
+      "glyph": "O",
+      "word": "ovo",
+      "image": "emoji:🥚"
+    },
+    "celebrate": "O de ovo!"
+  },
+  {
+    "id": "le-tracar-u",
+    "trail": "letras",
+    "skill": "tracar-vogais",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra U!"
+    },
+    "answer": "U",
+    "trace": {
+      "glyph": "U",
+      "word": "uva",
+      "image": "emoji:🍇"
+    },
+    "celebrate": "U de uva!"
+  },
+  {
+    "id": "le-palavras-001",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra casa.",
+      "image": "emoji:🏠"
+    },
+    "options": [
+      {
+        "id": "casa",
+        "text": "casa"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "gato",
+        "text": "gato"
+      },
+      {
+        "id": "agua",
+        "text": "água"
+      }
+    ],
+    "answer": "casa",
+    "celebrate": "Casa!"
+  },
+  {
+    "id": "le-palavras-002",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra água.",
+      "image": "emoji:💧"
+    },
+    "options": [
+      {
+        "id": "agua",
+        "text": "água"
+      },
+      {
+        "id": "papai",
+        "text": "papai"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "pao",
+        "text": "pão"
+      }
+    ],
+    "answer": "agua",
+    "celebrate": "Água!"
+  },
+  {
+    "id": "le-palavras-003",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra mamãe.",
+      "image": "emoji:👩"
+    },
+    "options": [
+      {
+        "id": "mamae",
+        "text": "mamãe"
+      },
+      {
+        "id": "casa",
+        "text": "casa"
+      },
+      {
+        "id": "carro",
+        "text": "carro"
+      },
+      {
+        "id": "papai",
+        "text": "papai"
+      }
+    ],
+    "answer": "mamae",
+    "celebrate": "Mamãe!"
+  },
+  {
+    "id": "le-palavras-004",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra papai.",
+      "image": "emoji:👨"
+    },
+    "options": [
+      {
+        "id": "papai",
+        "text": "papai"
+      },
+      {
+        "id": "gato",
+        "text": "gato"
+      },
+      {
+        "id": "agua",
+        "text": "água"
+      },
+      {
+        "id": "mamae",
+        "text": "mamãe"
+      }
+    ],
+    "answer": "papai",
+    "celebrate": "Papai!"
+  },
+  {
+    "id": "le-palavras-005",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra comer.",
+      "image": "emoji:🍽️"
+    },
+    "options": [
+      {
+        "id": "comer",
+        "text": "comer"
+      },
+      {
+        "id": "dormir",
+        "text": "dormir"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      }
+    ],
+    "answer": "comer",
+    "celebrate": "Comer!"
+  },
+  {
+    "id": "le-palavras-006",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra dormir.",
+      "image": "emoji:😴"
+    },
+    "options": [
+      {
+        "id": "dormir",
+        "text": "dormir"
+      },
+      {
+        "id": "comer",
+        "text": "comer"
+      },
+      {
+        "id": "casa",
+        "text": "casa"
+      },
+      {
+        "id": "pao",
+        "text": "pão"
+      }
+    ],
+    "answer": "dormir",
+    "celebrate": "Dormir!"
+  },
+  {
+    "id": "le-palavras-007",
+    "trail": "letras",
+    "skill": "palavras-casa",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra banho.",
+      "image": "emoji:🛁"
+    },
+    "options": [
+      {
+        "id": "banho",
+        "text": "banho"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "bolo",
+        "text": "bolo"
+      }
+    ],
+    "answer": "banho",
+    "celebrate": "Banho!"
+  },
+  {
+    "id": "le-palavras-008",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra gato.",
+      "image": "emoji:🐱"
+    },
+    "options": [
+      {
+        "id": "gato",
+        "text": "gato"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "pao",
+        "text": "pão"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      }
+    ],
+    "answer": "gato",
+    "celebrate": "Gato!"
+  },
+  {
+    "id": "le-palavras-009",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra bola.",
+      "image": "emoji:⚽"
+    },
+    "options": [
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "casa",
+        "text": "casa"
+      },
+      {
+        "id": "gato",
+        "text": "gato"
+      },
+      {
+        "id": "bolo",
+        "text": "bolo"
+      }
+    ],
+    "answer": "bola",
+    "celebrate": "Bola!"
+  },
+  {
+    "id": "le-palavras-010",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra sol.",
+      "image": "emoji:☀️"
+    },
+    "options": [
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "pao",
+        "text": "pão"
+      },
+      {
+        "id": "carro",
+        "text": "carro"
+      },
+      {
+        "id": "agua",
+        "text": "água"
+      }
+    ],
+    "answer": "sol",
+    "celebrate": "Sol!"
+  },
+  {
+    "id": "le-palavras-011",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra pão.",
+      "image": "emoji:🍞"
+    },
+    "options": [
+      {
+        "id": "pao",
+        "text": "pão"
+      },
+      {
+        "id": "gato",
+        "text": "gato"
+      },
+      {
+        "id": "casa",
+        "text": "casa"
+      },
+      {
+        "id": "papai",
+        "text": "papai"
+      }
+    ],
+    "answer": "pao",
+    "celebrate": "Pão!"
+  },
+  {
+    "id": "le-palavras-012",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra carro.",
+      "image": "emoji:🚗"
+    },
+    "options": [
+      {
+        "id": "carro",
+        "text": "carro"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "casa",
+        "text": "casa"
+      }
+    ],
+    "answer": "carro",
+    "celebrate": "Carro!"
+  },
+  {
+    "id": "le-palavras-013",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra cachorro.",
+      "image": "emoji:🐶"
+    },
+    "options": [
+      {
+        "id": "cachorro",
+        "text": "cachorro"
+      },
+      {
+        "id": "sol",
+        "text": "sol"
+      },
+      {
+        "id": "pao",
+        "text": "pão"
+      },
+      {
+        "id": "gato",
+        "text": "gato"
+      }
+    ],
+    "answer": "cachorro",
+    "celebrate": "Cachorro!"
+  },
+  {
+    "id": "le-palavras-014",
+    "trail": "letras",
+    "skill": "palavras-coisas",
+    "type": "word-read",
+    "prompt": {
+      "text": "Toque na palavra leite.",
+      "image": "emoji:🥛"
+    },
+    "options": [
+      {
+        "id": "leite",
+        "text": "leite"
+      },
+      {
+        "id": "carro",
+        "text": "carro"
+      },
+      {
+        "id": "bola",
+        "text": "bola"
+      },
+      {
+        "id": "lua",
+        "text": "lua"
+      }
+    ],
+    "answer": "leite",
+    "celebrate": "Leite!"
+  },
+  {
+    "id": "le-primeira-001",
+    "trail": "letras",
+    "skill": "primeira-letra",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Bola começa com qual letra?",
+      "image": "emoji:⚽"
+    },
+    "options": [
+      {
+        "id": "b",
+        "image": "text:B",
+        "speak": "b"
+      },
+      {
+        "id": "m",
+        "image": "text:M",
+        "speak": "m"
+      },
+      {
+        "id": "s",
+        "image": "text:S",
+        "speak": "s"
+      },
+      {
+        "id": "p",
+        "image": "text:P",
+        "speak": "p"
+      }
+    ],
+    "answer": "b",
+    "celebrate": "B de bola!"
+  },
+  {
+    "id": "le-primeira-002",
+    "trail": "letras",
+    "skill": "primeira-letra",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Gato começa com qual letra?",
+      "image": "emoji:🐱"
+    },
+    "options": [
+      {
+        "id": "g",
+        "image": "text:G",
+        "speak": "g"
+      },
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      },
+      {
+        "id": "s",
+        "image": "text:S",
+        "speak": "s"
+      },
+      {
+        "id": "m",
+        "image": "text:M",
+        "speak": "m"
+      }
+    ],
+    "answer": "g",
+    "celebrate": "G de gato!"
+  },
+  {
+    "id": "le-primeira-003",
+    "trail": "letras",
+    "skill": "primeira-letra",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Pato começa com qual letra?",
+      "image": "emoji:🦆"
+    },
+    "options": [
+      {
+        "id": "p",
+        "image": "text:P",
+        "speak": "p"
+      },
+      {
+        "id": "l",
+        "image": "text:L",
+        "speak": "l"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "b",
+        "image": "text:B",
+        "speak": "b"
+      }
+    ],
+    "answer": "p",
+    "celebrate": "P de pato!"
+  },
+  {
+    "id": "le-primeira-004",
+    "trail": "letras",
+    "skill": "primeira-letra",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Sol começa com qual letra?",
+      "image": "emoji:☀️"
+    },
+    "options": [
+      {
+        "id": "s",
+        "image": "text:S",
+        "speak": "s"
+      },
+      {
+        "id": "m",
+        "image": "text:M",
+        "speak": "m"
+      },
+      {
+        "id": "a",
+        "image": "text:A",
+        "speak": "a"
+      },
+      {
+        "id": "p",
+        "image": "text:P",
+        "speak": "p"
+      }
+    ],
+    "answer": "s",
+    "celebrate": "S de sol!"
+  },
+  {
+    "id": "le-primeira-005",
+    "trail": "letras",
+    "skill": "primeira-letra",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Macaco começa com qual letra?",
+      "image": "emoji:🐵"
+    },
+    "options": [
+      {
+        "id": "m",
+        "image": "text:M",
+        "speak": "m"
+      },
+      {
+        "id": "t",
+        "image": "text:T",
+        "speak": "t"
+      },
+      {
+        "id": "o",
+        "image": "text:O",
+        "speak": "o"
+      },
+      {
+        "id": "n",
+        "image": "text:N",
+        "speak": "n"
+      }
+    ],
+    "answer": "m",
+    "celebrate": "M de macaco!"
+  },
+  {
+    "id": "le-tracar-b",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra B!"
+    },
+    "answer": "B",
+    "trace": {
+      "glyph": "B",
+      "word": "bola",
+      "image": "emoji:⚽"
+    },
+    "celebrate": "B de bola!"
+  },
+  {
+    "id": "le-tracar-c",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra C!"
+    },
+    "answer": "C",
+    "trace": {
+      "glyph": "C",
+      "word": "casa",
+      "image": "emoji:🏠"
+    },
+    "celebrate": "C de casa!"
+  },
+  {
+    "id": "le-tracar-d",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra D!"
+    },
+    "answer": "D",
+    "trace": {
+      "glyph": "D",
+      "word": "dado",
+      "image": "emoji:🎲"
+    },
+    "celebrate": "D de dado!"
+  },
+  {
+    "id": "le-tracar-f",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra F!"
+    },
+    "answer": "F",
+    "trace": {
+      "glyph": "F",
+      "word": "foca",
+      "image": "emoji:🦭"
+    },
+    "celebrate": "F de foca!"
+  },
+  {
+    "id": "le-tracar-g",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra G!"
+    },
+    "answer": "G",
+    "trace": {
+      "glyph": "G",
+      "word": "gato",
+      "image": "emoji:🐱"
+    },
+    "celebrate": "G de gato!"
+  },
+  {
+    "id": "le-tracar-h",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra H!"
+    },
+    "answer": "H",
+    "trace": {
+      "glyph": "H",
+      "word": "hipopótamo",
+      "image": "emoji:🦛"
+    },
+    "celebrate": "H de hipopótamo!"
+  },
+  {
+    "id": "le-tracar-j",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra J!"
+    },
+    "answer": "J",
+    "trace": {
+      "glyph": "J",
+      "word": "jacaré",
+      "image": "emoji:🐊"
+    },
+    "celebrate": "J de jacaré!"
+  },
+  {
+    "id": "le-tracar-k",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra K!"
+    },
+    "answer": "K",
+    "trace": {
+      "glyph": "K",
+      "word": "kiwi",
+      "image": "emoji:🥝"
+    },
+    "celebrate": "K de kiwi!"
+  },
+  {
+    "id": "le-tracar-l",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra L!"
+    },
+    "answer": "L",
+    "trace": {
+      "glyph": "L",
+      "word": "leão",
+      "image": "emoji:🦁"
+    },
+    "celebrate": "L de leão!"
+  },
+  {
+    "id": "le-tracar-m",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra M!"
+    },
+    "answer": "M",
+    "trace": {
+      "glyph": "M",
+      "word": "macaco",
+      "image": "emoji:🐵"
+    },
+    "celebrate": "M de macaco!"
+  },
+  {
+    "id": "le-tracar-n",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra N!"
+    },
+    "answer": "N",
+    "trace": {
+      "glyph": "N",
+      "word": "navio",
+      "image": "emoji:🚢"
+    },
+    "celebrate": "N de navio!"
+  },
+  {
+    "id": "le-tracar-p",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra P!"
+    },
+    "answer": "P",
+    "trace": {
+      "glyph": "P",
+      "word": "pato",
+      "image": "emoji:🦆"
+    },
+    "celebrate": "P de pato!"
+  },
+  {
+    "id": "le-tracar-q",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra Q!"
+    },
+    "answer": "Q",
+    "trace": {
+      "glyph": "Q",
+      "word": "queijo",
+      "image": "emoji:🧀"
+    },
+    "celebrate": "Q de queijo!"
+  },
+  {
+    "id": "le-tracar-r",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra R!"
+    },
+    "answer": "R",
+    "trace": {
+      "glyph": "R",
+      "word": "rato",
+      "image": "emoji:🐭"
+    },
+    "celebrate": "R de rato!"
+  },
+  {
+    "id": "le-tracar-s",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra S!"
+    },
+    "answer": "S",
+    "trace": {
+      "glyph": "S",
+      "word": "sapo",
+      "image": "emoji:🐸"
+    },
+    "celebrate": "S de sapo!"
+  },
+  {
+    "id": "le-tracar-t",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra T!"
+    },
+    "answer": "T",
+    "trace": {
+      "glyph": "T",
+      "word": "tomate",
+      "image": "emoji:🍅"
+    },
+    "celebrate": "T de tomate!"
+  },
+  {
+    "id": "le-tracar-v",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra V!"
+    },
+    "answer": "V",
+    "trace": {
+      "glyph": "V",
+      "word": "vaca",
+      "image": "emoji:🐄"
+    },
+    "celebrate": "V de vaca!"
+  },
+  {
+    "id": "le-tracar-w",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra W!"
+    },
+    "answer": "W",
+    "trace": {
+      "glyph": "W",
+      "word": "waffle",
+      "image": "emoji:🧇"
+    },
+    "celebrate": "W de waffle!"
+  },
+  {
+    "id": "le-tracar-x",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra X!"
+    },
+    "answer": "X",
+    "trace": {
+      "glyph": "X",
+      "word": "xícara",
+      "image": "emoji:☕"
+    },
+    "celebrate": "X de xícara!"
+  },
+  {
+    "id": "le-tracar-y",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra Y!"
+    },
+    "answer": "Y",
+    "trace": {
+      "glyph": "Y",
+      "word": "yakisoba",
+      "image": "emoji:🍜"
+    },
+    "celebrate": "Y de yakisoba!"
+  },
+  {
+    "id": "le-tracar-z",
+    "trail": "letras",
+    "skill": "tracar-consoantes",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar a letra Z!"
+    },
+    "answer": "Z",
+    "trace": {
+      "glyph": "Z",
+      "word": "zebra",
+      "image": "emoji:🦓"
+    },
+    "celebrate": "Z de zebra!"
+  }
+]

@@ -1,0 +1,1129 @@
+[
+  {
+    "id": "nu-contar-001",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantas maçãs?"
+    },
+    "count": {
+      "image": "emoji:🍎",
+      "quantity": 3
+    },
+    "options": [
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "uma"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "duas"
+      }
+    ],
+    "answer": "n3",
+    "celebrate": "Três maçãs!"
+  },
+  {
+    "id": "nu-contar-002",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantos peixes?"
+    },
+    "count": {
+      "image": "emoji:🐟",
+      "quantity": 2
+    },
+    "options": [
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      }
+    ],
+    "answer": "n2",
+    "celebrate": "Dois peixes!"
+  },
+  {
+    "id": "nu-contar-003",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantas estrelas?"
+    },
+    "count": {
+      "image": "emoji:⭐",
+      "quantity": 4
+    },
+    "options": [
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "uma"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      }
+    ],
+    "answer": "n4",
+    "celebrate": "Quatro estrelas!"
+  },
+  {
+    "id": "nu-contar-004",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantos patinhos?"
+    },
+    "count": {
+      "image": "emoji:🐥",
+      "quantity": 5
+    },
+    "options": [
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n5",
+    "celebrate": "Cinco patinhos!"
+  },
+  {
+    "id": "nu-contar-005",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantas bolas?"
+    },
+    "count": {
+      "image": "emoji:⚽",
+      "quantity": 1
+    },
+    "options": [
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "uma"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "duas"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      }
+    ],
+    "answer": "n1",
+    "celebrate": "Uma bola!"
+  },
+  {
+    "id": "nu-contar-006",
+    "trail": "numeros",
+    "skill": "contar-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantos carros?"
+    },
+    "count": {
+      "image": "emoji:🚗",
+      "quantity": 3
+    },
+    "options": [
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n3",
+    "celebrate": "Três carros!"
+  },
+  {
+    "id": "nu-quant-001",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Quantos pontinhos?",
+      "image": "dots:3"
+    },
+    "options": [
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      }
+    ],
+    "answer": "n3",
+    "celebrate": "Três!"
+  },
+  {
+    "id": "nu-quant-002",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque nos 2 pontinhos.",
+      "image": "text:2"
+    },
+    "options": [
+      {
+        "id": "d2",
+        "image": "dots:2"
+      },
+      {
+        "id": "d5",
+        "image": "dots:5"
+      },
+      {
+        "id": "d4",
+        "image": "dots:4"
+      },
+      {
+        "id": "d1",
+        "image": "dots:1"
+      }
+    ],
+    "answer": "d2",
+    "celebrate": "Dois!"
+  },
+  {
+    "id": "nu-quant-003",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Quantos pontinhos?",
+      "image": "dots:5"
+    },
+    "options": [
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n5",
+    "celebrate": "Cinco!"
+  },
+  {
+    "id": "nu-quant-004",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque nos 4 pontinhos.",
+      "image": "text:4"
+    },
+    "options": [
+      {
+        "id": "d4",
+        "image": "dots:4"
+      },
+      {
+        "id": "d1",
+        "image": "dots:1"
+      },
+      {
+        "id": "d6",
+        "image": "dots:6"
+      },
+      {
+        "id": "d3",
+        "image": "dots:3"
+      }
+    ],
+    "answer": "d4",
+    "celebrate": "Quatro!"
+  },
+  {
+    "id": "nu-quant-005",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "match",
+    "prompt": {
+      "text": "Qual número é igual?",
+      "image": "text:7"
+    },
+    "options": [
+      {
+        "id": "n7",
+        "image": "text:7"
+      },
+      {
+        "id": "n3",
+        "image": "text:3"
+      },
+      {
+        "id": "n9",
+        "image": "text:9"
+      },
+      {
+        "id": "n1",
+        "image": "text:1"
+      }
+    ],
+    "answer": "n7",
+    "celebrate": "Sete!"
+  },
+  {
+    "id": "nu-quant-006",
+    "trail": "numeros",
+    "skill": "quantidade-numero",
+    "type": "match",
+    "prompt": {
+      "text": "Qual número é igual?",
+      "image": "text:5"
+    },
+    "options": [
+      {
+        "id": "n5",
+        "image": "text:5"
+      },
+      {
+        "id": "n8",
+        "image": "text:8"
+      },
+      {
+        "id": "n2",
+        "image": "text:2"
+      },
+      {
+        "id": "n6",
+        "image": "text:6"
+      }
+    ],
+    "answer": "n5",
+    "celebrate": "Cinco!"
+  },
+  {
+    "id": "nu-tracar-00",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 0!"
+    },
+    "answer": "0",
+    "trace": {
+      "glyph": "0",
+      "word": "zero",
+      "image": "emoji:🥚"
+    },
+    "celebrate": "Zero!"
+  },
+  {
+    "id": "nu-tracar-01",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 1!"
+    },
+    "answer": "1",
+    "trace": {
+      "glyph": "1",
+      "word": "um",
+      "image": "dots:1"
+    },
+    "celebrate": "Um!"
+  },
+  {
+    "id": "nu-tracar-02",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 2!"
+    },
+    "answer": "2",
+    "trace": {
+      "glyph": "2",
+      "word": "dois",
+      "image": "dots:2"
+    },
+    "celebrate": "Dois!"
+  },
+  {
+    "id": "nu-tracar-03",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 3!"
+    },
+    "answer": "3",
+    "trace": {
+      "glyph": "3",
+      "word": "três",
+      "image": "dots:3"
+    },
+    "celebrate": "Três!"
+  },
+  {
+    "id": "nu-tracar-04",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 4!"
+    },
+    "answer": "4",
+    "trace": {
+      "glyph": "4",
+      "word": "quatro",
+      "image": "dots:4"
+    },
+    "celebrate": "Quatro!"
+  },
+  {
+    "id": "nu-tracar-05",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 5!"
+    },
+    "answer": "5",
+    "trace": {
+      "glyph": "5",
+      "word": "cinco",
+      "image": "dots:5"
+    },
+    "celebrate": "Cinco!"
+  },
+  {
+    "id": "nu-tracar-06",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 6!"
+    },
+    "answer": "6",
+    "trace": {
+      "glyph": "6",
+      "word": "seis",
+      "image": "dots:6"
+    },
+    "celebrate": "Seis!"
+  },
+  {
+    "id": "nu-tracar-07",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 7!"
+    },
+    "answer": "7",
+    "trace": {
+      "glyph": "7",
+      "word": "sete",
+      "image": "dots:7"
+    },
+    "celebrate": "Sete!"
+  },
+  {
+    "id": "nu-tracar-08",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 8!"
+    },
+    "answer": "8",
+    "trace": {
+      "glyph": "8",
+      "word": "oito",
+      "image": "dots:8"
+    },
+    "celebrate": "Oito!"
+  },
+  {
+    "id": "nu-tracar-09",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 9!"
+    },
+    "answer": "9",
+    "trace": {
+      "glyph": "9",
+      "word": "nove",
+      "image": "dots:9"
+    },
+    "celebrate": "Nove!"
+  },
+  {
+    "id": "nu-tracar-10",
+    "trail": "numeros",
+    "skill": "tracar-numeros",
+    "type": "trace",
+    "prompt": {
+      "text": "Vamos traçar o número 10!"
+    },
+    "answer": "10",
+    "trace": {
+      "glyph": "10",
+      "word": "dez",
+      "image": "dots:10"
+    },
+    "celebrate": "Dez!"
+  },
+  {
+    "id": "nu-contar-007",
+    "trail": "numeros",
+    "skill": "contar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantos peixinhos?"
+    },
+    "count": {
+      "image": "emoji:🐠",
+      "quantity": 6
+    },
+    "options": [
+      {
+        "id": "n6",
+        "text": "6",
+        "speak": "seis"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n8",
+        "text": "8",
+        "speak": "oito"
+      },
+      {
+        "id": "n7",
+        "text": "7",
+        "speak": "sete"
+      }
+    ],
+    "answer": "n6",
+    "celebrate": "Seis peixinhos!"
+  },
+  {
+    "id": "nu-contar-008",
+    "trail": "numeros",
+    "skill": "contar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantos balões?"
+    },
+    "count": {
+      "image": "emoji:🎈",
+      "quantity": 8
+    },
+    "options": [
+      {
+        "id": "n8",
+        "text": "8",
+        "speak": "oito"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n10",
+        "text": "10",
+        "speak": "dez"
+      },
+      {
+        "id": "n7",
+        "text": "7",
+        "speak": "sete"
+      }
+    ],
+    "answer": "n8",
+    "celebrate": "Oito balões!"
+  },
+  {
+    "id": "nu-contar-009",
+    "trail": "numeros",
+    "skill": "contar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantas flores?"
+    },
+    "count": {
+      "image": "emoji:🌸",
+      "quantity": 10
+    },
+    "options": [
+      {
+        "id": "n10",
+        "text": "10",
+        "speak": "dez"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n7",
+        "text": "7",
+        "speak": "sete"
+      },
+      {
+        "id": "n9",
+        "text": "9",
+        "speak": "nove"
+      }
+    ],
+    "answer": "n10",
+    "celebrate": "Dez flores!"
+  },
+  {
+    "id": "nu-contar-010",
+    "trail": "numeros",
+    "skill": "contar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quantas joaninhas?"
+    },
+    "count": {
+      "image": "emoji:🐞",
+      "quantity": 7
+    },
+    "options": [
+      {
+        "id": "n7",
+        "text": "7",
+        "speak": "sete"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n9",
+        "text": "9",
+        "speak": "nove"
+      },
+      {
+        "id": "n6",
+        "text": "6",
+        "speak": "seis"
+      }
+    ],
+    "answer": "n7",
+    "celebrate": "Sete joaninhas!"
+  },
+  {
+    "id": "nu-mais-001",
+    "trail": "numeros",
+    "skill": "mais-menos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde tem mais biscoitos?"
+    },
+    "options": [
+      {
+        "id": "mais",
+        "image": "many:🍪:5"
+      },
+      {
+        "id": "menos",
+        "image": "many:🍪:1"
+      }
+    ],
+    "answer": "mais"
+  },
+  {
+    "id": "nu-mais-002",
+    "trail": "numeros",
+    "skill": "mais-menos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde tem menos morangos?"
+    },
+    "options": [
+      {
+        "id": "menos",
+        "image": "many:🍓:2"
+      },
+      {
+        "id": "mais",
+        "image": "many:🍓:6"
+      }
+    ],
+    "answer": "menos"
+  },
+  {
+    "id": "nu-mais-003",
+    "trail": "numeros",
+    "skill": "mais-menos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde tem mais bolas?"
+    },
+    "options": [
+      {
+        "id": "quatro",
+        "image": "many:⚽:4"
+      },
+      {
+        "id": "uma",
+        "image": "many:⚽:1"
+      },
+      {
+        "id": "duas",
+        "image": "many:⚽:2"
+      }
+    ],
+    "answer": "quatro",
+    "minSupportLevel": 1
+  },
+  {
+    "id": "nu-mais-004",
+    "trail": "numeros",
+    "skill": "mais-menos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde tem menos peixes?"
+    },
+    "options": [
+      {
+        "id": "um",
+        "image": "many:🐟:1"
+      },
+      {
+        "id": "cinco",
+        "image": "many:🐟:5"
+      },
+      {
+        "id": "tres",
+        "image": "many:🐟:3"
+      }
+    ],
+    "answer": "um"
+  },
+  {
+    "id": "nu-somar-001",
+    "trail": "numeros",
+    "skill": "somar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Duas maçãs e mais uma. Quantas?"
+    },
+    "count": {
+      "image": "emoji:🍎",
+      "quantity": 3,
+      "groups": [2, 1]
+    },
+    "options": [
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "duas"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n3",
+    "celebrate": "Três maçãs!"
+  },
+  {
+    "id": "nu-somar-002",
+    "trail": "numeros",
+    "skill": "somar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Três carros e mais dois. Quantos?"
+    },
+    "count": {
+      "image": "emoji:🚗",
+      "quantity": 5,
+      "groups": [3, 2]
+    },
+    "options": [
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n6",
+        "text": "6",
+        "speak": "seis"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n5",
+    "celebrate": "Cinco carros!"
+  },
+  {
+    "id": "nu-somar-003",
+    "trail": "numeros",
+    "skill": "somar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Quatro estrelas e mais três. Quantas?"
+    },
+    "count": {
+      "image": "emoji:⭐",
+      "quantity": 7,
+      "groups": [4, 3]
+    },
+    "options": [
+      {
+        "id": "n7",
+        "text": "7",
+        "speak": "sete"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n9",
+        "text": "9",
+        "speak": "nove"
+      },
+      {
+        "id": "n6",
+        "text": "6",
+        "speak": "seis"
+      }
+    ],
+    "answer": "n7",
+    "celebrate": "Sete estrelas!"
+  },
+  {
+    "id": "nu-somar-004",
+    "trail": "numeros",
+    "skill": "somar-ate-10",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Um pato e mais um. Quantos?"
+    },
+    "count": {
+      "image": "emoji:🦆",
+      "quantity": 2,
+      "groups": [1, 1]
+    },
+    "options": [
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      }
+    ],
+    "answer": "n2",
+    "celebrate": "Dois patos!"
+  },
+  {
+    "id": "nu-tirar-001",
+    "trail": "numeros",
+    "skill": "subtrair-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Um passarinho voou. Quantos ficaram?"
+    },
+    "count": {
+      "image": "emoji:🐦",
+      "quantity": 3,
+      "removed": 1
+    },
+    "options": [
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      }
+    ],
+    "answer": "n2",
+    "celebrate": "Ficaram dois!"
+  },
+  {
+    "id": "nu-tirar-002",
+    "trail": "numeros",
+    "skill": "subtrair-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Dois balões voaram. Quantos ficaram?"
+    },
+    "count": {
+      "image": "emoji:🎈",
+      "quantity": 4,
+      "removed": 2
+    },
+    "options": [
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "dois"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      }
+    ],
+    "answer": "n2",
+    "celebrate": "Ficaram dois!"
+  },
+  {
+    "id": "nu-tirar-003",
+    "trail": "numeros",
+    "skill": "subtrair-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Comi um biscoito. Quantos ficaram?"
+    },
+    "count": {
+      "image": "emoji:🍪",
+      "quantity": 5,
+      "removed": 1
+    },
+    "options": [
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      },
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "um"
+      },
+      {
+        "id": "n5",
+        "text": "5",
+        "speak": "cinco"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      }
+    ],
+    "answer": "n4",
+    "celebrate": "Ficaram quatro!"
+  },
+  {
+    "id": "nu-tirar-004",
+    "trail": "numeros",
+    "skill": "subtrair-ate-5",
+    "type": "count-tap",
+    "prompt": {
+      "text": "Uma bola sumiu. Quantas ficaram?"
+    },
+    "count": {
+      "image": "emoji:⚽",
+      "quantity": 2,
+      "removed": 1
+    },
+    "options": [
+      {
+        "id": "n1",
+        "text": "1",
+        "speak": "uma"
+      },
+      {
+        "id": "n3",
+        "text": "3",
+        "speak": "três"
+      },
+      {
+        "id": "n2",
+        "text": "2",
+        "speak": "duas"
+      },
+      {
+        "id": "n4",
+        "text": "4",
+        "speak": "quatro"
+      }
+    ],
+    "answer": "n1",
+    "celebrate": "Ficou uma!"
+  }
+]

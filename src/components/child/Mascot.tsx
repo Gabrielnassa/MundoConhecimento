@@ -3,8 +3,8 @@ import { MascotSvg, type MascotMood } from '@/components/pictures/Mascots';
 import { cn } from '@/lib/cn';
 
 const ANIM: Record<MascotMood, TargetAndTransition> = {
-  // Respiração bem lenta: presente, mas sem distrair durante a pergunta.
-  feliz: { y: [0, -4, 0], transition: { duration: 3, repeat: Infinity, ease: 'easeInOut' } },
+  // Parado durante a pergunta: nada de animação de fundo (uma coisa por vez).
+  feliz: { y: 0, rotate: 0, scale: 1 },
   // Comemoração: pulinhos e balanço (≤ 1,5 s).
   festa: { y: [0, -28, 0, -18, 0], rotate: [0, -8, 8, -4, 0], transition: { duration: 1.2 } },
   // "Hmm" carinhoso: inclina a cabeça.

@@ -18,6 +18,11 @@ export default tseslint.config(
     },
   },
   {
+    // Rotas com lazy(): não é componente de Fast Refresh.
+    files: ['src/router.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     files: ['scripts/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },

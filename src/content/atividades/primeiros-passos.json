@@ -1,0 +1,731 @@
+[
+  {
+    "id": "pp-toque-001",
+    "trail": "primeiros-passos",
+    "skill": "toque-livre",
+    "type": "free-tap",
+    "prompt": {
+      "text": "Toque na tela!"
+    },
+    "freeTap": {
+      "images": ["emoji:⭐", "emoji:🫧", "emoji:🌸", "emoji:🦋", "emoji:🎈"],
+      "taps": 8
+    }
+  },
+  {
+    "id": "pp-toque-002",
+    "trail": "primeiros-passos",
+    "skill": "toque-livre",
+    "type": "free-tap",
+    "prompt": {
+      "text": "Toque e ache os bichos!"
+    },
+    "freeTap": {
+      "images": ["emoji:🐶", "emoji:🐱", "emoji:🐰", "emoji:🐥", "emoji:🐸"],
+      "taps": 8
+    }
+  },
+  {
+    "id": "pp-toque-003",
+    "trail": "primeiros-passos",
+    "skill": "toque-livre",
+    "type": "free-tap",
+    "prompt": {
+      "text": "Toque e faça bolhas!"
+    },
+    "freeTap": {
+      "images": ["emoji:🫧", "emoji:💧", "emoji:🫧", "emoji:🐟"],
+      "taps": 10
+    }
+  },
+  {
+    "id": "pp-cores-001",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no vermelho."
+    },
+    "options": [
+      {
+        "id": "vermelho",
+        "image": "color:vermelho"
+      },
+      {
+        "id": "azul",
+        "image": "color:azul"
+      },
+      {
+        "id": "amarelo",
+        "image": "color:amarelo"
+      },
+      {
+        "id": "verde",
+        "image": "color:verde"
+      }
+    ],
+    "answer": "vermelho",
+    "celebrate": "É vermelho!"
+  },
+  {
+    "id": "pp-cores-002",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no azul."
+    },
+    "options": [
+      {
+        "id": "azul",
+        "image": "color:azul"
+      },
+      {
+        "id": "amarelo",
+        "image": "color:amarelo"
+      },
+      {
+        "id": "vermelho",
+        "image": "color:vermelho"
+      },
+      {
+        "id": "verde",
+        "image": "color:verde"
+      }
+    ],
+    "answer": "azul",
+    "celebrate": "É azul!"
+  },
+  {
+    "id": "pp-cores-003",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no amarelo."
+    },
+    "options": [
+      {
+        "id": "amarelo",
+        "image": "color:amarelo"
+      },
+      {
+        "id": "roxo",
+        "image": "color:roxo"
+      },
+      {
+        "id": "azul",
+        "image": "color:azul"
+      },
+      {
+        "id": "verde",
+        "image": "color:verde"
+      }
+    ],
+    "answer": "amarelo",
+    "celebrate": "É amarelo!"
+  },
+  {
+    "id": "pp-cores-004",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no verde."
+    },
+    "options": [
+      {
+        "id": "verde",
+        "image": "color:verde"
+      },
+      {
+        "id": "rosa",
+        "image": "color:rosa"
+      },
+      {
+        "id": "laranja",
+        "image": "color:laranja"
+      },
+      {
+        "id": "azul",
+        "image": "color:azul"
+      }
+    ],
+    "answer": "verde",
+    "celebrate": "É verde!"
+  },
+  {
+    "id": "pp-cores-005",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no laranja."
+    },
+    "options": [
+      {
+        "id": "laranja",
+        "image": "color:laranja"
+      },
+      {
+        "id": "azul",
+        "image": "color:azul"
+      },
+      {
+        "id": "verde",
+        "image": "color:verde"
+      },
+      {
+        "id": "amarelo",
+        "image": "color:amarelo"
+      }
+    ],
+    "answer": "laranja",
+    "celebrate": "É laranja!"
+  },
+  {
+    "id": "pp-cores-006",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Qual fruta é vermelha?"
+    },
+    "options": [
+      {
+        "id": "morango",
+        "image": "emoji:🍓"
+      },
+      {
+        "id": "banana",
+        "image": "emoji:🍌"
+      },
+      {
+        "id": "uva",
+        "image": "emoji:🍇"
+      },
+      {
+        "id": "pera",
+        "image": "emoji:🍐"
+      }
+    ],
+    "answer": "morango",
+    "celebrate": "O morango é vermelho!"
+  },
+  {
+    "id": "pp-cores-007",
+    "trail": "primeiros-passos",
+    "skill": "cores",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Qual fruta é amarela?"
+    },
+    "options": [
+      {
+        "id": "banana",
+        "image": "emoji:🍌"
+      },
+      {
+        "id": "melancia",
+        "image": "emoji:🍉"
+      },
+      {
+        "id": "uva",
+        "image": "emoji:🍇"
+      },
+      {
+        "id": "morango",
+        "image": "emoji:🍓"
+      }
+    ],
+    "answer": "banana",
+    "celebrate": "A banana é amarela!"
+  },
+  {
+    "id": "pp-formas-001",
+    "trail": "primeiros-passos",
+    "skill": "formas",
+    "type": "match",
+    "prompt": {
+      "text": "Toque na forma igual.",
+      "image": "shape:circulo:cinza"
+    },
+    "options": [
+      {
+        "id": "circulo",
+        "image": "shape:circulo:azul"
+      },
+      {
+        "id": "quadrado",
+        "image": "shape:quadrado:vermelho"
+      },
+      {
+        "id": "triangulo",
+        "image": "shape:triangulo:amarelo"
+      },
+      {
+        "id": "estrela",
+        "image": "shape:estrela:verde"
+      }
+    ],
+    "answer": "circulo",
+    "celebrate": "É uma bola!"
+  },
+  {
+    "id": "pp-formas-002",
+    "trail": "primeiros-passos",
+    "skill": "formas",
+    "type": "match",
+    "prompt": {
+      "text": "Toque na forma igual.",
+      "image": "shape:triangulo:cinza"
+    },
+    "options": [
+      {
+        "id": "triangulo",
+        "image": "shape:triangulo:verde"
+      },
+      {
+        "id": "circulo",
+        "image": "shape:circulo:laranja"
+      },
+      {
+        "id": "quadrado",
+        "image": "shape:quadrado:azul"
+      },
+      {
+        "id": "retangulo",
+        "image": "shape:retangulo:rosa"
+      }
+    ],
+    "answer": "triangulo",
+    "celebrate": "É um triângulo!"
+  },
+  {
+    "id": "pp-formas-003",
+    "trail": "primeiros-passos",
+    "skill": "formas",
+    "type": "match",
+    "prompt": {
+      "text": "Toque na forma igual.",
+      "image": "shape:quadrado:cinza"
+    },
+    "options": [
+      {
+        "id": "quadrado",
+        "image": "shape:quadrado:amarelo"
+      },
+      {
+        "id": "triangulo",
+        "image": "shape:triangulo:roxo"
+      },
+      {
+        "id": "circulo",
+        "image": "shape:circulo:verde"
+      },
+      {
+        "id": "losango",
+        "image": "shape:losango:laranja"
+      }
+    ],
+    "answer": "quadrado",
+    "celebrate": "É um quadrado!"
+  },
+  {
+    "id": "pp-formas-004",
+    "trail": "primeiros-passos",
+    "skill": "formas",
+    "type": "match",
+    "prompt": {
+      "text": "Toque na forma igual.",
+      "image": "shape:estrela:cinza"
+    },
+    "options": [
+      {
+        "id": "estrela",
+        "image": "shape:estrela:laranja"
+      },
+      {
+        "id": "coracao",
+        "image": "shape:coracao:rosa"
+      },
+      {
+        "id": "circulo",
+        "image": "shape:circulo:azul"
+      },
+      {
+        "id": "quadrado",
+        "image": "shape:quadrado:verde"
+      }
+    ],
+    "answer": "estrela",
+    "celebrate": "É uma estrela!"
+  },
+  {
+    "id": "pp-formas-005",
+    "trail": "primeiros-passos",
+    "skill": "formas",
+    "type": "match",
+    "prompt": {
+      "text": "Toque na forma igual.",
+      "image": "shape:coracao:cinza"
+    },
+    "options": [
+      {
+        "id": "coracao",
+        "image": "shape:coracao:vermelho"
+      },
+      {
+        "id": "estrela",
+        "image": "shape:estrela:amarelo"
+      },
+      {
+        "id": "triangulo",
+        "image": "shape:triangulo:azul"
+      },
+      {
+        "id": "circulo",
+        "image": "shape:circulo:verde"
+      }
+    ],
+    "answer": "coracao",
+    "celebrate": "É um coração!"
+  },
+  {
+    "id": "pp-igual-001",
+    "trail": "primeiros-passos",
+    "skill": "igual",
+    "type": "match",
+    "prompt": {
+      "text": "Qual é igual?",
+      "image": "emoji:🐶"
+    },
+    "options": [
+      {
+        "id": "cachorro",
+        "image": "emoji:🐶"
+      },
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      },
+      {
+        "id": "arvore",
+        "image": "emoji:🌳"
+      },
+      {
+        "id": "gato",
+        "image": "emoji:🐱"
+      }
+    ],
+    "answer": "cachorro"
+  },
+  {
+    "id": "pp-igual-002",
+    "trail": "primeiros-passos",
+    "skill": "igual",
+    "type": "match",
+    "prompt": {
+      "text": "Qual é igual?",
+      "image": "emoji:🍎"
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "bola",
+        "image": "emoji:⚽"
+      },
+      {
+        "id": "casa",
+        "image": "emoji:🏠"
+      },
+      {
+        "id": "morango",
+        "image": "emoji:🍓"
+      }
+    ],
+    "answer": "maca"
+  },
+  {
+    "id": "pp-igual-003",
+    "trail": "primeiros-passos",
+    "skill": "igual",
+    "type": "match",
+    "prompt": {
+      "text": "Qual é igual?",
+      "image": "emoji:🚗"
+    },
+    "options": [
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      },
+      {
+        "id": "peixe",
+        "image": "emoji:🐟"
+      },
+      {
+        "id": "flor",
+        "image": "emoji:🌸"
+      },
+      {
+        "id": "onibus",
+        "image": "emoji:🚌"
+      }
+    ],
+    "answer": "carro"
+  },
+  {
+    "id": "pp-igual-004",
+    "trail": "primeiros-passos",
+    "skill": "igual",
+    "type": "match",
+    "prompt": {
+      "text": "Qual é igual?",
+      "image": "emoji:☀️"
+    },
+    "options": [
+      {
+        "id": "sol",
+        "image": "emoji:☀️"
+      },
+      {
+        "id": "sapato",
+        "image": "emoji:👟"
+      },
+      {
+        "id": "lua",
+        "image": "emoji:🌙"
+      },
+      {
+        "id": "estrela",
+        "image": "emoji:⭐"
+      }
+    ],
+    "answer": "sol"
+  },
+  {
+    "id": "pp-tamanho-001",
+    "trail": "primeiros-passos",
+    "skill": "tamanho",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no elefante grande."
+    },
+    "options": [
+      {
+        "id": "grande",
+        "image": "emoji:🐘"
+      },
+      {
+        "id": "pequeno",
+        "image": "emoji:🐘@0.45"
+      }
+    ],
+    "answer": "grande"
+  },
+  {
+    "id": "pp-tamanho-002",
+    "trail": "primeiros-passos",
+    "skill": "tamanho",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na bola pequena."
+    },
+    "options": [
+      {
+        "id": "pequena",
+        "image": "emoji:⚽@0.4"
+      },
+      {
+        "id": "grande",
+        "image": "emoji:⚽"
+      }
+    ],
+    "answer": "pequena"
+  },
+  {
+    "id": "pp-tamanho-003",
+    "trail": "primeiros-passos",
+    "skill": "tamanho",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no cachorro grande."
+    },
+    "options": [
+      {
+        "id": "grande",
+        "image": "emoji:🐶"
+      },
+      {
+        "id": "pequeno",
+        "image": "emoji:🐶@0.45"
+      }
+    ],
+    "answer": "grande"
+  },
+  {
+    "id": "pp-tamanho-004",
+    "trail": "primeiros-passos",
+    "skill": "tamanho",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na casa pequena."
+    },
+    "options": [
+      {
+        "id": "pequena",
+        "image": "emoji:🏠@0.42"
+      },
+      {
+        "id": "grande",
+        "image": "emoji:🏠"
+      }
+    ],
+    "answer": "pequena"
+  },
+  {
+    "id": "pp-emocoes-001",
+    "trail": "primeiros-passos",
+    "skill": "emocoes",
+    "type": "emotion",
+    "prompt": {
+      "text": "Qual está feliz?"
+    },
+    "options": [
+      {
+        "id": "feliz",
+        "image": "face:feliz"
+      },
+      {
+        "id": "triste",
+        "image": "face:triste"
+      },
+      {
+        "id": "bravo",
+        "image": "face:bravo"
+      },
+      {
+        "id": "surpreso",
+        "image": "face:surpreso"
+      }
+    ],
+    "answer": "feliz"
+  },
+  {
+    "id": "pp-emocoes-002",
+    "trail": "primeiros-passos",
+    "skill": "emocoes",
+    "type": "emotion",
+    "prompt": {
+      "text": "Qual está triste?"
+    },
+    "options": [
+      {
+        "id": "triste",
+        "image": "face:triste"
+      },
+      {
+        "id": "feliz",
+        "image": "face:feliz"
+      },
+      {
+        "id": "surpreso",
+        "image": "face:surpreso"
+      },
+      {
+        "id": "calmo",
+        "image": "face:calmo"
+      }
+    ],
+    "answer": "triste"
+  },
+  {
+    "id": "pp-emocoes-003",
+    "trail": "primeiros-passos",
+    "skill": "emocoes",
+    "type": "emotion",
+    "prompt": {
+      "text": "Qual está bravo?"
+    },
+    "options": [
+      {
+        "id": "bravo",
+        "image": "face:bravo"
+      },
+      {
+        "id": "feliz",
+        "image": "face:feliz"
+      },
+      {
+        "id": "calmo",
+        "image": "face:calmo"
+      },
+      {
+        "id": "triste",
+        "image": "face:triste"
+      }
+    ],
+    "answer": "bravo"
+  },
+  {
+    "id": "pp-emocoes-004",
+    "trail": "primeiros-passos",
+    "skill": "emocoes",
+    "type": "emotion",
+    "prompt": {
+      "text": "Qual está surpreso?"
+    },
+    "options": [
+      {
+        "id": "surpreso",
+        "image": "face:surpreso"
+      },
+      {
+        "id": "triste",
+        "image": "face:triste"
+      },
+      {
+        "id": "bravo",
+        "image": "face:bravo"
+      },
+      {
+        "id": "feliz",
+        "image": "face:feliz"
+      }
+    ],
+    "answer": "surpreso"
+  },
+  {
+    "id": "pp-emocoes-005",
+    "trail": "primeiros-passos",
+    "skill": "emocoes",
+    "type": "emotion",
+    "prompt": {
+      "text": "Qual está com medo?"
+    },
+    "options": [
+      {
+        "id": "medo",
+        "image": "face:medo"
+      },
+      {
+        "id": "feliz",
+        "image": "face:feliz"
+      },
+      {
+        "id": "calmo",
+        "image": "face:calmo"
+      },
+      {
+        "id": "bravo",
+        "image": "face:bravo"
+      }
+    ],
+    "answer": "medo",
+    "minSupportLevel": 2
+  }
+]

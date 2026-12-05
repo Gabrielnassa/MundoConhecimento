@@ -1,0 +1,150 @@
+import type { TrailId } from '@/content/schema';
+import type { Tratamento } from '@/engine/feedback';
+import type { AttemptResult } from '@/engine/types';
+
+export type { SkillProgress } from '@/engine/adaptation';
+
+/** 0 = ainda não enviado ao Supabase; 1 = sincronizado. */
+export type Synced = 0 | 1;
+
+export const AGE_BANDS = ['4-5', '6-7', '8-10', 'outra'] as const;
+export type AgeBand = (typeof AGE_BANDS)[number];
+
+export type Child = {
+  id: string;
+  /** Apelido (nunca exigimos nome completo). */
+  nickname: string;
+  avatar: string;
+  ageBand: AgeBand;
+  /** Como a voz fala com a criança (concordância de gênero). */
+  tratamento: Tratamento;
+  /** Código pseudônimo usado no CSV de pesquisa (ex.: C-7F3K). */
+  pseudonym: string;
+  guardianId: string | null;
+  /** Perfil de demonstração: fica fora da exportação de pesquisa. */
+  demo?: boolean;
+  createdAt: string;
+  updatedAt: string;
+  synced: Synced;
+};
+
+export type ChildSettings = {
+  childId: string;
+  activitiesPerSession: number; // 3–10
+  maxOptions: 2 | 3 | 4;
+  trailsEnabled: TrailId[];
+  /** Limite diário em minutos (null = sem limite). */
+  dailyLimitMin: number | null;
+  fontScale: 1 | 1.15 | 1.3;
+  highContrast: boolean;
+  voiceOn: boolean;
+  /** Multiplicador da velocidade da voz (0,8 devagar · 1 normal · 1,15 rápido). */
+  voiceRate: number;
+  volume: number; // 0–1
+  musicOn: boolean;
+  reducedMotion: boolean;
+  /** Exigir toque em "Próxima" em vez de avançar sozinho. */
+  requireNextTap: boolean;
+  /** Libera todas as fases do mapa (útil para o professor). */
+  unlockAllPhases: boolean;
+  updatedAt: string;
+  synced: Synced;
+};
+
+export type SessionStatus = 'em_andamento' | 'concluida' | 'abandonada';
+
+export type Session = {
+  id: string;
+  childId: string;
+  trail: TrailId;
+  phaseId: string;
+  startedAt: string;
+  endedAt: string | null;
+  plannedCount: number;
+  /** Atividades planejadas, em ordem (para saber onde a sessão foi abandonada). */
+  activityIds: string[];
+  completedCount: number;
+  status: SessionStatus;
+  abandonedAtIndex: number | null;
+  abandonedActivityId: string | null;
+  synced: Synced;
+};
+
+export type Attempt = {
+  id: string;
+  sessionId: string;
+  childId: string;
+  activityId: string;
+  activityType: string;
+  skill: string;
+  trail: TrailId;
+  supportLevel: number;
+  result: AttemptResult;
+  errorsBeforeCorrect: number;
+  responseTimeMs: number;
+  review: boolean;
+  createdAt: string;
+  synced: Synced;
+};
+
+export type Reward = {
+  id: string;
+  childId: string;
+  kind: 'estrela' | 'figurinha';
+  /** Para figurinha: id da figurinha; para estrela: id da sessão. */
+  ref: string;
+  createdAt: string;
+  synced: Synced;
+};
+
+export type Consent = {
+  id: string;
+  guardianId: string;
+  version: string;
+  acceptedAt: string;
+  /** Aceite separado e opcional: uso dos dados ANÔNIMOS na pesquisa do TCC. */
+  research: boolean;
+  synced: Synced;
+};
+
+export type Classroom = {
+  id: string;
+  name: string;
+  teacherId: string | null;
+  inviteCode: string;
+  childIds: string[];
+  assignedTrails: TrailId[];
+  createdAt: string;
+  synced: Synced;
+};
+
+export type SusResponse = {
+  id: string;
+  respondentRole: 'responsavel' | 'professor' | 'outro';
+  /** 10 respostas de 1 a 5. */
+  answers: number[];
+  score: number;
+  createdAt: string;
+  synced: Synced;
+};
+
+export function defaultSettings(childId: string): ChildSettings {
+  return {
+    childId,
+    activitiesPerSession: 5,
+    maxOptions: 4,
+    trailsEnabled: ['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'],
+    dailyLimitMin: null,
+    fontScale: 1,
+    highContrast: false,
+    voiceOn: true,
+    voiceRate: 1,
+    volume: 0.8,
+    musicOn: false,
+    reducedMotion: false,
+    requireNextTap: false,
+    unlockAllPhases: false,
+    updatedAt: new Date().toISOString(),
+    synced: 0,
+  };
+}

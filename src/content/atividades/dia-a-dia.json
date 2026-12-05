@@ -1,0 +1,762 @@
+[
+  {
+    "id": "dd-rotina-001",
+    "trail": "dia-a-dia",
+    "skill": "rotina",
+    "type": "sequence",
+    "prompt": {
+      "text": "O que vem primeiro?"
+    },
+    "options": [
+      {
+        "id": "acordar",
+        "image": "emoji:🛏️",
+        "text": "acordar"
+      },
+      {
+        "id": "escovar",
+        "image": "emoji:🪥",
+        "text": "escovar"
+      },
+      {
+        "id": "cafe",
+        "image": "emoji:☕",
+        "text": "café"
+      }
+    ],
+    "answer": ["acordar", "escovar", "cafe"]
+  },
+  {
+    "id": "dd-rotina-002",
+    "trail": "dia-a-dia",
+    "skill": "rotina",
+    "type": "sequence",
+    "prompt": {
+      "text": "O que vem primeiro?"
+    },
+    "options": [
+      {
+        "id": "banho",
+        "image": "emoji:🛁",
+        "text": "banho"
+      },
+      {
+        "id": "vestir",
+        "image": "emoji:👕",
+        "text": "vestir"
+      },
+      {
+        "id": "dormir",
+        "image": "emoji:😴",
+        "text": "dormir"
+      }
+    ],
+    "answer": ["banho", "vestir", "dormir"]
+  },
+  {
+    "id": "dd-rotina-003",
+    "trail": "dia-a-dia",
+    "skill": "rotina",
+    "type": "sequence",
+    "prompt": {
+      "text": "O que vem primeiro?"
+    },
+    "options": [
+      {
+        "id": "lavar",
+        "image": "emoji:🧼",
+        "text": "lavar as mãos"
+      },
+      {
+        "id": "comer",
+        "image": "emoji:🍽️",
+        "text": "comer"
+      }
+    ],
+    "answer": ["lavar", "comer"]
+  },
+  {
+    "id": "dd-rotina-004",
+    "trail": "dia-a-dia",
+    "skill": "rotina",
+    "type": "sequence",
+    "prompt": {
+      "text": "O que vem primeiro?"
+    },
+    "options": [
+      {
+        "id": "semente",
+        "image": "emoji:🌰",
+        "text": "semente"
+      },
+      {
+        "id": "broto",
+        "image": "emoji:🌱",
+        "text": "broto"
+      },
+      {
+        "id": "flor",
+        "image": "emoji:🌻",
+        "text": "flor"
+      }
+    ],
+    "answer": ["semente", "broto", "flor"]
+  },
+  {
+    "id": "dd-rotina-005",
+    "trail": "dia-a-dia",
+    "skill": "rotina",
+    "type": "sequence",
+    "prompt": {
+      "text": "O que vem primeiro?"
+    },
+    "options": [
+      {
+        "id": "ovo",
+        "image": "emoji:🥚",
+        "text": "ovo"
+      },
+      {
+        "id": "pintinho",
+        "image": "emoji:🐣",
+        "text": "pintinho"
+      },
+      {
+        "id": "galinha",
+        "image": "emoji:🐔",
+        "text": "galinha"
+      }
+    ],
+    "answer": ["ovo", "pintinho", "galinha"]
+  },
+  {
+    "id": "dd-corpo-001",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde está o nariz?"
+    },
+    "options": [
+      {
+        "id": "nariz",
+        "image": "emoji:👃"
+      },
+      {
+        "id": "orelha",
+        "image": "emoji:👂"
+      },
+      {
+        "id": "olho",
+        "image": "emoji:👁️"
+      },
+      {
+        "id": "pe",
+        "image": "emoji:🦶"
+      }
+    ],
+    "answer": "nariz",
+    "celebrate": "Isso, o nariz!"
+  },
+  {
+    "id": "dd-corpo-002",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde está a orelha?"
+    },
+    "options": [
+      {
+        "id": "orelha",
+        "image": "emoji:👂"
+      },
+      {
+        "id": "pe",
+        "image": "emoji:🦶"
+      },
+      {
+        "id": "nariz",
+        "image": "emoji:👃"
+      },
+      {
+        "id": "mao",
+        "image": "emoji:✋"
+      }
+    ],
+    "answer": "orelha",
+    "celebrate": "Isso, a orelha!"
+  },
+  {
+    "id": "dd-corpo-003",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde está a mão?"
+    },
+    "options": [
+      {
+        "id": "mao",
+        "image": "emoji:✋"
+      },
+      {
+        "id": "olho",
+        "image": "emoji:👁️"
+      },
+      {
+        "id": "orelha",
+        "image": "emoji:👂"
+      },
+      {
+        "id": "pe",
+        "image": "emoji:🦶"
+      }
+    ],
+    "answer": "mao",
+    "celebrate": "Isso, a mão!"
+  },
+  {
+    "id": "dd-corpo-004",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde está o pé?"
+    },
+    "options": [
+      {
+        "id": "pe",
+        "image": "emoji:🦶"
+      },
+      {
+        "id": "nariz",
+        "image": "emoji:👃"
+      },
+      {
+        "id": "mao",
+        "image": "emoji:✋"
+      },
+      {
+        "id": "orelha",
+        "image": "emoji:👂"
+      }
+    ],
+    "answer": "pe",
+    "celebrate": "Isso, o pé!"
+  },
+  {
+    "id": "dd-corpo-005",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Onde está o olho?"
+    },
+    "options": [
+      {
+        "id": "olho",
+        "image": "emoji:👁️"
+      },
+      {
+        "id": "mao",
+        "image": "emoji:✋"
+      },
+      {
+        "id": "pe",
+        "image": "emoji:🦶"
+      },
+      {
+        "id": "nariz",
+        "image": "emoji:👃"
+      }
+    ],
+    "answer": "olho",
+    "celebrate": "Isso, o olho!"
+  },
+  {
+    "id": "dd-higiene-001",
+    "trail": "dia-a-dia",
+    "skill": "higiene",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Com o que lavamos as mãos?"
+    },
+    "options": [
+      {
+        "id": "sabonete",
+        "image": "emoji:🧼"
+      },
+      {
+        "id": "pirulito",
+        "image": "emoji:🍭"
+      },
+      {
+        "id": "bola",
+        "image": "emoji:⚽"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      }
+    ],
+    "answer": "sabonete",
+    "celebrate": "Sabonete!"
+  },
+  {
+    "id": "dd-higiene-002",
+    "trail": "dia-a-dia",
+    "skill": "higiene",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Com o que escovamos os dentes?"
+    },
+    "options": [
+      {
+        "id": "escova",
+        "image": "emoji:🪥"
+      },
+      {
+        "id": "hamburguer",
+        "image": "emoji:🍔"
+      },
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      },
+      {
+        "id": "meia",
+        "image": "emoji:🧦"
+      }
+    ],
+    "answer": "escova",
+    "celebrate": "Escova de dente!"
+  },
+  {
+    "id": "dd-higiene-003",
+    "trail": "dia-a-dia",
+    "skill": "higiene",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Jogue o papel no lixo."
+    },
+    "options": [
+      {
+        "id": "papel",
+        "image": "emoji:🧻"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      },
+      {
+        "id": "livro",
+        "image": "emoji:📕"
+      }
+    ],
+    "answer": "papel",
+    "target": {
+      "image": "emoji:🗑️",
+      "text": "lixo"
+    },
+    "celebrate": "Lixo no lixo!"
+  },
+  {
+    "id": "dd-higiene-004",
+    "trail": "dia-a-dia",
+    "skill": "higiene",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Guarde os brinquedos na caixa."
+    },
+    "options": [
+      {
+        "id": "bola",
+        "image": "emoji:⚽"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      },
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "leite",
+        "image": "emoji:🥛"
+      }
+    ],
+    "answer": ["bola", "urso"],
+    "target": {
+      "image": "emoji:📦",
+      "text": "caixa"
+    },
+    "celebrate": "Tudo guardado!"
+  },
+  {
+    "id": "dd-alimentos-001",
+    "trail": "dia-a-dia",
+    "skill": "alimentos",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Coloque as frutas na cesta."
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "banana",
+        "image": "emoji:🍌"
+      },
+      {
+        "id": "uva",
+        "image": "emoji:🍇"
+      },
+      {
+        "id": "tenis",
+        "image": "emoji:👟"
+      },
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      }
+    ],
+    "answer": ["maca", "banana", "uva"],
+    "target": {
+      "image": "emoji:🧺",
+      "text": "cesta"
+    },
+    "celebrate": "Cesta cheia de frutas!"
+  },
+  {
+    "id": "dd-alimentos-002",
+    "trail": "dia-a-dia",
+    "skill": "alimentos",
+    "type": "drag-drop",
+    "prompt": {
+      "text": "Coloque a fruta na cesta."
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "sapato",
+        "image": "emoji:👞"
+      },
+      {
+        "id": "lapis",
+        "image": "emoji:✏️"
+      }
+    ],
+    "answer": "maca",
+    "target": {
+      "image": "emoji:🧺",
+      "text": "cesta"
+    },
+    "celebrate": "Muito bem!"
+  },
+  {
+    "id": "dd-alimentos-003",
+    "trail": "dia-a-dia",
+    "skill": "alimentos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Qual é de comer?"
+    },
+    "options": [
+      {
+        "id": "maca",
+        "image": "emoji:🍎"
+      },
+      {
+        "id": "meia",
+        "image": "emoji:🧦"
+      },
+      {
+        "id": "carro",
+        "image": "emoji:🚗"
+      },
+      {
+        "id": "lapis",
+        "image": "emoji:✏️"
+      }
+    ],
+    "answer": "maca",
+    "celebrate": "A maçã é de comer!"
+  },
+  {
+    "id": "dd-alimentos-004",
+    "trail": "dia-a-dia",
+    "skill": "alimentos",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Qual é de beber?"
+    },
+    "options": [
+      {
+        "id": "leite",
+        "image": "emoji:🥛"
+      },
+      {
+        "id": "urso",
+        "image": "emoji:🧸"
+      },
+      {
+        "id": "sapato",
+        "image": "emoji:👟"
+      },
+      {
+        "id": "pao",
+        "image": "emoji:🍞"
+      }
+    ],
+    "answer": "leite",
+    "celebrate": "Leite é de beber!"
+  },
+  {
+    "id": "dd-tempo-001",
+    "trail": "dia-a-dia",
+    "skill": "tempo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na noite."
+    },
+    "options": [
+      {
+        "id": "noite",
+        "image": "emoji:🌙"
+      },
+      {
+        "id": "dia",
+        "image": "emoji:☀️"
+      }
+    ],
+    "answer": "noite",
+    "celebrate": "De noite tem lua!"
+  },
+  {
+    "id": "dd-tempo-002",
+    "trail": "dia-a-dia",
+    "skill": "tempo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque no dia."
+    },
+    "options": [
+      {
+        "id": "dia",
+        "image": "emoji:☀️"
+      },
+      {
+        "id": "noite",
+        "image": "emoji:🌙"
+      }
+    ],
+    "answer": "dia",
+    "celebrate": "De dia tem sol!"
+  },
+  {
+    "id": "dd-tempo-003",
+    "trail": "dia-a-dia",
+    "skill": "tempo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "De noite a gente…",
+      "image": "emoji:🌙"
+    },
+    "options": [
+      {
+        "id": "dormir",
+        "image": "emoji:😴",
+        "text": "dormir"
+      },
+      {
+        "id": "praia",
+        "image": "emoji:🏖️",
+        "text": "praia"
+      }
+    ],
+    "answer": "dormir",
+    "celebrate": "De noite a gente dorme!"
+  },
+  {
+    "id": "dd-tempo-004",
+    "trail": "dia-a-dia",
+    "skill": "tempo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Primeiro o ovo. E depois?",
+      "image": "emoji:🥚"
+    },
+    "options": [
+      {
+        "id": "pintinho",
+        "image": "emoji:🐣"
+      },
+      {
+        "id": "ovo",
+        "image": "emoji:🥚"
+      }
+    ],
+    "answer": "pintinho",
+    "celebrate": "Depois vem o pintinho!"
+  },
+  {
+    "id": "dd-tempo-005",
+    "trail": "dia-a-dia",
+    "skill": "tempo",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Depois da semente vem…",
+      "image": "emoji:🌱"
+    },
+    "options": [
+      {
+        "id": "flor",
+        "image": "emoji:🌻"
+      },
+      {
+        "id": "semente",
+        "image": "emoji:🌰"
+      }
+    ],
+    "answer": "flor",
+    "celebrate": "Vem a flor!"
+  },
+  {
+    "id": "dd-dinheiro-001",
+    "trail": "dia-a-dia",
+    "skill": "dinheiro",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na moeda de 1 real."
+    },
+    "options": [
+      {
+        "id": "moeda-1",
+        "image": "money:moeda-1"
+      },
+      {
+        "id": "nota-2",
+        "image": "money:nota-2"
+      },
+      {
+        "id": "moeda-50c",
+        "image": "money:moeda-50c"
+      },
+      {
+        "id": "moeda-10c",
+        "image": "money:moeda-10c"
+      }
+    ],
+    "answer": "moeda-1",
+    "celebrate": "Um real!"
+  },
+  {
+    "id": "dd-dinheiro-002",
+    "trail": "dia-a-dia",
+    "skill": "dinheiro",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Toque na nota de 2 reais."
+    },
+    "options": [
+      {
+        "id": "nota-2",
+        "image": "money:nota-2"
+      },
+      {
+        "id": "moeda-1",
+        "image": "money:moeda-1"
+      },
+      {
+        "id": "nota-10",
+        "image": "money:nota-10"
+      },
+      {
+        "id": "nota-5",
+        "image": "money:nota-5"
+      }
+    ],
+    "answer": "nota-2",
+    "celebrate": "Dois reais!"
+  },
+  {
+    "id": "dd-dinheiro-003",
+    "trail": "dia-a-dia",
+    "skill": "dinheiro",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Qual é dinheiro?"
+    },
+    "options": [
+      {
+        "id": "nota-5",
+        "image": "money:nota-5"
+      },
+      {
+        "id": "folha",
+        "image": "emoji:🍃"
+      },
+      {
+        "id": "biscoito",
+        "image": "emoji:🍪"
+      },
+      {
+        "id": "papel",
+        "image": "emoji:📄"
+      }
+    ],
+    "answer": "nota-5",
+    "celebrate": "Isso é dinheiro!"
+  },
+  {
+    "id": "dd-dinheiro-004",
+    "trail": "dia-a-dia",
+    "skill": "dinheiro",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Você tem 1 real. O que compra?",
+      "image": "money:moeda-1"
+    },
+    "options": [
+      {
+        "id": "bala",
+        "image": "price:🍬:1"
+      },
+      {
+        "id": "bicicleta",
+        "image": "price:🚲:300"
+      }
+    ],
+    "answer": "bala",
+    "celebrate": "Dá para comprar a bala!"
+  },
+  {
+    "id": "dd-dinheiro-005",
+    "trail": "dia-a-dia",
+    "skill": "dinheiro",
+    "type": "choose-image",
+    "prompt": {
+      "text": "Você tem 5 reais. O que compra?",
+      "image": "money:nota-5"
+    },
+    "options": [
+      {
+        "id": "sorvete",
+        "image": "price:🍦:3"
+      },
+      {
+        "id": "patinete",
+        "image": "price:🛴:150"
+      }
+    ],
+    "answer": "sorvete",
+    "celebrate": "Dá para comprar o sorvete!"
+  }
+]
