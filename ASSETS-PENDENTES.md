@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **82 de 979** com arquivo: 0 gravados por pessoa, 82 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **85 de 979** com arquivo: 0 gravados por pessoa, 85 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 145 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -229,7 +229,7 @@ com licença clara e registrada.
 | ⏳ | Lua | `figurinhas/fig-lua.mp3` |  |
 | ⏳ | Cofrinho | `figurinhas/fig-cofrinho.mp3` |  |
 
-## Palavras (vocabulário) (8/82)
+## Palavras (vocabulário) (11/82)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -241,9 +241,9 @@ com licença clara e registrada.
 | 🤖 | Cavalo! | `palavras/cavalo.mp3` |  |
 | 🤖 | Porco! | `palavras/porco.mp3` |  |
 | 🤖 | Galinha! | `palavras/galinha.mp3` |  |
-| ⏳ | Pato! | `palavras/pato.mp3` |  |
-| ⏳ | Macaco! | `palavras/macaco.mp3` |  |
-| ⏳ | Sapo! | `palavras/sapo.mp3` |  |
+| 🤖 | Pato! | `palavras/pato.mp3` |  |
+| 🤖 | Macaco! | `palavras/macaco.mp3` |  |
+| 🤖 | Sapo! | `palavras/sapo.mp3` |  |
 | ⏳ | Coelho! | `palavras/coelho.mp3` |  |
 | ⏳ | Banana! | `palavras/banana.mp3` |  |
 | ⏳ | Pão! | `palavras/pao.mp3` |  |
