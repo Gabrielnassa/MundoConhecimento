@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **294 de 1124** com arquivo: 0 gravados por pessoa, 294 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **308 de 1124** com arquivo: 0 gravados por pessoa, 308 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 160 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -398,7 +398,7 @@ com licença clara e registrada.
 | ⏳ | Surpreso! | `palavras/surpreso.mp3` |  |
 | ⏳ | Morango! | `palavras/morango.mp3` |  |
 
-## Enunciados — nomes (69/399)
+## Enunciados — nomes (83/399)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -471,20 +471,20 @@ com licença clara e registrada.
 | 🤖 | Fale comigo: banana! | `atividades/no-comidas-banana-fale.mp3` | no-comidas-banana-fale |
 | 🤖 | Ache a palavra banana. | `atividades/no-comidas-banana-palavra.mp3` | no-comidas-banana-palavra |
 | 🤖 | Ache a uva igual. | `atividades/no-comidas-uva-igual.mp3` | no-comidas-uva-igual |
-| ⏳ | Cadê a uva? | `atividades/no-comidas-uva-cade.mp3` | no-comidas-uva-cade |
-| ⏳ | Fale comigo: uva! | `atividades/no-comidas-uva-fale.mp3` | no-comidas-uva-fale |
-| ⏳ | Ache a palavra uva. | `atividades/no-comidas-uva-palavra.mp3` | no-comidas-uva-palavra |
-| ⏳ | Ache a laranja igual. | `atividades/no-comidas-laranja-igual.mp3` | no-comidas-laranja-igual |
-| ⏳ | Toque na laranja. | `atividades/no-comidas-laranja-cade.mp3` | no-comidas-laranja-cade |
-| ⏳ | Fale comigo: laranja! | `atividades/no-comidas-laranja-fale.mp3` | no-comidas-laranja-fale |
-| ⏳ | Ache a palavra laranja. | `atividades/no-comidas-laranja-palavra.mp3` | no-comidas-laranja-palavra |
-| ⏳ | Ache a melancia igual. | `atividades/no-comidas-melancia-igual.mp3` | no-comidas-melancia-igual |
-| ⏳ | Cadê a melancia? | `atividades/no-comidas-melancia-cade.mp3` | no-comidas-melancia-cade |
-| ⏳ | Fale comigo: melancia! | `atividades/no-comidas-melancia-fale.mp3` | no-comidas-melancia-fale |
-| ⏳ | Ache a palavra melancia. | `atividades/no-comidas-melancia-palavra.mp3` | no-comidas-melancia-palavra |
-| ⏳ | Ache o pão igual. | `atividades/no-comidas-pao-igual.mp3` | no-comidas-pao-igual |
-| ⏳ | Toque no pão. | `atividades/no-comidas-pao-cade.mp3` | no-comidas-pao-cade |
-| ⏳ | Fale comigo: pão! | `atividades/no-comidas-pao-fale.mp3` | no-comidas-pao-fale |
+| 🤖 | Cadê a uva? | `atividades/no-comidas-uva-cade.mp3` | no-comidas-uva-cade |
+| 🤖 | Fale comigo: uva! | `atividades/no-comidas-uva-fale.mp3` | no-comidas-uva-fale |
+| 🤖 | Ache a palavra uva. | `atividades/no-comidas-uva-palavra.mp3` | no-comidas-uva-palavra |
+| 🤖 | Ache a laranja igual. | `atividades/no-comidas-laranja-igual.mp3` | no-comidas-laranja-igual |
+| 🤖 | Toque na laranja. | `atividades/no-comidas-laranja-cade.mp3` | no-comidas-laranja-cade |
+| 🤖 | Fale comigo: laranja! | `atividades/no-comidas-laranja-fale.mp3` | no-comidas-laranja-fale |
+| 🤖 | Ache a palavra laranja. | `atividades/no-comidas-laranja-palavra.mp3` | no-comidas-laranja-palavra |
+| 🤖 | Ache a melancia igual. | `atividades/no-comidas-melancia-igual.mp3` | no-comidas-melancia-igual |
+| 🤖 | Cadê a melancia? | `atividades/no-comidas-melancia-cade.mp3` | no-comidas-melancia-cade |
+| 🤖 | Fale comigo: melancia! | `atividades/no-comidas-melancia-fale.mp3` | no-comidas-melancia-fale |
+| 🤖 | Ache a palavra melancia. | `atividades/no-comidas-melancia-palavra.mp3` | no-comidas-melancia-palavra |
+| 🤖 | Ache o pão igual. | `atividades/no-comidas-pao-igual.mp3` | no-comidas-pao-igual |
+| 🤖 | Toque no pão. | `atividades/no-comidas-pao-cade.mp3` | no-comidas-pao-cade |
+| 🤖 | Fale comigo: pão! | `atividades/no-comidas-pao-fale.mp3` | no-comidas-pao-fale |
 | ⏳ | Ache a palavra pão. | `atividades/no-comidas-pao-palavra.mp3` | no-comidas-pao-palavra |
 | ⏳ | Ache o leite igual. | `atividades/no-comidas-leite-igual.mp3` | no-comidas-leite-igual |
 | ⏳ | Cadê o leite? | `atividades/no-comidas-leite-cade.mp3` | no-comidas-leite-cade |
