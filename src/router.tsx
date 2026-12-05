@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router';
 import { ChildLayout } from './features/child/ChildLayout';
 import { CollectionPage } from './features/child/CollectionPage';
 import { PlayDaysPage } from './features/child/PlayDaysPage';
@@ -40,7 +40,7 @@ const DesignPage = lazy(() => import('./features/DesignPage').then((m) => ({ def
 
 const wait = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   { path: '/', element: <WhoPlaysPage /> },
   {
     element: <ChildLayout />,
@@ -69,4 +69,9 @@ export const router = createBrowserRouter([
   },
   { path: '/design', element: wait(<DesignPage />) },
   { path: '*', element: <Navigate to="/" replace /> },
-]);
+];
+
+// Build de demonstração (`npm run build:demo`): a página roda numa moldura sem endereço
+// próprio, então as rotas ficam só na memória.
+export const router =
+  import.meta.env.MODE === 'demo' ? createMemoryRouter(routes) : createBrowserRouter(routes);

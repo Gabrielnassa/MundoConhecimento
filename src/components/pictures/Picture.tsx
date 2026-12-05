@@ -21,6 +21,7 @@ import { MascotSvg, type MascotMood } from './Mascots';
 import { parsePicture } from './parsePicture';
 import { ColorBlobSvg, DotsSvg, MoneySvg, ShapeSvg } from './Shapes';
 import { ManyPicture, PricePicture } from './Groups';
+import { asset } from '@/lib/asset';
 
 type Props = {
   src: string;
@@ -62,7 +63,7 @@ export function Picture({ src, className = '', alt, mood }: Props) {
       case 'price':
         return <PricePicture emoji={a0} value={args[1] ?? '1'} />;
       case 'img':
-        return <img src={a0} alt="" className="h-full w-full object-contain" draggable={false} />;
+        return <img src={asset(a0)} alt="" className="h-full w-full object-contain" draggable={false} />;
       case 'text':
       default: {
         // Letra grande que cabe no contêiner (palavras longas encolhem).

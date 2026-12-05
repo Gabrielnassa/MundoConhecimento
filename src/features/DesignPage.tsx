@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { unlockAudio } from '@/audio/context';
 import { ACERTO, ERRO_1 } from '@/audio/phrases';
 import { sfx, type SfxName } from '@/audio/sfx';
@@ -18,12 +19,13 @@ const MOODS: MascotMood[] = ['feliz', 'hmm', 'festa', 'dormindo'];
 
 /** Vitrine do design system (útil para o TCC e para testar som/voz no tablet da escola). */
 export function DesignPage() {
+  const navigate = useNavigate();
   const [feitos, setFeitos] = useState(2);
   const [mood, setMood] = useState<MascotMood>('feliz');
   const [pulse, setPulse] = useState(0);
   return (
     <div className="area-crianca min-h-full pb-16" onPointerDown={() => void unlockAudio()}>
-      <TopBar onListen={() => void voice.speak('Ouvir de novo')} onHome={() => (window.location.href = '/')}>
+      <TopBar onListen={() => void voice.speak('Ouvir de novo')} onHome={() => navigate('/')}>
         <ProgressFruits total={5} done={feitos} />
       </TopBar>
       <main className="mx-auto flex max-w-5xl flex-col gap-10 p-6">

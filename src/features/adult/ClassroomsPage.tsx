@@ -118,6 +118,7 @@ function ClassroomCard({
 }) {
   const qc = useQueryClient();
   const [editando, setEditando] = useState(false);
+  const [apagando, setApagando] = useState(false);
   const members = classroom.childIds.map((id) => summaries.get(id)).filter((s): s is Summary => !!s);
 
   const salvar = async (c: Classroom) => {
@@ -196,21 +197,35 @@ function ClassroomCard({
             </Button>
             <Hint>Só muda as crianças cadastradas neste aparelho.</Hint>
           </fieldset>
-          <div>
-            <Button
-              variant="danger"
-              size="sm"
-              onClick={async () => {
-                if (!confirm(`Apagar a turma "${classroom.name}"? As crianças continuam cadastradas.`))
-                  return;
-                await repo.deleteClassroom(classroom.id);
-                requestSync();
-                await qc.invalidateQueries({ queryKey: ['turmas'] });
-              }}
-            >
-              Apagar turma
-            </Button>
-          </div>
+          {apagando ? (
+            <div className="flex flex-col gap-2" role="group" aria-label="Confirmar apagar turma">
+              <p className="text-base font-bold">
+                Apagar a turma "{classroom.name}"? As crianças continuam cadastradas.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="danger"
+                  size="sm"
+                  onClick={async () => {
+                    await repo.deleteClassroom(classroom.id);
+                    requestSync();
+                    await qc.invalidateQueries({ queryKey: ['turmas'] });
+                  }}
+                >
+                  Sim, apagar
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => setApagando(false)}>
+                  Não apagar
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <Button variant="danger" size="sm" onClick={() => setApagando(true)}>
+                Apagar turma
+              </Button>
+            </div>
+          )}
         </div>
       )}
 

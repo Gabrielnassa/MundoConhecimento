@@ -15,6 +15,6 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // PWA: service worker só no build de produção (evita cache confuso no dev).
-if (import.meta.env.PROD) {
+if (import.meta.env.PROD && import.meta.env.MODE !== 'demo') {
   void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }));
 }

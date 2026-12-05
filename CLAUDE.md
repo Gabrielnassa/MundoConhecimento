@@ -8,6 +8,7 @@ A especificação completa está em `SPEC.md`. Plano, modelo de dados e decisõe
 ```bash
 npm run dev          # servidor de desenvolvimento (http://localhost:5173)
 npm run build        # typecheck + build de produção (gera o service worker)
+npm run build:demo   # build para página hospedada (dist-demo/: rotas em memória, sem service worker)
 npm run check        # lint + typecheck + testes (rodar no fim de cada fase)
 npm run test         # Vitest (motor, adaptação, componentes, conteúdo)
 npm run e2e          # Playwright (fluxo completo + checagem de rastreadores)

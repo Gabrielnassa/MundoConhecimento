@@ -5,11 +5,15 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Demonstração (`npm run build:demo`): caminhos relativos e sem service worker,
+  // para rodar dentro de uma página hospedada.
+  base: mode === 'demo' ? './' : '/',
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'demo',
       registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: ['icone.svg', 'apple-touch-icon.png'],
@@ -53,4 +57,4 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}', 'supabase/tests/**/*.test.ts'],
     css: false,
   },
-});
+}));

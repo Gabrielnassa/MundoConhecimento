@@ -10,6 +10,7 @@
  * interrompida). Nunca rejeita: voz nunca pode travar o jogo.
  */
 import { Howl } from 'howler';
+import { asset } from '@/lib/asset';
 import { audioSettings } from './context';
 import { fillName, type Phrase } from './phrases';
 
@@ -26,7 +27,7 @@ export function loadAudioManifest(): Promise<void> {
   if (manifestLoaded) return manifestLoaded;
   manifestLoaded = (async () => {
     try {
-      const res = await fetch('/audio/manifest.json', { cache: 'no-cache' });
+      const res = await fetch(asset('audio/manifest.json'), { cache: 'no-cache' });
       if (res.ok) {
         const list = (await res.json()) as string[];
         manifest = new Set(list);
@@ -94,7 +95,7 @@ function setSpeaking(delta: number) {
 function getHowl(file: string): Howl {
   let h = howls.get(file);
   if (!h) {
-    h = new Howl({ src: [`/audio/${file}`], preload: true, html5: false });
+    h = new Howl({ src: [asset(`audio/${file}`)], preload: true, html5: false });
     howls.set(file, h);
   }
   return h;
