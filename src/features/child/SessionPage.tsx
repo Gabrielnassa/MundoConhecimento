@@ -5,6 +5,7 @@ import { ActivityRenderer } from '@/activities/ActivityRenderer';
 import { promptPhrase } from '@/activities/prompt';
 import { CONQUISTAS, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
+import { celebrateSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { BigButton } from '@/components/child/BigButton';
 import { Mascot } from '@/components/child/Mascot';
@@ -124,7 +125,8 @@ export function SessionPage() {
       }
       const phrase =
         outcome.result === 'demonstrated' ? FRASES.aprendeu : nextSuccessPhrase(child.tratamento);
-      const extra = planned.activity.celebrate;
+      const { celebrate } = planned.activity;
+      const extra = celebrate ? celebrateSpeech({ id: planned.activity.id, celebrate }) : null;
       const speech = voice.sequence(extra ? [phrase, extra] : [phrase]);
       const saved = recordAttempt({
         session: s.session,
@@ -202,7 +204,7 @@ export function SessionPage() {
         {st.status === 'comemorando' && <div className="absolute inset-0 z-20" aria-hidden="true" />}
       </main>
 
-      <div className="pointer-events-none fixed bottom-2 left-2 h-24 w-24 sm:h-28 sm:w-28">
+      <div className="pointer-events-none fixed bottom-2 left-2 h-24 w-24 max-sm:hidden sm:h-28 sm:w-28">
         <Mascot id={trail.mascot} mood={st.mood} pulse={st.moodPulse} className="h-full w-full" />
       </div>
 

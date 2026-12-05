@@ -20,7 +20,7 @@ export function SessionEnd({ stars, sticker, achievements = [], mascot, onPlayMo
   const won = ACHIEVEMENTS.filter((a) => achievements.includes(a.id));
   return (
     <main
-      className="flex h-full flex-col items-center justify-center gap-6 p-6 text-center"
+      className="flex h-full flex-col items-center justify-center-safe gap-6 overflow-y-auto p-6 text-center"
       data-testid="fim-sessao"
     >
       <Mascot id={mascot} mood="festa" className="h-40 w-40 sm:h-52 sm:w-52" />

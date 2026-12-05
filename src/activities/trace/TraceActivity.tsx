@@ -125,7 +125,7 @@ export function TraceActivity({ activity, planned, onSolved, setReplay }: Activi
         <svg
           ref={svgRef}
           viewBox={`-10 -5 ${width + 20} 110`}
-          className="borda-crianca aspect-square h-full max-h-[min(62vh,30rem)] w-auto touch-none rounded-[2rem] bg-cartao portrait:max-h-[46vh]"
+          className="borda-crianca aspect-square h-full max-h-[min(62vh,30rem)] w-auto max-w-full touch-none rounded-[2rem] bg-cartao portrait:max-h-[46vh]"
           style={{ aspectRatio: `${width + 20} / 110` }}
           role="img"
           aria-label={`Traçar ${glyph}`}

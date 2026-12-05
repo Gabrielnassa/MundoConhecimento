@@ -41,6 +41,11 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  build: {
+    // O app inteiro fica em cache no aparelho (PWA offline); o pacote principal
+    // (~230 kB gzip) inclui todo o conteúdo das trilhas de propósito.
+    chunkSizeWarningLimit: 900,
+  },
   test: {
     globals: true,
     environment: 'jsdom',

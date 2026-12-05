@@ -113,3 +113,15 @@ Sem vermelho na interface da criança: cor nunca sinaliza erro. Cor também nunc
 - **Toque longo para sair**: o SPEC proíbe toque longo como interação, mas pede "Voltar" com toque longo de 1 s. Mantive o toque longo **só** no "Voltar", porque ali ele protege a criança de sair sem querer. Nenhuma atividade exige toque longo.
 - **Arrastar** é sempre opcional: tocar no objeto certo também o leva até o alvo.
 - **Sequência da rotina** é feita com toques (toca na cena que vem primeiro, depois na próxima), sem arrastar.
+- **Mascote no celular**: em telas pequenas o mascote some durante a atividade, para não cobrir as opções. No tablet ele continua.
+- **Letra "Maior"**: com a maior escala de letra, a tela rola e nada fica cortado em cima (centralização segura em vez de centralização comum).
+
+## 9. Situação
+
+Todas as 9 fases estão prontas e testadas (`npm run check` e `npm run e2e`). O que falta não é código:
+
+- **Gravar os áudios** (hoje a voz do aparelho fala no lugar): lista e guia de gravação em `ASSETS-PENDENTES.md`. Depois de gravar, `npm run audio:manifest`.
+- **Ilustrações próprias** no lugar dos emojis provisórios (mesma lista).
+- **Projeto no Supabase**, se quiserem a nuvem: passo a passo em `docs/supabase.md`. Sem ele o app funciona só no aparelho.
+- **Aprovação do comitê de ética** antes de coletar dados com crianças (o termo do app não substitui o TCLE).
+- Respostas às perguntas da seção 5.

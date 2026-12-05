@@ -13,8 +13,8 @@ crianças da turma em outro aparelho.
    preferência — dados no Brasil).
 2. No SQL Editor, rode `supabase/migrations/0001_schema.sql` inteiro
    (ou `supabase db push` com a CLI).
-3. Em *Authentication → URL Configuration*, coloque o endereço do app em
-   *Site URL* e em *Redirect URLs* (`https://seu-endereco/adulto/conta`).
+3. Em _Authentication → URL Configuration_, coloque o endereço do app em
+   _Site URL_ e em _Redirect URLs_ (`https://seu-endereco/adulto/conta`).
 4. Copie `.env.example` para `.env.local` e preencha:
    ```
    VITE_SUPABASE_URL=https://xxxx.supabase.co
@@ -22,16 +22,16 @@ crianças da turma em outro aparelho.
    ```
 5. `npm run build` de novo.
 
-A chave *anon* é pública por natureza; quem protege os dados são as políticas
+A chave _anon_ é pública por natureza; quem protege os dados são as políticas
 de **Row Level Security** do SQL.
 
 ## Quem vê o quê (RLS)
 
-| Quem | Crianças | Brincadeiras | Configurações | Turmas |
-|---|---|---|---|---|
-| Responsável | as suas (tudo) | das suas (tudo) | das suas (tudo) | — |
-| Professor | só as que o responsável colocou na turma (ler) | ler e registrar | ler | as suas (tudo) |
-| Sem login | nada | nada | nada | nada |
+| Quem        | Crianças                                       | Brincadeiras    | Configurações   | Turmas         |
+| ----------- | ---------------------------------------------- | --------------- | --------------- | -------------- |
+| Responsável | as suas (tudo)                                 | das suas (tudo) | das suas (tudo) | —              |
+| Professor   | só as que o responsável colocou na turma (ler) | ler e registrar | ler             | as suas (tudo) |
+| Sem login   | nada                                           | nada            | nada            | nada           |
 
 - O responsável coloca a criança na turma com o **código de 6 letras** do
   professor (Configurações da criança → Turma da escola). Isso chama a função

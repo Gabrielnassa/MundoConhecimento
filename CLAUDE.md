@@ -37,8 +37,21 @@ npm run assets:lista    # regenera ASSETS-PENDENTES.md (frases e áudios a grava
   Atividades de escolha usam o hook `useChoiceFeedback` (1º erro acolhe, 2º reduz e brilha, 3º demonstra).
 - `src/audio/voice.ts`: `voice.speak(frase | texto)` → arquivo gravado (se listado em
   `public/audio/manifest.json`) ou TTS pt-BR. Nunca rejeita.
+- `src/audio/recordings.ts`: caminho da gravação de falas que vêm do conteúdo (lugares, fases,
+  figurinhas, comemorações, palavras). Sem imports: `scripts/lista-assets.mjs` importa direto no Node.
+  Fala nova no app = frase no catálogo (`phrases.ts`) ou função aqui, nunca string solta.
 - `src/data/`: IndexedDB é a fonte principal (offline-first). Supabase é opcional (env `VITE_SUPABASE_*`),
-  com fila de sincronização (`synced = 0`).
+  carregado só se configurado. `sync.ts` envia o que tem `synced = 0` e baixa o resto
+  (detalhes em `docs/supabase.md`). RLS em `supabase/migrations/0001_schema.sql`, testada com PGlite
+  em `supabase/tests/rls.test.ts`.
+- `src/engine/report.ts` (painel) e `src/engine/research.ts` (CSV anônimo + SUS): puros e testados.
+- Área do adulto em `src/features/adult/` (rotas lazy). Portão parental expira em 15 min e some ao recarregar.
+
+## Documentos
+
+`docs/PLANO.md` (plano, perguntas em aberto), `docs/adaptacao.md`, `docs/metricas.md`,
+`docs/privacidade.md`, `docs/supabase.md`, `ASSETS-PENDENTES.md` (gerado).
+
 - Imagens do conteúdo são strings: `emoji:🍎`, `shape:circulo:azul`, `face:feliz`, `money:nota-2`,
   `dots:3`, `text:A`, `color:azul`, `mascot:pingo`, `img:/arquivo.svg`, com `@0.5` para escala.
 
@@ -48,5 +61,9 @@ npm run assets:lista    # regenera ASSETS-PENDENTES.md (frases e áudios a grava
 - Componentes pequenos, um por arquivo; constantes compartilhadas fora de arquivos de componente
   (regra react-refresh).
 - Commits por fase, mensagem em português descrevendo a entrega.
+- Área da criança: centralizar com `justify-center-safe` (com letra "Maior" o conteúdo não pode
+  sumir para cima da área de rolagem). Ícones de tamanho fixo usam `rem`, não `em`.
+- E2E: `npm run e2e` faz o build e sobe `vite preview` na porta 4173; falha se houver qualquer
+  requisição para fora de localhost ou alvo de toque < 64 px na área da criança.
 - Termos do domínio: "acerto sem ajuda" = `correct` (0 erros); "acerto com ajuda" = `correct_with_hint`
   (1–2 erros); "demonstrado" = `demonstrated` (3º erro, mãozinha mostrou).

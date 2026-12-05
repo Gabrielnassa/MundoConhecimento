@@ -69,7 +69,7 @@ export function WhoPlaysPage() {
             </button>
           </main>
         ) : (
-          <main className="flex flex-1 flex-col items-center justify-center gap-8 overflow-y-auto p-6">
+          <main className="flex flex-1 flex-col items-center justify-center-safe gap-8 overflow-y-auto p-6">
             <h1 className="text-[1.6em] font-semibold">Quem vai jogar?</h1>
             <ul className="flex max-w-5xl flex-wrap justify-center gap-6 sm:gap-10">
               {children.map((c, i) => (

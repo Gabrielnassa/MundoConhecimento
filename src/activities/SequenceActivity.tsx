@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
+import { wordSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { Picture } from '@/components/pictures/Picture';
 import { errorStage, nextMissPhrase } from '@/engine/feedback';
@@ -79,7 +80,7 @@ export function SequenceActivity({
             responseTimeMs: performance.now() - start.current,
           });
         } else {
-          void voice.sequence(label ? [label, FRASES.sequenciaDepois] : [FRASES.sequenciaDepois]);
+          void voice.sequence(label ? [wordSpeech(label), FRASES.sequenciaDepois] : [FRASES.sequenciaDepois]);
         }
         return;
       }

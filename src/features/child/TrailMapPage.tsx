@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
+import { phaseSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { Mascot } from '@/components/child/Mascot';
 import { TopBar } from '@/components/child/TopBar';
@@ -103,7 +104,7 @@ export function TrailMapPage() {
                       return;
                     }
                     sfx.play('pop');
-                    void voice.speak(phase.name);
+                    void voice.speak(phaseSpeech(trail.id, phase));
                     navigate(`/jogar/${trail.id}/${phase.id}`);
                   }}
                   className="flex flex-col items-center gap-1"

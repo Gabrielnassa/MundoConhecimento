@@ -58,7 +58,7 @@ export function HoldButton({ onConfirm, holdMs = 1000, label, children, classNam
       aria-label={label}
       title={label}
       className={cn(
-        'borda-crianca relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-cartao text-[2.2em]',
+        'borda-crianca relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-cartao text-[2.8rem] leading-none',
         'shadow-[0_5px_0_0_var(--color-borda)]',
         className,
       )}

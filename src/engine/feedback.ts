@@ -1,7 +1,7 @@
 /**
  * Regras de feedback (seções 6.2 e 6.3 do SPEC), sem React — fáceis de testar.
  */
-import { ACERTO, ERRO_1, type Phrase } from '@/audio/phrases';
+import { ACERTO, ERRO_1, fillName, type Phrase } from '@/audio/phrases';
 import type { Rng } from '@/lib/random';
 import type { AttemptResult, ErrorStage } from './types';
 
@@ -11,12 +11,17 @@ export type Tratamento = 'menino' | 'menina' | 'neutro';
  * Sorteia itens sem repetir o anterior (critério de aceite: nenhuma frase se
  * repete duas vezes seguidas).
  */
-export function createPicker<T>(items: readonly T[], rng: Rng = Math.random) {
+export function createPicker<T>(
+  items: readonly T[],
+  rng: Rng = Math.random,
+  same: (a: T, b: T) => boolean = (a, b) => a === b,
+) {
   let last: T | undefined;
   return {
     next(pool: readonly T[] = items): T {
       if (!pool.length) throw new Error('createPicker: lista vazia');
-      const options = pool.length > 1 ? pool.filter((i) => i !== last) : pool;
+      const fresh = last === undefined ? pool : pool.filter((i) => !same(i, last as T));
+      const options = fresh.length ? fresh : pool;
       const chosen = options[Math.floor(rng() * options.length)] as T;
       last = chosen;
       return chosen;
@@ -37,8 +42,10 @@ export function successPool(tratamento: Tratamento): Phrase[] {
 }
 
 // Sorteadores globais: lembram a última frase entre atividades e sessões.
-const successPicker = createPicker<Phrase>(ACERTO);
-const missPicker = createPicker<Phrase>(ERRO_1);
+// "Muito bem!" e "Muito bem, {nome}!" soam iguais gravados (sem o nome): contam como a mesma.
+const sameSound = (a: Phrase, b: Phrase) => fillName(a.text) === fillName(b.text);
+const successPicker = createPicker<Phrase>(ACERTO, Math.random, sameSound);
+const missPicker = createPicker<Phrase>(ERRO_1, Math.random, sameSound);
 
 export function nextSuccessPhrase(tratamento: Tratamento = 'neutro'): Phrase {
   return successPicker.next(successPool(tratamento));

@@ -11,11 +11,11 @@ ela não vê "nível", não perde nada e nunca ouve "errado".
 
 ## 1. Resultado de cada atividade
 
-| Resultado | Quando | Nome no código |
-|---|---|---|
-| Acerto sem ajuda | Acertou de primeira, sem esperar a dica | `correct` |
+| Resultado        | Quando                                                    | Nome no código      |
+| ---------------- | --------------------------------------------------------- | ------------------- |
+| Acerto sem ajuda | Acertou de primeira, sem esperar a dica                   | `correct`           |
 | Acerto com ajuda | 1 ou 2 toques errados antes, ou esperou a dica do nível 1 | `correct_with_hint` |
-| Demonstrado | No 3º erro a mãozinha mostrou; a criança tocou depois | `demonstrated` |
+| Demonstrado      | No 3º erro a mãozinha mostrou; a criança tocou depois     | `demonstrated`      |
 
 A escada de acolhimento (igual em todas as atividades de escolha):
 
@@ -25,12 +25,12 @@ A escada de acolhimento (igual em todas as atividades de escolha):
 
 ## 2. Níveis de suporte (por habilidade)
 
-| Nível | Opções na tela | Apoio extra |
-|---|---|---|
-| 1 | 2 | Se a criança esperar 6 s, a opção certa brilha (conta como "com ajuda") |
-| 2 | 2 | — |
-| 3 | 3 | — |
-| 4 | 4 | — |
+| Nível | Opções na tela | Apoio extra                                                             |
+| ----- | -------------- | ----------------------------------------------------------------------- |
+| 1     | 2              | Se a criança esperar 6 s, a opção certa brilha (conta como "com ajuda") |
+| 2     | 2              | —                                                                       |
+| 3     | 3              | —                                                                       |
+| 4     | 4              | —                                                                       |
 
 - Toda habilidade começa no **nível 1**.
 - O adulto pode limitar o máximo de opções (2, 3 ou 4) nas configurações; isso
@@ -45,12 +45,12 @@ A escada de acolhimento (igual em todas as atividades de escolha):
 
 Constantes em `RULES`:
 
-| Regra | Valor | Efeito |
-|---|---|---|
-| Janela | últimas **5** tentativas no nível atual | — |
-| Subir | **4** acertos sem ajuda na janela | nível + 1 (até o máximo) |
-| Descer | **3** acertos com ajuda **seguidos** | nível − 1 (até 1) |
-| Ao mudar de nível | janela e sequência zeram | evita sobe-desce |
+| Regra             | Valor                                   | Efeito                   |
+| ----------------- | --------------------------------------- | ------------------------ |
+| Janela            | últimas **5** tentativas no nível atual | —                        |
+| Subir             | **4** acertos sem ajuda na janela       | nível + 1 (até o máximo) |
+| Descer            | **3** acertos com ajuda **seguidos**    | nível − 1 (até 1)        |
+| Ao mudar de nível | janela e sequência zeram                | evita sobe-desce         |
 
 Exemplo: no nível 2, a criança faz ✔ ✔ ~ ✔ ✔ (✔ = sem ajuda, ~ = com ajuda)
 → 4 acertos sem ajuda nas 5 últimas → sobe para o nível 3 (3 opções).

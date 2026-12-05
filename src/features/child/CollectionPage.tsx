@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { COLECAO, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
+import { stickerSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { TopBar } from '@/components/child/TopBar';
 import { MascotSvg } from '@/components/pictures/Mascots';
@@ -106,7 +107,7 @@ export function CollectionPage() {
                       data-ganhou={has || undefined}
                       onClick={() => {
                         sfx.play('pop');
-                        void voice.speak(has ? p.sticker.name : COLECAO.brinqueParaGanhar);
+                        void voice.speak(has ? stickerSpeech(p.sticker) : COLECAO.brinqueParaGanhar);
                       }}
                       aria-label={has ? p.sticker.name : `${p.name}: figurinha para ganhar`}
                       className={cn(

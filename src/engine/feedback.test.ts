@@ -1,3 +1,4 @@
+import { fillName } from '@/audio/phrases';
 import { ACERTO, ERRO_1 } from '@/audio/phrases';
 import { seeded } from '@/lib/random';
 import {
@@ -29,6 +30,8 @@ describe('frases de feedback', () => {
       const b2 = nextMissPhrase();
       expect(a2).not.toBe(a);
       expect(b2).not.toBe(b);
+      // nem frases que soam iguais gravadas sem o nome ("Muito bem!" × "Muito bem, {nome}!")
+      expect(fillName(a2.text)).not.toBe(fillName(a.text));
       a = a2;
       b = b2;
     }

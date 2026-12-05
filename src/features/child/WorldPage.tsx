@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
+import { trailSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { Avatar } from '@/components/child/Avatar';
 import { BigButton } from '@/components/child/BigButton';
@@ -40,7 +41,7 @@ export function WorldPage() {
           <span className="text-[1.1em] font-semibold">{child.nickname}</span>
         </div>
       </TopBar>
-      <main className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-4">
+      <main className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-6 overflow-y-auto p-4">
         <ul className="grid w-full max-w-4xl grid-cols-2 gap-5 sm:gap-8" aria-label="Lugares para brincar">
           {trails.map((t, i) => (
             <motion.li
@@ -54,7 +55,7 @@ export function WorldPage() {
                 data-testid={`trilha-${t.id}`}
                 onClick={() => {
                   sfx.play('pop');
-                  void voice.speak(t.speak);
+                  void voice.speak(trailSpeech(t));
                   navigate(`/trilha/${t.id}`);
                 }}
                 className={cn(
@@ -62,7 +63,7 @@ export function WorldPage() {
                   TRAIL_BG[t.color],
                 )}
               >
-                <span className="h-28 w-28 sm:h-40 sm:w-40">
+                <span className="h-[clamp(5rem,17vh,10rem)] w-[clamp(5rem,17vh,10rem)]">
                   <MascotSvg id={t.mascot} />
                 </span>
                 <span className="text-[1.15em] leading-tight font-semibold">{t.name}</span>
