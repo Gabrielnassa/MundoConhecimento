@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **914 de 1485** com arquivo: 0 gravados por pessoa, 914 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **1064 de 1485** com arquivo: 0 gravados por pessoa, 1064 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -103,7 +103,7 @@ com licença clara e registrada.
 | 🤖 | Onde prende este pregador? | `atividades/pregador_onde.mp3` |  |
 | 🤖 | Hmm, antes vem outra roupa. | `atividades/vestir_antes.mp3` |  |
 
-## Fala (exercícios de fala) (10/12)
+## Fala (exercícios de fala) (12/12)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -113,8 +113,8 @@ com licença clara e registrada.
 | 🤖 | Agora fale comigo! | `fala/agora_fale.mp3` |  |
 | 🤖 | Eu fiz! | `fala/eu_fiz.mp3` |  |
 | 🤖 | Eu falei! | `fala/eu_falei.mp3` |  |
-| ⏳ | Fale e toque as bolinhas! | `fala/fale_toque.mp3` |  |
-| ⏳ | Fale e toque cada figura! | `fala/fale_toque_figuras.mp3` |  |
+| 🤖 | Fale e toque as bolinhas! | `fala/fale_toque.mp3` |  |
+| 🤖 | Fale e toque cada figura! | `fala/fale_toque_figuras.mp3` |  |
 | 🤖 | Depois | `fala/depois.mp3` |  |
 | 🤖 | Conseguiu | `fala/conseguiu.mp3` |  |
 | 🤖 | Com ajuda | `fala/com_ajuda.mp3` |  |
@@ -160,38 +160,38 @@ com licença clara e registrada.
 | 🤖 | 100 estrelas! | `conquistas/cem_estrelas.mp3` |  |
 | 🤖 | Conquista nova! | `conquistas/nova_conquista.mp3` |  |
 
-## Lugares extras (baú, desenho, músicas, prancha) (18/47)
+## Lugares extras (baú, desenho, músicas, prancha) (47/47)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Tem um baú para você! | `extras/tem_bau.mp3` |  |
-| ⏳ | Toque no baú! | `extras/toque_bau.mp3` |  |
-| ⏳ | Um amigo novo! | `extras/amigo_novo.mp3` |  |
-| ⏳ | Meus amigos! | `extras/meus_amigos.mp3` |  |
-| ⏳ | Toque num amigo! | `extras/toque_amigo.mp3` |  |
-| ⏳ | Mais estrelas, mais amigos! | `extras/mais_estrelas.mp3` |  |
-| ⏳ | Vamos desenhar! | `extras/desenhar.mp3` |  |
-| ⏳ | Escolha uma cor! | `extras/escolha_cor.mp3` |  |
-| ⏳ | Toque para pintar! | `extras/pintar.mp3` |  |
-| ⏳ | Guardei seu desenho! | `extras/guardei.mp3` |  |
-| ⏳ | Pincel! | `extras/pincel.mp3` |  |
-| ⏳ | Balde de tinta! | `extras/balde.mp3` |  |
-| ⏳ | Borracha! | `extras/borracha.mp3` |  |
-| ⏳ | Carimbo! | `extras/carimbo.mp3` |  |
-| ⏳ | Desfazer! | `extras/desfazer.mp3` |  |
-| ⏳ | Outro desenho! | `extras/outro_desenho.mp3` |  |
-| ⏳ | Folha em branco! | `extras/folha_branca.mp3` |  |
-| ⏳ | Vamos cantar! | `extras/cantar.mp3` |  |
-| ⏳ | Escolha uma música! | `extras/escolha_musica.mp3` |  |
-| ⏳ | Cante junto comigo! | `extras/cante_junto.mp3` |  |
-| ⏳ | Fale com figuras! | `extras/prancha.mp3` |  |
-| ⏳ | Toque nas figuras! | `extras/toque_figura.mp3` |  |
-| ⏳ | Mais uma e acabou! | `extras/mais_uma.mp3` |  |
-| ⏳ | Minha rotina! | `extras/rotina.mp3` |  |
-| ⏳ | Agora: | `extras/agora.mp3` |  |
-| ⏳ | Depois: | `extras/depois.mp3` |  |
-| ⏳ | Feito! Muito bem! | `extras/feito.mp3` |  |
-| ⏳ | Tudo feito hoje! | `extras/rotina_pronta.mp3` |  |
+| 🤖 | Tem um baú para você! | `extras/tem_bau.mp3` |  |
+| 🤖 | Toque no baú! | `extras/toque_bau.mp3` |  |
+| 🤖 | Um amigo novo! | `extras/amigo_novo.mp3` |  |
+| 🤖 | Meus amigos! | `extras/meus_amigos.mp3` |  |
+| 🤖 | Toque num amigo! | `extras/toque_amigo.mp3` |  |
+| 🤖 | Mais estrelas, mais amigos! | `extras/mais_estrelas.mp3` |  |
+| 🤖 | Vamos desenhar! | `extras/desenhar.mp3` |  |
+| 🤖 | Escolha uma cor! | `extras/escolha_cor.mp3` |  |
+| 🤖 | Toque para pintar! | `extras/pintar.mp3` |  |
+| 🤖 | Guardei seu desenho! | `extras/guardei.mp3` |  |
+| 🤖 | Pincel! | `extras/pincel.mp3` |  |
+| 🤖 | Balde de tinta! | `extras/balde.mp3` |  |
+| 🤖 | Borracha! | `extras/borracha.mp3` |  |
+| 🤖 | Carimbo! | `extras/carimbo.mp3` |  |
+| 🤖 | Desfazer! | `extras/desfazer.mp3` |  |
+| 🤖 | Outro desenho! | `extras/outro_desenho.mp3` |  |
+| 🤖 | Folha em branco! | `extras/folha_branca.mp3` |  |
+| 🤖 | Vamos cantar! | `extras/cantar.mp3` |  |
+| 🤖 | Escolha uma música! | `extras/escolha_musica.mp3` |  |
+| 🤖 | Cante junto comigo! | `extras/cante_junto.mp3` |  |
+| 🤖 | Fale com figuras! | `extras/prancha.mp3` |  |
+| 🤖 | Toque nas figuras! | `extras/toque_figura.mp3` |  |
+| 🤖 | Mais uma e acabou! | `extras/mais_uma.mp3` |  |
+| 🤖 | Minha rotina! | `extras/rotina.mp3` |  |
+| 🤖 | Agora: | `extras/agora.mp3` |  |
+| 🤖 | Depois: | `extras/depois.mp3` |  |
+| 🤖 | Feito! Muito bem! | `extras/feito.mp3` |  |
+| 🤖 | Tudo feito hoje! | `extras/rotina_pronta.mp3` |  |
 | 🤖 | Vermelho! | `palavras/vermelho.mp3` |  |
 | 🤖 | Laranja! | `palavras/laranja.mp3` |  |
 | 🤖 | Amarelo! | `palavras/amarelo.mp3` |  |
@@ -200,7 +200,7 @@ com licença clara e registrada.
 | 🤖 | Roxo! | `palavras/roxo.mp3` |  |
 | 🤖 | Rosa! | `palavras/rosa.mp3` |  |
 | 🤖 | Marrom! | `palavras/marrom.mp3` |  |
-| ⏳ | Preto! | `palavras/preto.mp3` |  |
+| 🤖 | Preto! | `palavras/preto.mp3` |  |
 | 🤖 | Sol! | `palavras/sol.mp3` |  |
 | 🤖 | Casa! | `palavras/casa.mp3` |  |
 | 🤖 | Peixe! | `palavras/peixe.mp3` |  |
@@ -212,135 +212,135 @@ com licença clara e registrada.
 | 🤖 | Gato! | `palavras/gato.mp3` |  |
 | 🤖 | Borboleta! | `palavras/borboleta.mp3` |  |
 
-## Meus amigos (bichos da fazendinha) (0/24)
+## Meus amigos (bichos da fazendinha) (24/24)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | A vaca faz muuu! | `amigos/vaca.mp3` |  |
-| ⏳ | O gato faz miau! | `amigos/gato.mp3` |  |
-| ⏳ | O cachorro faz au au! | `amigos/cachorro.mp3` |  |
-| ⏳ | O pato faz quá quá! | `amigos/pato.mp3` |  |
-| ⏳ | O porquinho faz óinc óinc! | `amigos/porquinho.mp3` |  |
-| ⏳ | A ovelha faz méé! | `amigos/ovelha.mp3` |  |
-| ⏳ | O pintinho faz piu piu! | `amigos/pintinho.mp3` |  |
-| ⏳ | A galinha faz có có có! | `amigos/galinha.mp3` |  |
-| ⏳ | A abelha faz zzzz! | `amigos/abelha.mp3` |  |
-| ⏳ | A cobra faz ssss! | `amigos/cobra.mp3` |  |
-| ⏳ | O sapo faz croac! | `amigos/sapo.mp3` |  |
-| ⏳ | O cavalo faz iiirrí! | `amigos/cavalo.mp3` |  |
-| ⏳ | O leão faz rooar! | `amigos/leao.mp3` |  |
-| ⏳ | O macaco faz uh uh ah ah! | `amigos/macaco.mp3` |  |
-| ⏳ | A coruja faz uuu uuu! | `amigos/coruja.mp3` |  |
-| ⏳ | O elefante faz fuuum! | `amigos/elefante.mp3` |  |
-| ⏳ | O galo faz cocoricó! | `amigos/galo.mp3` |  |
-| ⏳ | O lobo faz auuuu! | `amigos/lobo.mp3` |  |
-| ⏳ | O urso faz grrr! | `amigos/urso.mp3` |  |
-| ⏳ | O ratinho faz quii quii! | `amigos/rato.mp3` |  |
-| ⏳ | O peixe faz blub blub! | `amigos/peixe.mp3` |  |
-| ⏳ | O passarinho faz fiu fiu! | `amigos/passarinho.mp3` |  |
-| ⏳ | O tigre faz rrrr! | `amigos/tigre.mp3` |  |
-| ⏳ | O pinguim faz quec quec! | `amigos/pinguim.mp3` |  |
+| 🤖 | A vaca faz muuu! | `amigos/vaca.mp3` |  |
+| 🤖 | O gato faz miau! | `amigos/gato.mp3` |  |
+| 🤖 | O cachorro faz au au! | `amigos/cachorro.mp3` |  |
+| 🤖 | O pato faz quá quá! | `amigos/pato.mp3` |  |
+| 🤖 | O porquinho faz óinc óinc! | `amigos/porquinho.mp3` |  |
+| 🤖 | A ovelha faz méé! | `amigos/ovelha.mp3` |  |
+| 🤖 | O pintinho faz piu piu! | `amigos/pintinho.mp3` |  |
+| 🤖 | A galinha faz có có có! | `amigos/galinha.mp3` |  |
+| 🤖 | A abelha faz zzzz! | `amigos/abelha.mp3` |  |
+| 🤖 | A cobra faz ssss! | `amigos/cobra.mp3` |  |
+| 🤖 | O sapo faz croac! | `amigos/sapo.mp3` |  |
+| 🤖 | O cavalo faz iiirrí! | `amigos/cavalo.mp3` |  |
+| 🤖 | O leão faz rooar! | `amigos/leao.mp3` |  |
+| 🤖 | O macaco faz uh uh ah ah! | `amigos/macaco.mp3` |  |
+| 🤖 | A coruja faz uuu uuu! | `amigos/coruja.mp3` |  |
+| 🤖 | O elefante faz fuuum! | `amigos/elefante.mp3` |  |
+| 🤖 | O galo faz cocoricó! | `amigos/galo.mp3` |  |
+| 🤖 | O lobo faz auuuu! | `amigos/lobo.mp3` |  |
+| 🤖 | O urso faz grrr! | `amigos/urso.mp3` |  |
+| 🤖 | O ratinho faz quii quii! | `amigos/rato.mp3` |  |
+| 🤖 | O peixe faz blub blub! | `amigos/peixe.mp3` |  |
+| 🤖 | O passarinho faz fiu fiu! | `amigos/passarinho.mp3` |  |
+| 🤖 | O tigre faz rrrr! | `amigos/tigre.mp3` |  |
+| 🤖 | O pinguim faz quec quec! | `amigos/pinguim.mp3` |  |
 
-## Cantigas (nome da música) (0/6)
-
-| | Texto | Arquivo | Obs. |
-|---|---|---|---|
-| ⏳ | Brilha, estrelinha! | `cantigas/estrelinha.mp3` |  |
-| ⏳ | Lá no sítio do vovô! | `cantigas/sitio.mp3` |  |
-| ⏳ | Bom dia, sol!! | `cantigas/bom-dia.mp3` |  |
-| ⏳ | Rema, rema! | `cantigas/rema.mp3` |  |
-| ⏳ | A ovelhinha! | `cantigas/ovelhinha.mp3` |  |
-| ⏳ | Lá vem o trem! | `cantigas/trem.mp3` |  |
-
-## Prancha de comunicação (0/61)
+## Cantigas (nome da música) (6/6)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Eu quero | `prancha/eu_quero.mp3` |  |
-| ⏳ | Não quero | `prancha/nao_quero.mp3` |  |
-| ⏳ | Mais | `prancha/mais.mp3` |  |
-| ⏳ | Acabou | `prancha/acabou.mp3` |  |
-| ⏳ | Ajuda | `prancha/ajuda.mp3` |  |
-| ⏳ | Sim | `prancha/sim.mp3` |  |
-| ⏳ | Não | `prancha/nao.mp3` |  |
-| ⏳ | Por favor | `prancha/por_favor.mp3` |  |
-| ⏳ | Obrigado | `prancha/obrigado.mp3` |  |
-| ⏳ | Obrigada | `prancha/obrigada.mp3` |  |
-| ⏳ | Comer | `prancha/comer.mp3` |  |
-| ⏳ | Água | `prancha/agua.mp3` |  |
-| ⏳ | Leite | `prancha/leite.mp3` |  |
-| ⏳ | Suco | `prancha/suco.mp3` |  |
-| ⏳ | Pão | `prancha/pao.mp3` |  |
-| ⏳ | Banana | `prancha/banana.mp3` |  |
-| ⏳ | Maçã | `prancha/maca.mp3` |  |
-| ⏳ | Biscoito | `prancha/biscoito.mp3` |  |
-| ⏳ | Arroz e feijão | `prancha/arroz_e_feijao.mp3` |  |
-| ⏳ | Estou com fome | `prancha/estou_com_fome.mp3` |  |
-| ⏳ | Eu sinto | `prancha/eu_sinto.mp3` |  |
-| ⏳ | Feliz | `prancha/feliz.mp3` |  |
-| ⏳ | Triste | `prancha/triste.mp3` |  |
-| ⏳ | Bravo | `prancha/bravo.mp3` |  |
-| ⏳ | Brava | `prancha/brava.mp3` |  |
-| ⏳ | Com medo | `prancha/com_medo.mp3` |  |
-| ⏳ | Cansado | `prancha/cansado.mp3` |  |
-| ⏳ | Cansada | `prancha/cansada.mp3` |  |
-| ⏳ | Dói aqui | `prancha/doi_aqui.mp3` |  |
-| ⏳ | Com sono | `prancha/com_sono.mp3` |  |
-| ⏳ | Com frio | `prancha/com_frio.mp3` |  |
-| ⏳ | Com calor | `prancha/com_calor.mp3` |  |
-| ⏳ | Brincar | `prancha/brincar.mp3` |  |
-| ⏳ | Bola | `prancha/bola.mp3` |  |
-| ⏳ | Boneca | `prancha/boneca.mp3` |  |
-| ⏳ | Carrinho | `prancha/carrinho.mp3` |  |
-| ⏳ | Desenhar | `prancha/desenhar.mp3` |  |
-| ⏳ | Música | `prancha/musica.mp3` |  |
-| ⏳ | Livro | `prancha/livro.mp3` |  |
-| ⏳ | Parque | `prancha/parque.mp3` |  |
-| ⏳ | Quebra-cabeça | `prancha/quebra_cabeca.mp3` |  |
-| ⏳ | Pessoas | `prancha/pessoas.mp3` |  |
-| ⏳ | Eu | `prancha/eu.mp3` |  |
-| ⏳ | Mamãe | `prancha/mamae.mp3` |  |
-| ⏳ | Papai | `prancha/papai.mp3` |  |
-| ⏳ | Vovó | `prancha/vovo.mp3` |  |
-| ⏳ | Irmão | `prancha/irmao.mp3` |  |
-| ⏳ | Irmã | `prancha/irma.mp3` |  |
-| ⏳ | Professora | `prancha/professora.mp3` |  |
-| ⏳ | Amigo | `prancha/amigo.mp3` |  |
-| ⏳ | Amiga | `prancha/amiga.mp3` |  |
-| ⏳ | Ir para | `prancha/ir_para.mp3` |  |
-| ⏳ | Banheiro | `prancha/banheiro.mp3` |  |
-| ⏳ | Casa | `prancha/casa.mp3` |  |
-| ⏳ | Escola | `prancha/escola.mp3` |  |
-| ⏳ | Dormir | `prancha/dormir.mp3` |  |
-| ⏳ | Lá fora | `prancha/la_fora.mp3` |  |
-| ⏳ | Carro | `prancha/carro.mp3` |  |
-| ⏳ | Tomar banho | `prancha/tomar_banho.mp3` |  |
-| ⏳ | Lavar a mão | `prancha/lavar_a_mao.mp3` |  |
-| ⏳ | Abraço | `prancha/abraco.mp3` |  |
+| 🤖 | Brilha, estrelinha! | `cantigas/estrelinha.mp3` |  |
+| 🤖 | Lá no sítio do vovô! | `cantigas/sitio.mp3` |  |
+| 🤖 | Bom dia, sol!! | `cantigas/bom-dia.mp3` |  |
+| 🤖 | Rema, rema! | `cantigas/rema.mp3` |  |
+| 🤖 | A ovelhinha! | `cantigas/ovelhinha.mp3` |  |
+| 🤖 | Lá vem o trem! | `cantigas/trem.mp3` |  |
 
-## Minha rotina (passos do dia) (0/19)
+## Prancha de comunicação (61/61)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Acordar! | `rotina/acordar.mp3` |  |
-| ⏳ | Ir ao banheiro! | `rotina/banheiro.mp3` |  |
-| ⏳ | Escovar os dentes! | `rotina/escovar.mp3` |  |
-| ⏳ | Tomar café! | `rotina/cafe.mp3` |  |
-| ⏳ | Vestir a roupa! | `rotina/vestir.mp3` |  |
-| ⏳ | Tomar o remédio! | `rotina/remedio.mp3` |  |
-| ⏳ | Ir para a escola! | `rotina/escola.mp3` |  |
-| ⏳ | Ir para a terapia! | `rotina/terapia.mp3` |  |
-| ⏳ | Almoçar! | `rotina/almoco.mp3` |  |
-| ⏳ | Descansar! | `rotina/descansar.mp3` |  |
-| ⏳ | Fazer a lição! | `rotina/licao.mp3` |  |
-| ⏳ | Brincar! | `rotina/brincar.mp3` |  |
-| ⏳ | Lanchar! | `rotina/lanche.mp3` |  |
-| ⏳ | Jogar no tablet! | `rotina/tablet.mp3` |  |
-| ⏳ | Tomar banho! | `rotina/banho.mp3` |  |
-| ⏳ | Jantar! | `rotina/jantar.mp3` |  |
-| ⏳ | Pôr o pijama! | `rotina/pijama.mp3` |  |
-| ⏳ | Ouvir uma história! | `rotina/historia.mp3` |  |
-| ⏳ | Dormir! | `rotina/dormir.mp3` |  |
+| 🤖 | Eu quero | `prancha/eu_quero.mp3` |  |
+| 🤖 | Não quero | `prancha/nao_quero.mp3` |  |
+| 🤖 | Mais | `prancha/mais.mp3` |  |
+| 🤖 | Acabou | `prancha/acabou.mp3` |  |
+| 🤖 | Ajuda | `prancha/ajuda.mp3` |  |
+| 🤖 | Sim | `prancha/sim.mp3` |  |
+| 🤖 | Não | `prancha/nao.mp3` |  |
+| 🤖 | Por favor | `prancha/por_favor.mp3` |  |
+| 🤖 | Obrigado | `prancha/obrigado.mp3` |  |
+| 🤖 | Obrigada | `prancha/obrigada.mp3` |  |
+| 🤖 | Comer | `prancha/comer.mp3` |  |
+| 🤖 | Água | `prancha/agua.mp3` |  |
+| 🤖 | Leite | `prancha/leite.mp3` |  |
+| 🤖 | Suco | `prancha/suco.mp3` |  |
+| 🤖 | Pão | `prancha/pao.mp3` |  |
+| 🤖 | Banana | `prancha/banana.mp3` |  |
+| 🤖 | Maçã | `prancha/maca.mp3` |  |
+| 🤖 | Biscoito | `prancha/biscoito.mp3` |  |
+| 🤖 | Arroz e feijão | `prancha/arroz_e_feijao.mp3` |  |
+| 🤖 | Estou com fome | `prancha/estou_com_fome.mp3` |  |
+| 🤖 | Eu sinto | `prancha/eu_sinto.mp3` |  |
+| 🤖 | Feliz | `prancha/feliz.mp3` |  |
+| 🤖 | Triste | `prancha/triste.mp3` |  |
+| 🤖 | Bravo | `prancha/bravo.mp3` |  |
+| 🤖 | Brava | `prancha/brava.mp3` |  |
+| 🤖 | Com medo | `prancha/com_medo.mp3` |  |
+| 🤖 | Cansado | `prancha/cansado.mp3` |  |
+| 🤖 | Cansada | `prancha/cansada.mp3` |  |
+| 🤖 | Dói aqui | `prancha/doi_aqui.mp3` |  |
+| 🤖 | Com sono | `prancha/com_sono.mp3` |  |
+| 🤖 | Com frio | `prancha/com_frio.mp3` |  |
+| 🤖 | Com calor | `prancha/com_calor.mp3` |  |
+| 🤖 | Brincar | `prancha/brincar.mp3` |  |
+| 🤖 | Bola | `prancha/bola.mp3` |  |
+| 🤖 | Boneca | `prancha/boneca.mp3` |  |
+| 🤖 | Carrinho | `prancha/carrinho.mp3` |  |
+| 🤖 | Desenhar | `prancha/desenhar.mp3` |  |
+| 🤖 | Música | `prancha/musica.mp3` |  |
+| 🤖 | Livro | `prancha/livro.mp3` |  |
+| 🤖 | Parque | `prancha/parque.mp3` |  |
+| 🤖 | Quebra-cabeça | `prancha/quebra_cabeca.mp3` |  |
+| 🤖 | Pessoas | `prancha/pessoas.mp3` |  |
+| 🤖 | Eu | `prancha/eu.mp3` |  |
+| 🤖 | Mamãe | `prancha/mamae.mp3` |  |
+| 🤖 | Papai | `prancha/papai.mp3` |  |
+| 🤖 | Vovó | `prancha/vovo.mp3` |  |
+| 🤖 | Irmão | `prancha/irmao.mp3` |  |
+| 🤖 | Irmã | `prancha/irma.mp3` |  |
+| 🤖 | Professora | `prancha/professora.mp3` |  |
+| 🤖 | Amigo | `prancha/amigo.mp3` |  |
+| 🤖 | Amiga | `prancha/amiga.mp3` |  |
+| 🤖 | Ir para | `prancha/ir_para.mp3` |  |
+| 🤖 | Banheiro | `prancha/banheiro.mp3` |  |
+| 🤖 | Casa | `prancha/casa.mp3` |  |
+| 🤖 | Escola | `prancha/escola.mp3` |  |
+| 🤖 | Dormir | `prancha/dormir.mp3` |  |
+| 🤖 | Lá fora | `prancha/la_fora.mp3` |  |
+| 🤖 | Carro | `prancha/carro.mp3` |  |
+| 🤖 | Tomar banho | `prancha/tomar_banho.mp3` |  |
+| 🤖 | Lavar a mão | `prancha/lavar_a_mao.mp3` |  |
+| 🤖 | Abraço | `prancha/abraco.mp3` |  |
+
+## Minha rotina (passos do dia) (19/19)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| 🤖 | Acordar! | `rotina/acordar.mp3` |  |
+| 🤖 | Ir ao banheiro! | `rotina/banheiro.mp3` |  |
+| 🤖 | Escovar os dentes! | `rotina/escovar.mp3` |  |
+| 🤖 | Tomar café! | `rotina/cafe.mp3` |  |
+| 🤖 | Vestir a roupa! | `rotina/vestir.mp3` |  |
+| 🤖 | Tomar o remédio! | `rotina/remedio.mp3` |  |
+| 🤖 | Ir para a escola! | `rotina/escola.mp3` |  |
+| 🤖 | Ir para a terapia! | `rotina/terapia.mp3` |  |
+| 🤖 | Almoçar! | `rotina/almoco.mp3` |  |
+| 🤖 | Descansar! | `rotina/descansar.mp3` |  |
+| 🤖 | Fazer a lição! | `rotina/licao.mp3` |  |
+| 🤖 | Brincar! | `rotina/brincar.mp3` |  |
+| 🤖 | Lanchar! | `rotina/lanche.mp3` |  |
+| 🤖 | Jogar no tablet! | `rotina/tablet.mp3` |  |
+| 🤖 | Tomar banho! | `rotina/banho.mp3` |  |
+| 🤖 | Jantar! | `rotina/jantar.mp3` |  |
+| 🤖 | Pôr o pijama! | `rotina/pijama.mp3` |  |
+| 🤖 | Ouvir uma história! | `rotina/historia.mp3` |  |
+| 🤖 | Dormir! | `rotina/dormir.mp3` |  |
 
 ## Coleção e calendário (5/5)
 
@@ -717,7 +717,7 @@ com licença clara e registrada.
 | 🤖 | Surpreso! | `palavras/surpreso.mp3` |  |
 | 🤖 | Morango! | `palavras/morango.mp3` |  |
 
-## Enunciados — nomes (205/399)
+## Enunciados — nomes (206/399)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -926,7 +926,7 @@ com licença clara e registrada.
 | 🤖 | Ache a meia igual. | `atividades/no-roupas-meia-igual.mp3` | no-roupas-meia-igual |
 | 🤖 | Cadê a meia? | `atividades/no-roupas-meia-cade.mp3` | no-roupas-meia-cade |
 | 🤖 | Fale comigo: meia! | `atividades/no-roupas-meia-fale.mp3` | no-roupas-meia-fale |
-| ⏳ | Ache a palavra meia. | `atividades/no-roupas-meia-palavra.mp3` | no-roupas-meia-palavra |
+| 🤖 | Ache a palavra meia. | `atividades/no-roupas-meia-palavra.mp3` | no-roupas-meia-palavra |
 | ⏳ | Ache o boné igual. | `atividades/no-roupas-bone-igual.mp3` | no-roupas-bone-igual |
 | ⏳ | Toque no boné. | `atividades/no-roupas-bone-cade.mp3` | no-roupas-bone-cade |
 | ⏳ | Fale comigo: boné! | `atividades/no-roupas-bone-fale.mp3` | no-roupas-bone-fale |
@@ -1572,18 +1572,18 @@ com licença clara e registrada.
 | 🤖 | Arrume o quarto! | `atividades/dd-arrumar-001.mp3` | dd-arrumar-001 |
 | 🤖 | Cozinha ou banheiro? | `atividades/dd-arrumar-002.mp3` | dd-arrumar-002 |
 
-## Palavras (sequências) (0/8)
+## Palavras (sequências) (8/8)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | acordar | `palavras/acordar.mp3` |  |
-| ⏳ | escovar | `palavras/escovar.mp3` |  |
-| ⏳ | café | `palavras/cafe.mp3` |  |
-| ⏳ | vestir | `palavras/vestir.mp3` |  |
-| ⏳ | lavar as mãos | `palavras/lavar_as_maos.mp3` |  |
-| ⏳ | semente | `palavras/semente.mp3` |  |
-| ⏳ | broto | `palavras/broto.mp3` |  |
-| ⏳ | pintinho | `palavras/pintinho.mp3` |  |
+| 🤖 | acordar | `palavras/acordar.mp3` |  |
+| 🤖 | escovar | `palavras/escovar.mp3` |  |
+| 🤖 | café | `palavras/cafe.mp3` |  |
+| 🤖 | vestir | `palavras/vestir.mp3` |  |
+| 🤖 | lavar as mãos | `palavras/lavar_as_maos.mp3` |  |
+| 🤖 | semente | `palavras/semente.mp3` |  |
+| 🤖 | broto | `palavras/broto.mp3` |  |
+| 🤖 | pintinho | `palavras/pintinho.mp3` |  |
 
 ## Comemorações — dia-a-dia (0/47)
 
