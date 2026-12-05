@@ -12,9 +12,9 @@ describe('pacotes de áudio da demonstração', () => {
       1000,
     );
     expect(p.map((x) => x.nome)).toEqual([
-      'pacotes/feedback-0.bin',
-      'pacotes/feedback-1.bin',
-      'pacotes/geral-0.bin',
+      'pacotes/feedback-0.mp3',
+      'pacotes/feedback-1.mp3',
+      'pacotes/geral-0.mp3',
     ]);
     expect(p[0]!.arquivos).toEqual([
       { path: 'feedback/a.mp3', inicio: 0, tamanho: 400 },

@@ -87,7 +87,7 @@ tudo) e `--revisar` (refaz só as da lista `revisar`).
   `public/audio/manifest.json`; senão, síntese do navegador (nunca a do Google).
 - Demonstração hospedada (`npm run build:demo`): a página aceita no máximo 512
   arquivos, então `scripts/audio-pacotes.mjs` junta os MP3 em pacotes de ~1 MB
-  por pasta (`audio/pacotes/*.bin` + `audio/pacotes.json`); o app baixa o
+  por pasta (`audio/pacotes/*.mp3` + `audio/pacotes.json`); o app baixa o
   pacote na primeira fala daquela pasta e toca o pedaço certo.
 - Velocidade da voz (configuração do adulto): na velocidade normal o arquivo
   toca pelo Web Audio; devagar ou rápido, toca por `<audio>`, que muda a

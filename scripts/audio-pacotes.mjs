@@ -3,8 +3,8 @@
  * Junta os áudios da demonstração em poucos pacotes (`npm run build:demo`).
  *
  * A página hospedada aceita no máximo 512 arquivos; o app tem mais de mil
- * falas. Aqui cada pasta de `audio/` vira um ou mais pacotes `.bin` de até
- * ~1 MB (os MP3 colados um depois do outro) e `audio/pacotes.json` diz onde
+ * falas. Aqui cada pasta de `audio/` vira um ou mais pacotes `.mp3` de até
+ * ~1 MB (os MP3 colados um depois do outro, o que ainda é um MP3 válido) e `audio/pacotes.json` diz onde
  * cada fala começa e quantos bytes tem. `src/audio/voice.ts` lê o índice no
  * modo demo e toca o pedaço certo. Os MP3 soltos saem de `dist-demo/`.
  *
@@ -38,7 +38,7 @@ export function montarPacotes(arquivos, limite = LIMITE_PACOTE) {
     const pasta = a.path.split('/')[0];
     if (!atual || pasta !== pastaAtual || (atual.total > 0 && atual.total + a.size > limite)) {
       const n = saida.filter((p) => p.pasta === pasta).length;
-      atual = { pasta, nome: `pacotes/${pasta}-${n}.bin`, arquivos: [], total: 0 };
+      atual = { pasta, nome: `pacotes/${pasta}-${n}.mp3`, arquivos: [], total: 0 };
       saida.push(atual);
       pastaAtual = pasta;
     }
