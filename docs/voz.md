@@ -27,7 +27,8 @@ soar humano enquanto isso não acontece.
   uma amostra que **também é sintética** (gerada pelo próprio modelo, sem
   pessoa real). Nenhuma voz de pessoa real é imitada.
 - **Velocidade** 0,92 (um pouco mais devagar), números e "R$" escritos por
-  extenso antes de falar (`num2words`).
+  extenso antes de falar (`num2words`); a letra de "Q de queijo" é lida pelo
+  nome ("Quê de queijo"), porque sozinha a voz lia errado.
 - **Conferência automática:** cada fala é transcrita pelo Whisper
   (`faster-whisper`, modelo _medium_). Se o que foi ouvido não bate com o texto
   (semelhança < 0,9), a fala é gerada de novo (até 3 vezes) e fica a melhor.
