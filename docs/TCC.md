@@ -19,7 +19,7 @@ para escrever a monografia e para responder à banca.
 | Lugares livres (sem pontos)              | Desenhar, Cantar (6 cantigas), Falar com figuras (6 grupos), Meus amigos (24 bichos), Minha rotina (19 passos) |
 | Falas com voz gravada/sintética          | ~915 arquivos (voz natural, gerada offline, sem nuvem)                                                         |
 | Testes unitários e de componente         | 252, em 31 arquivos (Vitest)                                                                                   |
-| Testes de ponta a ponta                  | 6 cenários (Playwright, tablet)                                                                                |
+| Testes de ponta a ponta                  | 7 cenários (Playwright, tablet)                                                                                |
 | Rastreadores, anúncios, scripts externos | **0** (verificado em todo teste de ponta a ponta)                                                              |
 
 ## 2. Rastreabilidade: requisito → implementação → evidência
