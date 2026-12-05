@@ -25,7 +25,7 @@ export const ACERTO: Phrase[] = [
   p('Você é muito esperto!', 'feedback/acerto_07.mp3'),
   p('Uhuu, acertou!', 'feedback/acerto_08.mp3'),
   p('Mandou bem!', 'feedback/acerto_09.mp3'),
-  p('Estou orgulhoso de você!', 'feedback/acerto_10.mp3'),
+  p('Estou orgulhosa de você!', 'feedback/acerto_10.mp3'),
   p('Muito bem, {nome}!', 'feedback/acerto_11.mp3'),
   // Variante feminina: o app escolhe pela opção "Como a voz fala com a criança".
   p('Você é muito esperta!', 'feedback/acerto_07a.mp3'),
@@ -69,6 +69,11 @@ export const FRASES = {
   sequenciaDepois: p('E depois?', 'atividades/sequencia_depois.mp3'),
   contarAgora: p('Agora toque no número.', 'atividades/contar_agora.mp3'),
   toqueLivreFim: p('Que divertido!', 'atividades/toque_livre_fim.mp3'),
+
+  memoriaOlhe: p('Olhe bem as figuras!', 'atividades/memoria_olhe.mp3'),
+  memoriaPar: p('Achou o par!', 'atividades/memoria_par.mp3'),
+  memoriaDiferentes: p('São diferentes! Tente outra.', 'atividades/memoria_diferentes.mp3'),
+  separarQualCesta: p('Em qual cesta?', 'atividades/separar_qual_cesta.mp3'),
 } as const satisfies Record<string, Phrase>;
 
 export type PhraseKey = keyof typeof FRASES;

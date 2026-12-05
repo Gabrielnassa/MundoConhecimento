@@ -1,4 +1,4 @@
-import type { TrailId } from '@/content/schema';
+import { TRAIL_IDS, type TrailId } from '@/content/schema';
 import type { Tratamento } from '@/engine/feedback';
 import type { AttemptResult } from '@/engine/types';
 
@@ -33,6 +33,8 @@ export type ChildSettings = {
   activitiesPerSession: number; // 3–10
   maxOptions: 2 | 3 | 4;
   trailsEnabled: TrailId[];
+  /** Trilhas que o adulto já conhecia; trilha nova (lançada depois) entra ligada. */
+  trailsKnown?: TrailId[];
   /** Limite diário em minutos (null = sem limite). */
   dailyLimitMin: number | null;
   fontScale: 1 | 1.15 | 1.3;
@@ -133,7 +135,8 @@ export function defaultSettings(childId: string): ChildSettings {
     childId,
     activitiesPerSession: 5,
     maxOptions: 4,
-    trailsEnabled: ['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'],
+    trailsEnabled: [...TRAIL_IDS],
+    trailsKnown: [...TRAIL_IDS],
     dailyLimitMin: null,
     fontScale: 1,
     highContrast: false,
@@ -146,5 +149,25 @@ export function defaultSettings(childId: string): ChildSettings {
     unlockAllPhases: false,
     updatedAt: new Date().toISOString(),
     synced: 0,
+  };
+}
+
+/** Trilhas da primeira versão do app (antes de existir `trailsKnown`). */
+const TRILHAS_ORIGINAIS: TrailId[] = ['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'];
+
+/**
+ * Completa configurações salvas por versões antigas: campos novos ganham o
+ * padrão e trilhas lançadas depois entram ligadas (sem religar as que o
+ * adulto desligou).
+ */
+export function migrateSettings(childId: string, saved?: Partial<ChildSettings>): ChildSettings {
+  const s = { ...defaultSettings(childId), ...saved };
+  if (!saved) return s;
+  const known = saved.trailsKnown ?? TRILHAS_ORIGINAIS;
+  const novas = TRAIL_IDS.filter((t) => !known.includes(t) && !s.trailsEnabled.includes(t));
+  return {
+    ...s,
+    trailsEnabled: TRAIL_IDS.filter((t) => s.trailsEnabled.includes(t) || novas.includes(t)),
+    trailsKnown: [...TRAIL_IDS],
   };
 }

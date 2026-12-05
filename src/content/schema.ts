@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-export const TRAIL_IDS = ['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'] as const;
+export const TRAIL_IDS = ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia'] as const;
 export const TrailId = z.enum(TRAIL_IDS);
 export type TrailId = z.infer<typeof TrailId>;
 
@@ -19,6 +19,10 @@ export const ACTIVITY_TYPES = [
   'sequence',
   'emotion',
   'free-tap',
+  'say-word',
+  'sort',
+  'memory',
+  'body-tap',
 ] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
@@ -71,6 +75,10 @@ const base = {
   minSupportLevel: SupportLevel.optional(),
   /** Frase extra dita depois do acerto (ex.: "A de abelha!"). */
   celebrate: Texto.optional(),
+  /** Arquivo da fala de `celebrate`, quando é compartilhado (ex.: o nome da palavra). */
+  celebrateAudio: z.string().optional(),
+  /** Palavra do vocabulário que a atividade ensina (trilha "Nomes das coisas"). */
+  word: z.string().optional(),
 };
 
 const withOptions = {
@@ -144,6 +152,65 @@ const FreeTap = z.object({
   }),
 });
 
+/** Falar o nome: a criança ouve, vê a palavra em sílabas e tenta falar. Não é avaliada. */
+const SayWord = z.object({
+  type: z.literal('say-word'),
+  ...base,
+  prompt: Prompt.extend({ image: Picture }),
+  answer: z.string().optional(),
+  say: z.object({
+    word: z.string().min(1).max(30),
+    syllables: z.array(z.string().min(1)).min(1).optional(),
+    audio: z.string().optional(),
+  }),
+});
+
+const SortItem = z.object({
+  id: z.string().min(1),
+  image: Picture,
+  text: z.string().max(30),
+  group: z.string(),
+});
+/** Separar em dois grupos (classificação): um objeto por vez vai para a cesta certa. */
+const Sort = z.object({
+  type: z.literal('sort'),
+  ...base,
+  answer: z.string().optional(),
+  sort: z.object({
+    groups: z
+      .array(z.object({ id: z.string().min(1), label: z.string().min(1).max(24), image: Picture }))
+      .length(2),
+    items: z.array(SortItem).min(2).max(6),
+  }),
+});
+
+/** Jogo da memória: achar os pares (as cartas começam viradas para cima). Não é avaliado. */
+const Memory = z.object({
+  type: z.literal('memory'),
+  ...base,
+  answer: z.string().optional(),
+  memory: z.object({
+    cards: z
+      .array(z.object({ id: z.string().min(1), image: Picture, text: z.string().max(30) }))
+      .min(2)
+      .max(6),
+  }),
+});
+
+export const BODY_PARTS = {
+  rosto: ['olhos', 'nariz', 'boca', 'orelha', 'cabelo'],
+  corpo: ['cabeca', 'barriga', 'mao', 'pe', 'braco', 'perna'],
+} as const;
+export type BodyView = keyof typeof BODY_PARTS;
+
+/** Esquema corporal: tocar a parte do corpo na figura da criança. */
+const BodyTap = z.object({
+  type: z.literal('body-tap'),
+  ...base,
+  answer: z.string(),
+  body: z.object({ view: z.enum(['rosto', 'corpo']) }),
+});
+
 export const Activity = z
   .discriminatedUnion('type', [
     ChooseImage,
@@ -155,6 +222,10 @@ export const Activity = z
     DragDrop,
     Sequence,
     FreeTap,
+    SayWord,
+    Sort,
+    Memory,
+    BodyTap,
   ])
   .superRefine((a, ctx) => {
     if ('options' in a && a.options) {
@@ -169,6 +240,21 @@ export const Activity = z
       if (a.type === 'sequence' && a.answer.length !== a.options.length) {
         ctx.addIssue({ code: 'custom', message: `${a.id}: sequência deve ordenar todas as cenas` });
       }
+    }
+    if (a.type === 'sort') {
+      const grupos = new Set(a.sort.groups.map((g) => g.id));
+      for (const it of a.sort.items)
+        if (!grupos.has(it.group))
+          ctx.addIssue({ code: 'custom', message: `${a.id}: item "${it.id}" num grupo que não existe` });
+    }
+    if (a.type === 'memory' && new Set(a.memory.cards.map((c) => c.id)).size !== a.memory.cards.length) {
+      ctx.addIssue({ code: 'custom', message: `${a.id}: cartas repetidas no jogo da memória` });
+    }
+    if (a.type === 'body-tap' && !(BODY_PARTS[a.body.view] as readonly string[]).includes(a.answer)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: `${a.id}: "${a.answer}" não é parte da figura ${a.body.view}`,
+      });
     }
     if (a.type === 'count-tap') {
       const restantes = a.count.quantity - (a.count.removed ?? 0);
@@ -210,10 +296,10 @@ export const Trail = z.object({
   /** Frase falada quando a criança toca no lugar. */
   speak: Texto,
   mascot: z.enum(['leo', 'tuca', 'lila', 'pingo', 'nina']),
-  color: z.enum(['verde', 'lilas', 'pessego', 'azul']),
+  color: z.enum(['verde', 'lilas', 'pessego', 'azul', 'rosa']),
   icon: Picture,
   phases: z.array(Phase).min(1),
 });
 export type Trail = z.infer<typeof Trail>;
 
-export const TrailsFile = z.array(Trail).length(4);
+export const TrailsFile = z.array(Trail).length(TRAIL_IDS.length);

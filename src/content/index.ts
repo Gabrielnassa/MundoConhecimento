@@ -7,10 +7,16 @@ import diaADia from './atividades/dia-a-dia.json';
 import letras from './atividades/letras.json';
 import numeros from './atividades/numeros.json';
 import primeirosPassos from './atividades/primeiros-passos.json';
+import { gerarNomes } from './nomes';
 import trilhas from './trilhas.json';
+import vocabulario from './vocabulario.json';
 import { Activity, TrailsFile, type Phase, type Trail, type TrailId } from './schema';
 
+/** Trilha "Nomes das coisas": montada do banco de palavras (fases vazias em trilhas.json). */
+const nomes = gerarNomes(vocabulario);
+
 export const RAW_ACTIVITY_FILES: Record<TrailId, unknown[]> = {
+  nomes: nomes.atividades,
   'primeiros-passos': primeirosPassos,
   letras,
   numeros,
@@ -29,7 +35,9 @@ function loadActivities(): Activity[] {
   return out;
 }
 
-export const TRAILS: Trail[] = TrailsFile.parse(trilhas);
+export const TRAILS: Trail[] = TrailsFile.parse(
+  trilhas.map((t) => (t.id === 'nomes' ? { ...t, phases: nomes.fases } : t)),
+);
 export const ACTIVITIES: Activity[] = loadActivities();
 
 const byId = new Map(ACTIVITIES.map((a) => [a.id, a]));

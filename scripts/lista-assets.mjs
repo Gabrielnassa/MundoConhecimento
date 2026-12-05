@@ -3,63 +3,16 @@
  * Gera ASSETS-PENDENTES.md: tudo o que ainda precisa ser gravado ou desenhado,
  * lido direto do catálogo de frases e do conteúdo (JSON). Rode: npm run assets:lista
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { ROOT, activities, audioStatus, listarFalas, trails } from './falas.mjs';
 
-const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const read = (p) => JSON.parse(readFileSync(ROOT + p, 'utf8'));
-
-const phrases = await import(ROOT + 'src/audio/phrases.ts');
-const rec = await import(ROOT + 'src/audio/recordings.ts');
-
-const manifestPath = ROOT + 'public/audio/manifest.json';
-const recorded = new Set(existsSync(manifestPath) ? read('public/audio/manifest.json') : []);
-const trails = read('src/content/trilhas.json');
-const TRAIL_ORDER = trails.map((t) => t.id);
-const activities = TRAIL_ORDER.flatMap((t) => read(`src/content/atividades/${t}.json`));
-
-const rows = [];
-const seen = new Set();
-const add = (group, text, file, note = '') => {
-  if (seen.has(file)) return;
-  seen.add(file);
-  rows.push({ group, text, file, note, done: recorded.has(file) });
-};
-const semNome = (t) => phrases.fillName(t);
-
-for (const p of phrases.ACERTO)
-  add('Frases de acerto', semNome(p.text), p.file, p.text.includes('{nome}') ? 'gravar SEM o nome' : '');
-for (const p of phrases.ERRO_1) add('Frases de acolhimento (1º erro)', p.text, p.file);
-for (const p of Object.values(phrases.FRASES))
-  add('Frases do app', semNome(p.text), p.file, p.text.includes('{nome}') ? 'gravar SEM o nome' : '');
-for (const p of Object.values(phrases.CONQUISTAS)) add('Conquistas', p.text, p.file);
-for (const p of Object.values(phrases.COLECAO)) add('Coleção e calendário', p.text, p.file);
-for (let n = 0; n <= 20; n++) {
-  const p = phrases.numeroFalado(n);
-  add('Números falados (contagem)', p.text, p.file);
-}
-for (const t of trails) {
-  const s = rec.trailSpeech(t);
-  add('Nomes dos lugares', s.text, s.file);
-  for (const ph of t.phases) {
-    const f = rec.phaseSpeech(t.id, ph);
-    add('Nomes das fases', f.text, f.file);
-    const st = rec.stickerSpeech(ph.sticker);
-    add('Nomes das figurinhas', st.text, st.file);
-  }
-}
-for (const a of activities) {
-  add(`Enunciados — ${a.trail}`, a.prompt.text, a.prompt.audio ?? `atividades/${a.id}.mp3`, a.id);
-  if (a.celebrate) {
-    const c = rec.celebrateSpeech(a);
-    add(`Comemorações — ${a.trail}`, c.text, c.file, a.id);
-  }
-  if (a.type === 'sequence')
-    for (const o of a.options) {
-      const w = rec.wordSpeech(o.speak ?? o.text ?? o.id);
-      add('Palavras (sequências)', w.text, w.file);
-    }
-}
+const { recorded, synthetic } = audioStatus();
+// ✅ gravado por pessoa · 🤖 voz sintética provisória · ⏳ falta (usa a voz do aparelho)
+const rows = listarFalas().map((r) => ({
+  ...r,
+  done: recorded.has(r.file),
+  synthetic: recorded.has(r.file) && synthetic.has(r.file),
+}));
 
 // Ilustrações: emojis usados como imagem provisória.
 const emojis = new Map();
@@ -87,6 +40,8 @@ for (const t of trails)
 
 const total = rows.length;
 const done = rows.filter((r) => r.done).length;
+const sint = rows.filter((r) => r.synthetic).length;
+const human = done - sint;
 const groups = [...new Set(rows.map((r) => r.group))];
 const esc = (s) => String(s).replaceAll('|', '\\|');
 
@@ -103,7 +58,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios gravados | **${done} de ${total}** (o resto usa a voz do navegador, pt-BR) |
+| Áudios | **${done} de ${total}** com arquivo: ${human} gravados por pessoa, ${sint} com voz sintética provisória (\`docs/voz.md\`). O resto usa a voz do aparelho. |
 | Ilustrações | ${emojis.size} emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, \`src/audio/sfx.ts\`) — nenhum arquivo necessário |
@@ -122,6 +77,9 @@ com licença clara e registrada.
 - Frases com \`{nome}\`: grave **sem** o nome ("Muito bem!"). O nome só é dito
   pela voz do navegador.
 - Variantes "esperto"/"esperta": grave as duas.
+- 🤖 = voz sintética provisória (gerada por \`npm run voz:gerar\`). Para trocar
+  por voz humana, grave no mesmo caminho e tire o arquivo de
+  \`public/audio/sinteticos.json\`.
 
 `;
 
@@ -130,7 +88,7 @@ for (const g of groups) {
   const ok = list.filter((r) => r.done).length;
   md += `## ${g} (${ok}/${list.length})\n\n| | Texto | Arquivo | Obs. |\n|---|---|---|---|\n`;
   for (const r of list)
-    md += `| ${r.done ? '✅' : '⏳'} | ${esc(r.text)} | \`${r.file}\` | ${esc(r.note)} |\n`;
+    md += `| ${r.synthetic ? '🤖' : r.done ? '✅' : '⏳'} | ${esc(r.text)} | \`${r.file}\` | ${esc(r.note)} |\n`;
   md += '\n';
 }
 

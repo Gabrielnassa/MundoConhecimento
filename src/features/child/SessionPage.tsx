@@ -125,8 +125,8 @@ export function SessionPage() {
       }
       const phrase =
         outcome.result === 'demonstrated' ? FRASES.aprendeu : nextSuccessPhrase(child.tratamento);
-      const { celebrate } = planned.activity;
-      const extra = celebrate ? celebrateSpeech({ id: planned.activity.id, celebrate }) : null;
+      const { id, celebrate, celebrateAudio } = planned.activity;
+      const extra = celebrate ? celebrateSpeech({ id, celebrate, celebrateAudio }) : null;
       const speech = voice.sequence(extra ? [phrase, extra] : [phrase]);
       const saved = recordAttempt({
         session: s.session,

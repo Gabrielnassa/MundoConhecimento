@@ -1,4 +1,4 @@
-import type { Activity, ActivityOption, SupportLevel } from '@/content/schema';
+import type { Activity, ActivityOption, ActivityType, SupportLevel } from '@/content/schema';
 
 /**
  * Resultado de uma atividade (sempre termina em acerto — aprendizagem sem erro):
@@ -33,3 +33,14 @@ export type PlannedActivity = {
 };
 
 export type { SupportLevel };
+
+/**
+ * Tipos que não medem acerto: "Fale comigo" (o app não ouve a criança; o adulto
+ * e a criança conferem juntos) e o jogo da memória (sempre termina em festa).
+ * São gravados como tentativa, mas não mudam o nível nem os percentuais.
+ */
+const NAO_AVALIADOS: ReadonlySet<string> = new Set<ActivityType>(['say-word', 'memory']);
+
+export function isScored(type: string | undefined): boolean {
+  return !type || !NAO_AVALIADOS.has(type);
+}

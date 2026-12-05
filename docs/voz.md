@@ -1,0 +1,89 @@
+# Voz do app
+
+A criança ouve **uma única voz feminina**, calorosa e um pouco mais lenta que o
+normal, em todo o app. Ela vem de arquivos MP3 em `public/audio/`, tocados sem
+internet. A voz do aparelho (síntese do navegador) só é usada para o que ainda
+não tem arquivo, e a do Google é a **última** opção.
+
+## De onde vêm os arquivos
+
+| Situação                    | Como fica                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 🤖 Voz sintética provisória | Gerada no computador da equipe com `npm run voz:gerar` (listada em `public/audio/sinteticos.json`)    |
+| ✅ Gravação humana          | Gravada pela equipe/escola no mesmo caminho (ver `ASSETS-PENDENTES.md`)                               |
+| ⏳ Sem arquivo              | Voz do aparelho: prefere vozes naturais/neurais (ex.: Francisca, Thalita, Luciana); Google por último |
+
+A gravação humana é o ideal para a pesquisa (uma pessoa de verdade, com a
+entonação de quem trabalha com crianças). A voz sintética existe para o app já
+soar humano enquanto isso não acontece.
+
+## Voz sintética: como é feita
+
+- **Modelo:** [OmniVoice BR-PT v1.5](https://huggingface.co/edwixx/omnivoice-brpt-v15)
+  (ajuste em português do Brasil do OmniVoice), licença **Apache-2.0**, uso
+  comercial e acadêmico permitido. Roda no computador (CPU), offline depois de
+  baixar o modelo: **nenhum texto vai para serviço de terceiros**.
+- **Uma voz só:** todas as falas copiam o timbre de `scripts/voz/referencia.wav`,
+  uma amostra que **também é sintética** (gerada pelo próprio modelo, sem
+  pessoa real). Nenhuma voz de pessoa real é imitada.
+- **Velocidade** 0,92 (um pouco mais devagar), números e "R$" escritos por
+  extenso antes de falar (`num2words`).
+- **Conferência automática:** cada fala é transcrita pelo Whisper
+  (`faster-whisper`, modelo _medium_). Se o que foi ouvido não bate com o texto
+  (semelhança < 0,9), a fala é gerada de novo (até 3 vezes) e fica a melhor.
+  O que continuar diferente vai para `revisar` em `sinteticos.json`: **ouça
+  esses arquivos** antes de usar com crianças.
+- **Formato:** MP3 mono, 24 kHz, 48 kbps, volume normalizado (−16 LUFS).
+
+Por que este modelo: foram comparados Kokoro (voz pf_dora: monótona, tom grave),
+o modo "desenhar a voz" do próprio OmniVoice (timbre mudava a cada frase e
+algumas saíam mudas) e o modo de cópia de uma amostra fixa, que deu falas
+claras e expressivas, todas entendidas pelo Whisper no teste.
+
+## Gerar (ou completar) a voz
+
+Precisa de Python 3.10+, `ffmpeg` e uns 8 GB livres (bibliotecas e modelos). Leva cerca de
+15 s por fala num computador sem placa de vídeo; o script pula o que já
+existe, então pode parar e continuar depois.
+
+```bash
+python3 -m venv .venv-voz
+```
+
+```bash
+.venv-voz/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+
+```bash
+.venv-voz/bin/pip install -r scripts/voz/requirements.txt
+```
+
+```bash
+npm run voz:gerar
+```
+
+```bash
+npm run audio:manifest && npm run assets:lista
+```
+
+Opções do gerador (`.venv-voz/bin/python -I scripts/voz/gerar_voz.py .voz-falas.json …`):
+`--limite N` (só N falas), `--so feedback/` (só um grupo), `--forcar` (refaz
+tudo) e `--revisar` (refaz só as da lista `revisar`).
+
+## Trocar por voz humana
+
+1. Grave no caminho da coluna _Arquivo_ de `ASSETS-PENDENTES.md` (mesmo nome
+   de arquivo).
+2. Tire o caminho de `arquivos` (e de `revisar`) em
+   `public/audio/sinteticos.json`.
+3. `npm run audio:manifest && npm run assets:lista`.
+
+## No app
+
+- `src/audio/voice.ts`: toca o arquivo se ele estiver em
+  `public/audio/manifest.json`; senão, síntese do navegador.
+- Velocidade da voz (configuração do adulto): na velocidade normal o arquivo
+  toca pelo Web Audio; devagar ou rápido, toca por `<audio>`, que muda a
+  velocidade **sem deixar a voz grossa ou fina**.
+- Palavras do vocabulário têm um arquivo cada (`palavras/<palavra>.mp3`),
+  usado na comemoração, no "Fale comigo", no jogo da memória e no "separar".

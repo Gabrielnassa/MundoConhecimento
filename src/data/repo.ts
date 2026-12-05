@@ -7,6 +7,7 @@ import { uid } from '@/lib/random';
 import { getDB } from './db';
 import {
   defaultSettings,
+  migrateSettings,
   type Attempt,
   type Child,
   type ChildSettings,
@@ -112,8 +113,7 @@ export const repo = {
 
   // ---------- Configurações ----------
   async getSettings(childId: string): Promise<ChildSettings> {
-    const s = await (await getDB()).get('settings', childId);
-    return { ...defaultSettings(childId), ...s };
+    return migrateSettings(childId, await (await getDB()).get('settings', childId));
   },
 
   async saveSettings(settings: ChildSettings): Promise<ChildSettings> {

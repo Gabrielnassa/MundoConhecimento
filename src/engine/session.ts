@@ -6,6 +6,9 @@
  *   as opções em outra ordem (nunca a mesma duas vezes seguidas).
  * - Revisão espaçada leve: em sessões de 4+ atividades, 1 vaga pode ir para
  *   uma habilidade da mesma trilha com acertos com ajuda recentes.
+ * - Fases de vocabulário (atividades com `word`): poucas palavras por sessão,
+ *   cada uma na ordem do See and Learn (parear → apontar → falar → ler),
+ *   e o resto com uma brincadeira do tema (memória, separar, perguntas).
  */
 import type { Activity, Phase, SupportLevel } from '@/content/schema';
 import { shuffle, type Rng } from '@/lib/random';
@@ -58,6 +61,60 @@ function weightedPick<T>(items: { item: T; weight: number }[], rng: Rng): T | un
   return items[items.length - 1]?.item;
 }
 
+/** Passos de cada palavra, por nível (sufixo do id gerado por scripts/gerar-nomes.mjs). */
+export const PASSOS_PALAVRA: Record<SupportLevel, string[]> = {
+  1: ['igual', 'cade', 'fale'],
+  2: ['cade', 'fale'],
+  3: ['cade', 'fale', 'palavra'],
+  4: ['cade', 'palavra', 'fale'],
+};
+
+/** Jogos do tema (os da escola: memória e separar), que fecham a sessão de vocabulário. */
+const JOGOS = new Set<string>(['memory', 'sort']);
+
+const passoDe = (a: Activity) => a.id.slice(a.id.lastIndexOf('-') + 1);
+
+/** Sessão de vocabulário: poucas palavras em foco, cada uma pelos seus passos. */
+function vocabularySession(phaseActs: Activity[], level: SupportLevel, count: number, rng: Rng): Activity[] {
+  const words = shuffle([...new Set(phaseActs.flatMap((a) => (a.word ? [a.word] : [])))], rng);
+  const steps = PASSOS_PALAVRA[level];
+  const k = Math.max(1, Math.min(3, Math.floor((count - 1) / steps.length)));
+  const focus = words.slice(0, k);
+  const out: Activity[] = [];
+  for (const step of steps)
+    for (const w of focus) {
+      const a = phaseActs.find((x) => x.word === w && passoDe(x) === step);
+      if (a && suitable(a, level)) out.push(a);
+    }
+  // Brincadeiras do tema: um jogo (memória ou separar) sempre que couber,
+  // alternado com perguntas; o jogo fica por último, como fechamento.
+  const tema = phaseActs.filter((a) => !a.word && suitable(a, level));
+  const jogos = shuffle(
+    tema.filter((a) => JOGOS.has(a.type)),
+    rng,
+  );
+  const outras = shuffle(
+    tema.filter((a) => !JOGOS.has(a.type)),
+    rng,
+  );
+  const extras: Activity[] = [];
+  for (let i = 0; i < Math.max(jogos.length, outras.length); i++) {
+    if (jogos[i]) extras.push(jogos[i]!);
+    if (outras[i]) extras.push(outras[i]!);
+  }
+  const fill = extras.length
+    ? extras
+    : shuffle(
+        phaseActs.filter((a) => suitable(a, level)),
+        rng,
+      );
+  const vagas = count - out.length;
+  const escolhidas: Activity[] = [];
+  for (let i = 0; escolhidas.length < vagas && fill.length; i++) escolhidas.push(fill[i % fill.length]!);
+  out.push(...escolhidas.reverse());
+  return out.slice(0, count);
+}
+
 export function buildSession({
   phase,
   trailActivities,
@@ -90,6 +147,10 @@ export function buildSession({
 
   const mainCount = reviewAct ? n - 1 : n;
   const chosen: Activity[] = [];
+  if (phaseActs.some((a) => a.word)) {
+    const level = levelOf(progress, phase.skills[0] ?? '', maxLevel);
+    chosen.push(...vocabularySession(phaseActs, level, mainCount, rng));
+  }
   let bag: Activity[] = [];
   while (chosen.length < mainCount) {
     if (!bag.length) bag = shuffle(pool, rng);

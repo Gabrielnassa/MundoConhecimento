@@ -66,3 +66,12 @@ export function expectedSequence(activity: Activity, options: ActivityOption[]):
   const ids = new Set(options.map((o) => o.id));
   return answerIds(activity).filter((a) => ids.has(a));
 }
+
+/** Separar em grupos: quantos objetos por nível (pares, para os dois grupos aparecerem igual). */
+export const SORT_ITEMS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 4, 4: 6 };
+
+/** Jogo da memória: quantos pares por nível. */
+export const MEMORY_PAIRS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 4 };
+
+/** Esquema corporal: quantas partes ficam "tocáveis" (marcadas) por nível; 0 = todas, sem marca. */
+export const BODY_TARGETS_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 0 };

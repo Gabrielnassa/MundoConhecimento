@@ -42,10 +42,15 @@ export function WorldPage() {
         </div>
       </TopBar>
       <main className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-6 overflow-y-auto p-4">
-        <ul className="grid w-full max-w-4xl grid-cols-2 gap-5 sm:gap-8" aria-label="Lugares para brincar">
+        {/* Até 3 por linha, a última linha centralizada (5 lugares = 3 + 2). */}
+        <ul
+          className="flex w-full max-w-4xl flex-wrap justify-center gap-4 sm:gap-6"
+          aria-label="Lugares para brincar"
+        >
           {trails.map((t, i) => (
             <motion.li
               key={t.id}
+              className="basis-[calc(50%-0.5rem)] sm:basis-[calc(33.333%-1rem)]"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.08 * i }}
@@ -63,7 +68,7 @@ export function WorldPage() {
                   TRAIL_BG[t.color],
                 )}
               >
-                <span className="h-[clamp(5rem,17vh,10rem)] w-[clamp(5rem,17vh,10rem)]">
+                <span className="h-[clamp(4rem,11vh,7rem)] w-[clamp(4rem,11vh,7rem)] sm:h-[clamp(4.5rem,15vh,9rem)] sm:w-[clamp(4.5rem,15vh,9rem)]">
                   <MascotSvg id={t.mascot} />
                 </span>
                 <span className="text-[1.15em] leading-tight font-semibold">{t.name}</span>

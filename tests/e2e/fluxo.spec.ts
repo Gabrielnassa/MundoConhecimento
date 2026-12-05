@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ACTIVITIES, passGate, playSession, smallTargets } from './helpers';
+import { ACTIVITIES, passGate, playSession, smallTargets, solveCurrent } from './helpers';
 
 const TRACKERS =
   /facebook|fbcdn|google-analytics|googletagmanager|doubleclick|googlesyndication|hotjar|segment|mixpanel|amplitude|tiktok|clarity\.ms/i;
@@ -79,6 +79,38 @@ test.describe('Mundo do Conhecimento', () => {
     await expect(page.getByTestId('kpi-Atividades feitas')).toContainText('5');
     await expect(page.getByTestId('sessoes-recentes')).toContainText('Contar até 5');
     await expect(page.getByTestId('sessoes-recentes')).toContainText('5/5');
+  });
+
+  test('Nomes das coisas: sessão de vocabulário com alvos grandes', async ({ page }) => {
+    test.setTimeout(180_000);
+    await page.goto('/');
+    await page.getByRole('button', { name: /Sou adulto/ }).click();
+    await passGate(page);
+    await page.getByText('Sou o responsável').click();
+    await page.getByRole('button', { name: 'Aceito e quero continuar' }).click();
+    await page.fill('#apelido', 'Davi');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await page.getByRole('button', { name: /Jogar agora/ }).click();
+
+    await page.getByTestId('trilha-nomes').click();
+    await page.locator('[data-testid=fase-bichos]').click({ force: true });
+    const tipos = new Set<string>();
+    for (let i = 0; i < 12 && !(await page.getByTestId('fim-sessao').count()); i++) {
+      await page.locator('[data-activity]').waitFor();
+      expect(await smallTargets(page), 'alvos de toque < 64 px').toEqual([]);
+      await expect(page.locator('body')).not.toContainText(/errad|incorret/i);
+      tipos.add((await solveCurrent(page)).type);
+      await page.waitForFunction(
+        () =>
+          document.querySelector('[data-testid=fim-sessao]') ||
+          document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
+        null,
+        { timeout: 20_000 },
+      );
+    }
+    await expect(page.getByTestId('fim-sessao')).toBeVisible();
+    // Nível 1: parear igual → apontar → falar (See and Learn).
+    for (const t of ['match', 'choose-image', 'say-word']) expect(tipos, t).toContain(t);
   });
 
   test('sem nenhum script, fonte ou estilo de outro site', async ({ page }) => {

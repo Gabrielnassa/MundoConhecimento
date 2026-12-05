@@ -1,10 +1,12 @@
 /**
  * Serviço de voz: `voice.speak(frase | texto)`.
  *
- * 1. Se existir arquivo gravado (listado em `public/audio/manifest.json`),
- *    toca o arquivo com Howler.js.
+ * 1. Se existir arquivo de voz (listado em `public/audio/manifest.json`),
+ *    toca o arquivo com Howler.js. Os arquivos são gravados por pessoa ou
+ *    gerados offline com voz neural (`docs/voz.md`).
  * 2. Senão, usa a síntese de fala do navegador (Web Speech API, pt-BR),
- *    velocidade 0,9 e tom levemente mais agudo.
+ *    velocidade 0,9 e tom levemente mais agudo, preferindo vozes naturais
+ *    (neurais) às robóticas; a voz do Google fica por último.
  *
  * Sempre devolve uma Promise que resolve quando a fala termina (ou é
  * interrompida). Nunca rejeita: voz nunca pode travar o jogo.
@@ -51,21 +53,29 @@ function synth(): SpeechSynthesis | null {
   return typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 }
 
-const PREFERIDAS = ['google português do brasil', 'luciana', 'francisca', 'thalita', 'maria', 'vitoria'];
+/** Vozes femininas pt-BR mais naturais, na ordem de preferência. */
+const PREFERIDAS = ['francisca', 'thalita', 'luciana', 'maria', 'vitoria', 'fernanda'];
 
-function pickVoice(): SpeechSynthesisVoice | null {
-  const s = synth();
-  if (!s) return null;
-  const voices = s.getVoices();
+/** Nota da voz: natural/neural > preferida > do aparelho > Google (última opção). */
+function nota(v: SpeechSynthesisVoice): number {
+  const nome = v.name.toLowerCase();
+  let n = 0;
+  if (/natural|neural|online|premium|enhanced|aprimorad/.test(nome)) n += 4;
+  const i = PREFERIDAS.findIndex((p) => nome.includes(p));
+  if (i >= 0) n += 3 - i * 0.1;
+  if (v.localService) n += 0.5;
+  if (nome.includes('google')) n -= 10;
+  return n;
+}
+
+export function pickVoice(
+  voices: SpeechSynthesisVoice[] = synth()?.getVoices() ?? [],
+): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
   const br = voices.filter((v) => /pt[-_]BR/i.test(v.lang));
   const pool = br.length ? br : voices.filter((v) => /^pt/i.test(v.lang));
   if (!pool.length) return null;
-  for (const nome of PREFERIDAS) {
-    const v = pool.find((x) => x.name.toLowerCase().includes(nome));
-    if (v) return v;
-  }
-  return pool.find((v) => v.localService) ?? pool[0] ?? null;
+  return [...pool].sort((a, b) => nota(b) - nota(a))[0] ?? null;
 }
 
 if (synth()) {
@@ -92,11 +102,18 @@ function setSpeaking(delta: number) {
   if (before !== after) listeners.forEach((l) => l(after));
 }
 
+/**
+ * Velocidade normal: Web Audio (sem atraso). Voz mais lenta ou mais rápida:
+ * elemento <audio> (html5), que muda a velocidade SEM deixar a voz grossa ou
+ * fina — no Web Audio, mudar a velocidade muda também o tom.
+ */
 function getHowl(file: string): Howl {
-  let h = howls.get(file);
+  const html5 = audioSettings.voiceRate !== 1;
+  const key = `${file}|${html5 ? 'h' : 'w'}`;
+  let h = howls.get(key);
   if (!h) {
-    h = new Howl({ src: [asset(`audio/${file}`)], preload: true, html5: false });
-    howls.set(file, h);
+    h = new Howl({ src: [asset(`audio/${file}`)], preload: true, html5 });
+    howls.set(key, h);
   }
   return h;
 }

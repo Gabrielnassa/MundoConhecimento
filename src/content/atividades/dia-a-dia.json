@@ -275,6 +275,160 @@
     "celebrate": "Isso, o olho!"
   },
   {
+    "id": "dd-corpo-toque-nariz",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque no nariz."
+    },
+    "body": {
+      "view": "rosto"
+    },
+    "answer": "nariz",
+    "celebrate": "Nariz!"
+  },
+  {
+    "id": "dd-corpo-toque-olhos",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque nos olhos."
+    },
+    "body": {
+      "view": "rosto"
+    },
+    "answer": "olhos",
+    "celebrate": "Olhos!"
+  },
+  {
+    "id": "dd-corpo-toque-boca",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Cadê a boca?"
+    },
+    "body": {
+      "view": "rosto"
+    },
+    "answer": "boca",
+    "celebrate": "Boca!"
+  },
+  {
+    "id": "dd-corpo-toque-orelha",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque na orelha."
+    },
+    "body": {
+      "view": "rosto"
+    },
+    "answer": "orelha",
+    "celebrate": "Orelha!"
+  },
+  {
+    "id": "dd-corpo-toque-cabelo",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Cadê o cabelo?"
+    },
+    "body": {
+      "view": "rosto"
+    },
+    "answer": "cabelo",
+    "celebrate": "Cabelo!"
+  },
+  {
+    "id": "dd-corpo-toque-mao",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque na mão."
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "mao",
+    "celebrate": "Mão!"
+  },
+  {
+    "id": "dd-corpo-toque-pe",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Cadê o pé?"
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "pe",
+    "celebrate": "Pé!"
+  },
+  {
+    "id": "dd-corpo-toque-barriga",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque na barriga."
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "barriga",
+    "celebrate": "Barriga!"
+  },
+  {
+    "id": "dd-corpo-toque-cabeca",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque na cabeça."
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "cabeca",
+    "celebrate": "Cabeça!"
+  },
+  {
+    "id": "dd-corpo-toque-braco",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Cadê o braço?"
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "braco",
+    "celebrate": "Braço!"
+  },
+  {
+    "id": "dd-corpo-toque-perna",
+    "trail": "dia-a-dia",
+    "skill": "partes-corpo",
+    "type": "body-tap",
+    "prompt": {
+      "text": "Toque na perna."
+    },
+    "body": {
+      "view": "corpo"
+    },
+    "answer": "perna",
+    "celebrate": "Perna!"
+  },
+  {
     "id": "dd-higiene-001",
     "trail": "dia-a-dia",
     "skill": "higiene",

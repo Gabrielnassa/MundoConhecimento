@@ -1,6 +1,8 @@
+import { BODY_NAMES, BODY_REGIONS, BODY_VIEWBOX, larguraMinima, menorArea } from '@/activities/bodyParts';
 import { strokesFor } from '@/activities/trace/glyphs';
-import { Activity, ACTIVITY_TYPES, TRAIL_IDS } from './schema';
+import { Activity, ACTIVITY_TYPES, BODY_PARTS, TRAIL_IDS } from './schema';
 import { ACTIVITIES, RAW_ACTIVITY_FILES, TRAILS, activitiesOfTrail } from './index';
+import vocabulario from './vocabulario.json';
 
 describe('conteúdo', () => {
   it('todas as atividades dos JSON são válidas', () => {
@@ -33,7 +35,7 @@ describe('conteúdo', () => {
     for (const a of ACTIVITIES) expect(phaseSkills.has(a.skill), a.id).toBe(true);
   });
 
-  it('usa todos os 9 tipos de atividade', () => {
+  it('usa todos os tipos de atividade', () => {
     const types = new Set(ACTIVITIES.map((a) => a.type));
     for (const t of ACTIVITY_TYPES) expect(types.has(t), t).toBe(true);
   });
@@ -59,6 +61,39 @@ describe('conteúdo', () => {
     for (const a of ACTIVITIES) {
       if (a.type !== 'trace') continue;
       expect(strokesFor(a.trace.glyph).strokes.length, a.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('vocabulário: sílabas formam a palavra e ids não se repetem', () => {
+    const so = (t: string) => t.replace(/[^\p{L}]/gu, '');
+    const ids = vocabulario.temas.flatMap((t) => t.palavras.map((w) => w.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const t of vocabulario.temas)
+      for (const w of t.palavras) expect(so(w.silabas), w.id).toBe(so(w.nome));
+  });
+
+  it('esquema corporal: toda parte tem área de toque e nome, sem sobreposição', () => {
+    for (const [view, parts] of Object.entries(BODY_PARTS)) {
+      const vb = BODY_VIEWBOX[view as keyof typeof BODY_VIEWBOX];
+      const rects = parts.flatMap((p) => {
+        expect(BODY_NAMES[p], p).toBeTruthy();
+        const rs = BODY_REGIONS[p] ?? [];
+        expect(rs.length, p).toBeGreaterThan(0);
+        return rs.map((r) => ({ p, ...r }));
+      });
+      for (const r of rects) {
+        // Na largura mínima da figura, toda área tem ≥ 64 px.
+        expect(menorArea(view as 'rosto') * (larguraMinima(view as 'rosto') / vb.w)).toBeGreaterThanOrEqual(
+          64,
+        );
+        expect(larguraMinima(view as 'rosto'), 'cabe num celular de 360 px').toBeLessThanOrEqual(328);
+        expect(r.x >= 0 && r.y >= 0 && r.x + r.w <= vb.w && r.y + r.h <= vb.h, r.p).toBe(true);
+        for (const o of rects) {
+          if (o === r) continue;
+          const sobrepoe = r.x < o.x + o.w && o.x < r.x + r.w && r.y < o.y + o.h && o.y < r.y + r.h;
+          expect(sobrepoe, `${r.p} × ${o.p}`).toBe(false);
+        }
+      }
     }
   });
 });

@@ -2,7 +2,7 @@
  * Números do painel do responsável/professor (seção 9.3 do SPEC), calculados
  * a partir das sessões e tentativas. Funções puras, testadas em report.test.ts.
  */
-import type { AttemptResult } from './types';
+import { isScored, type AttemptResult } from './types';
 import type { SkillProgress } from './adaptation';
 
 export type ReportAttempt = {
@@ -11,6 +11,8 @@ export type ReportAttempt = {
   result: AttemptResult;
   createdAt: string;
   sessionId: string;
+  /** Tipos não avaliados ("Fale comigo", memória) contam como atividade, mas não no %. */
+  activityType?: string;
 };
 
 export type ReportSession = {
@@ -104,12 +106,14 @@ export function buildReport(input: {
 }) {
   const now = input.now ?? new Date();
   const weeks = minutesByWeek(input.sessions, now);
-  const last30 = input.attempts.filter((a) => now.getTime() - new Date(a.createdAt).getTime() <= 30 * DAY);
+  const scored = input.attempts.filter((a) => isScored(a.activityType));
+  const last30 = scored.filter((a) => now.getTime() - new Date(a.createdAt).getTime() <= 30 * DAY);
   const trails = [...new Set(input.attempts.map((a) => a.trail))];
   const byTrail = trails
     .map((trail) => {
-      const rs = input.attempts.filter((a) => a.trail === trail).map((a) => a.result);
-      return { trail, attempts: rs.length, unaided: unaidedPct(rs) ?? 0 };
+      const all = input.attempts.filter((a) => a.trail === trail);
+      const rs = all.filter((a) => isScored(a.activityType)).map((a) => a.result);
+      return { trail, attempts: all.length, unaided: unaidedPct(rs) ?? 0 };
     })
     .sort((a, b) => b.attempts - a.attempts);
   const skillTrail = new Map(input.attempts.map((a) => [a.skill, a.trail]));
@@ -126,7 +130,7 @@ export function buildReport(input: {
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
     .slice(0, 10)
     .map((s) => {
-      const rs = input.attempts.filter((a) => a.sessionId === s.id).map((a) => a.result);
+      const rs = scored.filter((a) => a.sessionId === s.id).map((a) => a.result);
       return { ...s, minutes: sessionMs(s, now) / 60_000, unaided: unaidedPct(rs) };
     });
   return {

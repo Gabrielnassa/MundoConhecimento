@@ -4,7 +4,7 @@
  */
 import type { Phase, SupportLevel, TrailId } from '@/content/schema';
 import { applyAttempt, closeSession, type LevelChange } from '@/engine/adaptation';
-import type { Outcome, PlannedActivity } from '@/engine/types';
+import { isScored, type Outcome, type PlannedActivity } from '@/engine/types';
 import { uid } from '@/lib/random';
 import { repo } from './repo';
 import type { Session } from './types';
@@ -56,9 +56,13 @@ export async function recordAttempt(input: {
     responseTimeMs: Math.round(outcome.responseTimeMs),
     review: planned.review,
   });
-  const prev = await repo.getProgress(session.childId, a.skill);
-  const { progress, change } = applyAttempt(prev, outcome.result, maxLevel);
-  await repo.saveProgress(progress);
+  let change: LevelChange = null;
+  if (isScored(a.type)) {
+    const prev = await repo.getProgress(session.childId, a.skill);
+    const r = applyAttempt(prev, outcome.result, maxLevel);
+    await repo.saveProgress(r.progress);
+    change = r.change;
+  }
   const updated: Session = { ...session, completedCount: session.completedCount + 1 };
   await repo.saveSession(updated);
   return { session: updated, change };
@@ -76,7 +80,8 @@ export async function finishSession(
   // Critério de domínio por habilidade (resultados desta sessão).
   const attempts = await repo.listSessionAttempts(session.id);
   const bySkill = new Map<string, Outcome['result'][]>();
-  for (const at of attempts) bySkill.set(at.skill, [...(bySkill.get(at.skill) ?? []), at.result]);
+  for (const at of attempts.filter((x) => isScored(x.activityType)))
+    bySkill.set(at.skill, [...(bySkill.get(at.skill) ?? []), at.result]);
   for (const [skill, results] of bySkill) {
     const prev = await repo.getProgress(session.childId, skill);
     await repo.saveProgress(closeSession(prev, session.id, results));

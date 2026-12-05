@@ -1,0 +1,1030 @@
+{
+  "_leia": "Banco de palavras da trilha 'Nomes das coisas'. Edite aqui e rode `npm run conteudo:nomes` para gerar src/content/atividades/nomes.json. Pedagogia em docs/pesquisa-atividades.md.",
+  "temas": [
+    {
+      "id": "bichos",
+      "fase": "Bichos",
+      "icone": "emoji:🐶",
+      "figurinha": {
+        "id": "fig-cachorro",
+        "image": "emoji:🐕",
+        "name": "Cachorrinho"
+      },
+      "grupo": {
+        "rotulo": "Bicho",
+        "pergunta": "Qual é um bicho?",
+        "distratores": ["comidas", "roupas", "casa"]
+      },
+      "separar": {
+        "com": "comidas",
+        "pergunta": "Bicho ou comida?",
+        "itens": [
+          ["gato", "pato"],
+          ["banana", "pao"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "cachorro",
+          "nome": "cachorro",
+          "art": "o",
+          "img": "emoji:🐶",
+          "silabas": "ca-chor-ro"
+        },
+        {
+          "id": "gato",
+          "nome": "gato",
+          "art": "o",
+          "img": "emoji:🐱",
+          "silabas": "ga-to"
+        },
+        {
+          "id": "peixe",
+          "nome": "peixe",
+          "art": "o",
+          "img": "emoji:🐟",
+          "silabas": "pei-xe"
+        },
+        {
+          "id": "passarinho",
+          "nome": "passarinho",
+          "art": "o",
+          "img": "emoji:🐦",
+          "silabas": "pas-sa-ri-nho"
+        },
+        {
+          "id": "vaca",
+          "nome": "vaca",
+          "art": "a",
+          "img": "emoji:🐮",
+          "silabas": "va-ca"
+        },
+        {
+          "id": "cavalo",
+          "nome": "cavalo",
+          "art": "o",
+          "img": "emoji:🐴",
+          "silabas": "ca-va-lo"
+        },
+        {
+          "id": "porco",
+          "nome": "porco",
+          "art": "o",
+          "img": "emoji:🐷",
+          "silabas": "por-co"
+        },
+        {
+          "id": "galinha",
+          "nome": "galinha",
+          "art": "a",
+          "img": "emoji:🐔",
+          "silabas": "ga-li-nha"
+        },
+        {
+          "id": "pato",
+          "nome": "pato",
+          "art": "o",
+          "img": "emoji:🦆",
+          "silabas": "pa-to"
+        },
+        {
+          "id": "macaco",
+          "nome": "macaco",
+          "art": "o",
+          "img": "emoji:🐵",
+          "silabas": "ma-ca-co"
+        },
+        {
+          "id": "sapo",
+          "nome": "sapo",
+          "art": "o",
+          "img": "emoji:🐸",
+          "silabas": "sa-po"
+        },
+        {
+          "id": "coelho",
+          "nome": "coelho",
+          "art": "o",
+          "img": "emoji:🐰",
+          "silabas": "co-e-lho"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "Quem faz au-au?",
+          "resposta": "cachorro",
+          "opcoes": ["peixe", "vaca", "gato"],
+          "comemora": "O cachorro faz au-au!"
+        },
+        {
+          "texto": "Quem faz miau?",
+          "resposta": "gato",
+          "opcoes": ["pato", "cavalo", "porco"],
+          "comemora": "O gato faz miau!"
+        },
+        {
+          "texto": "Quem faz muuu?",
+          "resposta": "vaca",
+          "opcoes": ["passarinho", "sapo", "galinha"],
+          "comemora": "A vaca faz muuu!"
+        },
+        {
+          "texto": "Quem faz quá-quá?",
+          "resposta": "pato",
+          "opcoes": ["cachorro", "macaco", "peixe"],
+          "comemora": "O pato faz quá-quá!"
+        },
+        {
+          "texto": "Quem faz piu-piu?",
+          "resposta": "passarinho",
+          "opcoes": ["porco", "cavalo", "gato"],
+          "comemora": "O passarinho faz piu-piu!"
+        },
+        {
+          "texto": "Quem mora na água?",
+          "resposta": "peixe",
+          "opcoes": ["cavalo", "galinha", "gato"],
+          "comemora": "O peixe mora na água!"
+        },
+        {
+          "texto": "Quem bota ovo?",
+          "resposta": "galinha",
+          "opcoes": ["cachorro", "vaca", "macaco"],
+          "comemora": "A galinha bota ovo!"
+        },
+        {
+          "texto": "Quem come cenoura?",
+          "resposta": "coelho",
+          "opcoes": ["peixe", "pato", "sapo"],
+          "comemora": "O coelho come cenoura!"
+        }
+      ]
+    },
+    {
+      "id": "comidas",
+      "fase": "Comidas",
+      "icone": "emoji:🍌",
+      "figurinha": {
+        "id": "fig-banana",
+        "image": "emoji:🍌",
+        "name": "Banana"
+      },
+      "grupo": {
+        "rotulo": "Comida",
+        "pergunta": "Qual é de comer?",
+        "distratores": ["roupas", "brincar", "rua"]
+      },
+      "separar": {
+        "com": "roupas",
+        "pergunta": "Comer ou vestir?",
+        "itens": [
+          ["maca", "bolo"],
+          ["meia", "bone"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "maca",
+          "nome": "maçã",
+          "art": "a",
+          "img": "emoji:🍎",
+          "silabas": "ma-çã"
+        },
+        {
+          "id": "banana",
+          "nome": "banana",
+          "art": "a",
+          "img": "emoji:🍌",
+          "silabas": "ba-na-na"
+        },
+        {
+          "id": "uva",
+          "nome": "uva",
+          "art": "a",
+          "img": "emoji:🍇",
+          "silabas": "u-va"
+        },
+        {
+          "id": "laranja",
+          "nome": "laranja",
+          "art": "a",
+          "img": "emoji:🍊",
+          "silabas": "la-ran-ja"
+        },
+        {
+          "id": "melancia",
+          "nome": "melancia",
+          "art": "a",
+          "img": "emoji:🍉",
+          "silabas": "me-lan-ci-a"
+        },
+        {
+          "id": "pao",
+          "nome": "pão",
+          "art": "o",
+          "img": "emoji:🍞",
+          "silabas": "pão"
+        },
+        {
+          "id": "leite",
+          "nome": "leite",
+          "art": "o",
+          "img": "emoji:🥛",
+          "silabas": "lei-te"
+        },
+        {
+          "id": "ovo",
+          "nome": "ovo",
+          "art": "o",
+          "img": "emoji:🥚",
+          "silabas": "o-vo"
+        },
+        {
+          "id": "bolo",
+          "nome": "bolo",
+          "art": "o",
+          "img": "emoji:🎂",
+          "silabas": "bo-lo"
+        },
+        {
+          "id": "biscoito",
+          "nome": "biscoito",
+          "art": "o",
+          "img": "emoji:🍪",
+          "silabas": "bis-coi-to"
+        },
+        {
+          "id": "queijo",
+          "nome": "queijo",
+          "art": "o",
+          "img": "emoji:🧀",
+          "silabas": "quei-jo"
+        },
+        {
+          "id": "cenoura",
+          "nome": "cenoura",
+          "art": "a",
+          "img": "emoji:🥕",
+          "silabas": "ce-nou-ra"
+        },
+        {
+          "id": "milho",
+          "nome": "milho",
+          "art": "o",
+          "img": "emoji:🌽",
+          "silabas": "mi-lho"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "O que a gente bebe?",
+          "resposta": "leite",
+          "opcoes": ["pao", "bolo", "ovo"],
+          "comemora": "A gente bebe leite!"
+        },
+        {
+          "texto": "Qual fruta é amarela?",
+          "resposta": "banana",
+          "opcoes": ["maca", "uva", "melancia"],
+          "comemora": "A banana é amarela!"
+        },
+        {
+          "texto": "Qual fruta é vermelha?",
+          "resposta": "maca",
+          "opcoes": ["banana", "uva", "laranja"],
+          "comemora": "A maçã é vermelha!"
+        },
+        {
+          "texto": "O que a galinha bota?",
+          "resposta": "ovo",
+          "opcoes": ["maca", "bolo", "uva"],
+          "comemora": "A galinha bota ovo!"
+        },
+        {
+          "texto": "O que tem na festa?",
+          "resposta": "bolo",
+          "opcoes": ["cenoura", "milho", "ovo"],
+          "comemora": "Bolo de festa!"
+        },
+        {
+          "texto": "O que o coelho come?",
+          "resposta": "cenoura",
+          "opcoes": ["bolo", "queijo", "biscoito"],
+          "comemora": "O coelho come cenoura!"
+        },
+        {
+          "texto": "O que o rato come?",
+          "resposta": "queijo",
+          "opcoes": ["uva", "leite", "pao"],
+          "comemora": "O rato come queijo!"
+        }
+      ]
+    },
+    {
+      "id": "casa",
+      "fase": "Minha casa",
+      "icone": "emoji:🏠",
+      "figurinha": {
+        "id": "fig-casinha",
+        "image": "emoji:🏡",
+        "name": "Casinha"
+      },
+      "grupo": {
+        "rotulo": "Em casa",
+        "pergunta": "Qual fica dentro de casa?",
+        "distratores": ["rua"]
+      },
+      "separar": {
+        "com": "rua",
+        "pergunta": "Em casa ou na rua?",
+        "itens": [
+          ["cama", "sofa"],
+          ["carro", "onibus"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "cama",
+          "nome": "cama",
+          "art": "a",
+          "img": "emoji:🛏️",
+          "silabas": "ca-ma"
+        },
+        {
+          "id": "cadeira",
+          "nome": "cadeira",
+          "art": "a",
+          "img": "emoji:🪑",
+          "silabas": "ca-dei-ra"
+        },
+        {
+          "id": "sofa",
+          "nome": "sofá",
+          "art": "o",
+          "img": "emoji:🛋️",
+          "silabas": "so-fá"
+        },
+        {
+          "id": "porta",
+          "nome": "porta",
+          "art": "a",
+          "img": "emoji:🚪",
+          "silabas": "por-ta"
+        },
+        {
+          "id": "televisao",
+          "nome": "televisão",
+          "art": "a",
+          "img": "emoji:📺",
+          "silabas": "te-le-vi-são"
+        },
+        {
+          "id": "chuveiro",
+          "nome": "chuveiro",
+          "art": "o",
+          "img": "emoji:🚿",
+          "silabas": "chu-vei-ro"
+        },
+        {
+          "id": "privada",
+          "nome": "privada",
+          "art": "a",
+          "img": "emoji:🚽",
+          "silabas": "pri-va-da"
+        },
+        {
+          "id": "escova",
+          "nome": "escova",
+          "art": "a",
+          "img": "emoji:🪥",
+          "silabas": "es-co-va"
+        },
+        {
+          "id": "sabonete",
+          "nome": "sabonete",
+          "art": "o",
+          "img": "emoji:🧼",
+          "silabas": "sa-bo-ne-te"
+        },
+        {
+          "id": "copo",
+          "nome": "copo",
+          "art": "o",
+          "img": "emoji:🥤",
+          "silabas": "co-po"
+        },
+        {
+          "id": "colher",
+          "nome": "colher",
+          "art": "a",
+          "img": "emoji:🥄",
+          "silabas": "co-lher"
+        },
+        {
+          "id": "chave",
+          "nome": "chave",
+          "art": "a",
+          "img": "emoji:🔑",
+          "silabas": "cha-ve"
+        },
+        {
+          "id": "relogio",
+          "nome": "relógio",
+          "art": "o",
+          "img": "emoji:⏰",
+          "silabas": "re-ló-gio"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "Onde a gente dorme?",
+          "resposta": "cama",
+          "opcoes": ["porta", "colher", "chuveiro"],
+          "comemora": "A gente dorme na cama!"
+        },
+        {
+          "texto": "Onde a gente senta?",
+          "resposta": "cadeira",
+          "opcoes": ["chuveiro", "chave", "escova"],
+          "comemora": "A gente senta na cadeira!"
+        },
+        {
+          "texto": "Onde a gente toma banho?",
+          "resposta": "chuveiro",
+          "opcoes": ["cama", "relogio", "copo"],
+          "comemora": "Banho no chuveiro!"
+        },
+        {
+          "texto": "O que abre a porta?",
+          "resposta": "chave",
+          "opcoes": ["colher", "sabonete", "relogio"],
+          "comemora": "A chave abre a porta!"
+        },
+        {
+          "texto": "Com o que escova os dentes?",
+          "resposta": "escova",
+          "opcoes": ["colher", "chave", "copo"],
+          "comemora": "Com a escova!"
+        },
+        {
+          "texto": "Com o que lava as mãos?",
+          "resposta": "sabonete",
+          "opcoes": ["copo", "relogio", "cadeira"],
+          "comemora": "Com o sabonete!"
+        },
+        {
+          "texto": "Com o que a gente toma sopa?",
+          "resposta": "colher",
+          "opcoes": ["chave", "sabonete", "escova"],
+          "comemora": "Com a colher!"
+        }
+      ]
+    },
+    {
+      "id": "roupas",
+      "fase": "Roupas",
+      "icone": "emoji:👕",
+      "figurinha": {
+        "id": "fig-tenis",
+        "image": "emoji:👟",
+        "name": "Tênis"
+      },
+      "grupo": {
+        "rotulo": "Roupa",
+        "pergunta": "Qual é de vestir?",
+        "distratores": ["comidas", "brincar", "bichos"]
+      },
+      "separar": {
+        "com": "brincar",
+        "pergunta": "Vestir ou brincar?",
+        "itens": [
+          ["camiseta", "tenis"],
+          ["bola", "ursinho"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "camiseta",
+          "nome": "camiseta",
+          "art": "a",
+          "img": "emoji:👕",
+          "silabas": "ca-mi-se-ta"
+        },
+        {
+          "id": "calca",
+          "nome": "calça",
+          "art": "a",
+          "img": "emoji:👖",
+          "silabas": "cal-ça"
+        },
+        {
+          "id": "vestido",
+          "nome": "vestido",
+          "art": "o",
+          "img": "emoji:👗",
+          "silabas": "ves-ti-do"
+        },
+        {
+          "id": "tenis",
+          "nome": "tênis",
+          "art": "o",
+          "img": "emoji:👟",
+          "silabas": "tê-nis"
+        },
+        {
+          "id": "meia",
+          "nome": "meia",
+          "art": "a",
+          "img": "emoji:🧦",
+          "silabas": "mei-a"
+        },
+        {
+          "id": "bone",
+          "nome": "boné",
+          "art": "o",
+          "img": "emoji:🧢",
+          "silabas": "bo-né"
+        },
+        {
+          "id": "casaco",
+          "nome": "casaco",
+          "art": "o",
+          "img": "emoji:🧥",
+          "silabas": "ca-sa-co"
+        },
+        {
+          "id": "chinelo",
+          "nome": "chinelo",
+          "art": "o",
+          "img": "emoji:🩴",
+          "silabas": "chi-ne-lo"
+        },
+        {
+          "id": "oculos",
+          "nome": "óculos",
+          "art": "os",
+          "img": "emoji:👓",
+          "silabas": "ó-cu-los"
+        },
+        {
+          "id": "luva",
+          "nome": "luva",
+          "art": "a",
+          "img": "emoji:🧤",
+          "silabas": "lu-va"
+        },
+        {
+          "id": "shorts",
+          "nome": "shorts",
+          "art": "o",
+          "img": "emoji:🩳",
+          "silabas": "shorts"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "O que vai no pé?",
+          "resposta": "tenis",
+          "opcoes": ["bone", "camiseta", "luva"],
+          "comemora": "O tênis vai no pé!"
+        },
+        {
+          "texto": "O que vai na cabeça?",
+          "resposta": "bone",
+          "opcoes": ["meia", "calca", "chinelo"],
+          "comemora": "O boné vai na cabeça!"
+        },
+        {
+          "texto": "O que a gente usa no frio?",
+          "resposta": "casaco",
+          "opcoes": ["chinelo", "shorts", "oculos"],
+          "comemora": "Casaco no frio!"
+        },
+        {
+          "texto": "O que vai na mão?",
+          "resposta": "luva",
+          "opcoes": ["meia", "bone", "calca"],
+          "comemora": "A luva vai na mão!"
+        },
+        {
+          "texto": "O que ajuda a enxergar?",
+          "resposta": "oculos",
+          "opcoes": ["luva", "meia", "vestido"],
+          "comemora": "Os óculos!"
+        },
+        {
+          "texto": "O que vai dentro do tênis?",
+          "resposta": "meia",
+          "opcoes": ["bone", "casaco", "oculos"],
+          "comemora": "A meia!"
+        }
+      ]
+    },
+    {
+      "id": "brincar",
+      "fase": "Brincar e estudar",
+      "icone": "emoji:🧸",
+      "figurinha": {
+        "id": "fig-ursinho",
+        "image": "emoji:🧸",
+        "name": "Ursinho"
+      },
+      "grupo": {
+        "rotulo": "Brincar",
+        "pergunta": "Qual é de brincar?",
+        "distratores": ["comidas", "roupas", "casa"]
+      },
+      "separar": {
+        "com": "bichos",
+        "pergunta": "Brinquedo ou bicho?",
+        "itens": [
+          ["balao", "tambor"],
+          ["vaca", "cavalo"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "bola",
+          "nome": "bola",
+          "art": "a",
+          "img": "emoji:⚽",
+          "silabas": "bo-la"
+        },
+        {
+          "id": "ursinho",
+          "nome": "ursinho",
+          "art": "o",
+          "img": "emoji:🧸",
+          "silabas": "ur-si-nho"
+        },
+        {
+          "id": "balao",
+          "nome": "balão",
+          "art": "o",
+          "img": "emoji:🎈",
+          "silabas": "ba-lão"
+        },
+        {
+          "id": "pipa",
+          "nome": "pipa",
+          "art": "a",
+          "img": "emoji:🪁",
+          "silabas": "pi-pa"
+        },
+        {
+          "id": "tambor",
+          "nome": "tambor",
+          "art": "o",
+          "img": "emoji:🥁",
+          "silabas": "tam-bor"
+        },
+        {
+          "id": "quebra-cabeca",
+          "nome": "quebra-cabeça",
+          "art": "o",
+          "img": "emoji:🧩",
+          "silabas": "que-bra-ca-be-ça"
+        },
+        {
+          "id": "livro",
+          "nome": "livro",
+          "art": "o",
+          "img": "emoji:📖",
+          "silabas": "li-vro"
+        },
+        {
+          "id": "lapis",
+          "nome": "lápis",
+          "art": "o",
+          "img": "emoji:✏️",
+          "silabas": "lá-pis"
+        },
+        {
+          "id": "mochila",
+          "nome": "mochila",
+          "art": "a",
+          "img": "emoji:🎒",
+          "silabas": "mo-chi-la"
+        },
+        {
+          "id": "tesoura",
+          "nome": "tesoura",
+          "art": "a",
+          "img": "emoji:✂️",
+          "silabas": "te-sou-ra"
+        },
+        {
+          "id": "giz",
+          "nome": "giz",
+          "art": "o",
+          "img": "emoji:🖍️",
+          "silabas": "giz"
+        },
+        {
+          "id": "tinta",
+          "nome": "tinta",
+          "art": "a",
+          "img": "emoji:🎨",
+          "silabas": "tin-ta"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "O que a gente chuta?",
+          "resposta": "bola",
+          "opcoes": ["livro", "tesoura", "ursinho"],
+          "comemora": "A gente chuta a bola!"
+        },
+        {
+          "texto": "Com o que a gente desenha?",
+          "resposta": "lapis",
+          "opcoes": ["bola", "tambor", "balao"],
+          "comemora": "Com o lápis!"
+        },
+        {
+          "texto": "Com o que a gente corta?",
+          "resposta": "tesoura",
+          "opcoes": ["giz", "ursinho", "pipa"],
+          "comemora": "Com a tesoura!"
+        },
+        {
+          "texto": "O que voa no céu?",
+          "resposta": "pipa",
+          "opcoes": ["livro", "mochila", "tambor"],
+          "comemora": "A pipa voa!"
+        },
+        {
+          "texto": "O que faz tum-tum?",
+          "resposta": "tambor",
+          "opcoes": ["livro", "ursinho", "giz"],
+          "comemora": "O tambor faz tum-tum!"
+        },
+        {
+          "texto": "Onde guarda o material?",
+          "resposta": "mochila",
+          "opcoes": ["bola", "balao", "pipa"],
+          "comemora": "Na mochila!"
+        },
+        {
+          "texto": "O que tem histórias?",
+          "resposta": "livro",
+          "opcoes": ["bola", "tesoura", "balao"],
+          "comemora": "O livro tem histórias!"
+        }
+      ]
+    },
+    {
+      "id": "rua",
+      "fase": "Na rua",
+      "icone": "emoji:🚌",
+      "figurinha": {
+        "id": "fig-onibus",
+        "image": "emoji:🚌",
+        "name": "Ônibus"
+      },
+      "separar": {
+        "com": "casa",
+        "pergunta": "Na rua ou em casa?",
+        "itens": [
+          ["bicicleta", "caminhao"],
+          ["cadeira", "televisao"]
+        ]
+      },
+      "palavras": [
+        {
+          "id": "carro",
+          "nome": "carro",
+          "art": "o",
+          "img": "emoji:🚗",
+          "silabas": "car-ro"
+        },
+        {
+          "id": "onibus",
+          "nome": "ônibus",
+          "art": "o",
+          "img": "emoji:🚌",
+          "silabas": "ô-ni-bus"
+        },
+        {
+          "id": "bicicleta",
+          "nome": "bicicleta",
+          "art": "a",
+          "img": "emoji:🚲",
+          "silabas": "bi-ci-cle-ta"
+        },
+        {
+          "id": "moto",
+          "nome": "moto",
+          "art": "a",
+          "img": "emoji:🏍️",
+          "silabas": "mo-to"
+        },
+        {
+          "id": "caminhao",
+          "nome": "caminhão",
+          "art": "o",
+          "img": "emoji:🚚",
+          "silabas": "ca-mi-nhão"
+        },
+        {
+          "id": "aviao",
+          "nome": "avião",
+          "art": "o",
+          "img": "emoji:✈️",
+          "silabas": "a-vi-ão"
+        },
+        {
+          "id": "barco",
+          "nome": "barco",
+          "art": "o",
+          "img": "emoji:⛵",
+          "silabas": "bar-co"
+        },
+        {
+          "id": "trem",
+          "nome": "trem",
+          "art": "o",
+          "img": "emoji:🚂",
+          "silabas": "trem"
+        },
+        {
+          "id": "ambulancia",
+          "nome": "ambulância",
+          "art": "a",
+          "img": "emoji:🚑",
+          "silabas": "am-bu-lân-ci-a"
+        },
+        {
+          "id": "arvore",
+          "nome": "árvore",
+          "art": "a",
+          "img": "emoji:🌳",
+          "silabas": "ár-vo-re"
+        },
+        {
+          "id": "flor",
+          "nome": "flor",
+          "art": "a",
+          "img": "emoji:🌸",
+          "silabas": "flor"
+        },
+        {
+          "id": "sol",
+          "nome": "sol",
+          "art": "o",
+          "img": "emoji:☀️",
+          "silabas": "sol"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "O que voa?",
+          "resposta": "aviao",
+          "opcoes": ["carro", "trem", "bicicleta"],
+          "comemora": "O avião voa!"
+        },
+        {
+          "texto": "O que anda na água?",
+          "resposta": "barco",
+          "opcoes": ["moto", "caminhao", "onibus"],
+          "comemora": "O barco anda na água!"
+        },
+        {
+          "texto": "O que tem pedal?",
+          "resposta": "bicicleta",
+          "opcoes": ["aviao", "trem", "ambulancia"],
+          "comemora": "A bicicleta tem pedal!"
+        },
+        {
+          "texto": "Quem leva para o hospital?",
+          "resposta": "ambulancia",
+          "opcoes": ["flor", "barco", "moto"],
+          "comemora": "A ambulância!"
+        },
+        {
+          "texto": "O que brilha no céu?",
+          "resposta": "sol",
+          "opcoes": ["carro", "flor", "barco"],
+          "comemora": "O sol brilha!"
+        },
+        {
+          "texto": "O que anda no trilho?",
+          "resposta": "trem",
+          "opcoes": ["barco", "bicicleta", "aviao"],
+          "comemora": "O trem anda no trilho!"
+        },
+        {
+          "texto": "Onde o passarinho mora?",
+          "resposta": "arvore",
+          "opcoes": ["onibus", "carro", "moto"],
+          "comemora": "Na árvore!"
+        }
+      ]
+    },
+    {
+      "id": "acoes",
+      "fase": "O que está fazendo?",
+      "icone": "emoji:🏃",
+      "figurinha": {
+        "id": "fig-danca",
+        "image": "emoji:💃",
+        "name": "Dança"
+      },
+      "verbos": true,
+      "palavras": [
+        {
+          "id": "correndo",
+          "nome": "correndo",
+          "img": "emoji:🏃",
+          "silabas": "cor-ren-do"
+        },
+        {
+          "id": "dormindo",
+          "nome": "dormindo",
+          "img": "emoji:😴",
+          "silabas": "dor-min-do"
+        },
+        {
+          "id": "nadando",
+          "nome": "nadando",
+          "img": "emoji:🏊",
+          "silabas": "na-dan-do"
+        },
+        {
+          "id": "dancando",
+          "nome": "dançando",
+          "img": "emoji:💃",
+          "silabas": "dan-çan-do"
+        },
+        {
+          "id": "pedalando",
+          "nome": "pedalando",
+          "img": "emoji:🚴",
+          "silabas": "pe-da-lan-do"
+        },
+        {
+          "id": "comendo",
+          "nome": "comendo",
+          "img": "emoji:😋",
+          "silabas": "co-men-do"
+        },
+        {
+          "id": "chorando",
+          "nome": "chorando",
+          "img": "emoji:😢",
+          "silabas": "cho-ran-do"
+        },
+        {
+          "id": "rindo",
+          "nome": "rindo",
+          "img": "emoji:😂",
+          "silabas": "rin-do"
+        },
+        {
+          "id": "tomando-banho",
+          "nome": "tomando banho",
+          "img": "emoji:🛀",
+          "silabas": "to-man-do ba-nho"
+        }
+      ],
+      "perguntas": [
+        {
+          "texto": "O que a gente faz na cama?",
+          "resposta": "dormindo",
+          "opcoes": ["correndo", "nadando", "dancando"],
+          "comemora": "Na cama, a gente dorme!"
+        },
+        {
+          "texto": "O que a gente faz na piscina?",
+          "resposta": "nadando",
+          "opcoes": ["dormindo", "comendo", "pedalando"],
+          "comemora": "Na piscina, a gente nada!"
+        },
+        {
+          "texto": "O que a gente faz com música?",
+          "resposta": "dancando",
+          "opcoes": ["dormindo", "chorando", "tomando-banho"],
+          "comemora": "Com música, a gente dança!"
+        },
+        {
+          "texto": "O que a gente faz na bicicleta?",
+          "resposta": "pedalando",
+          "opcoes": ["nadando", "dormindo", "comendo"],
+          "comemora": "Na bicicleta, a gente pedala!"
+        },
+        {
+          "texto": "Quem está triste?",
+          "resposta": "chorando",
+          "opcoes": ["rindo", "dancando", "correndo"],
+          "comemora": "Está chorando. Vamos dar um abraço?"
+        },
+        {
+          "texto": "Quem está feliz?",
+          "resposta": "rindo",
+          "opcoes": ["chorando", "dormindo", "comendo"],
+          "comemora": "Está rindo de alegria!"
+        }
+      ]
+    }
+  ]
+}

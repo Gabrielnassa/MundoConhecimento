@@ -29,10 +29,17 @@ export const stickerSpeech = (s: { id: string; name: string }): Spoken => ({
   file: `figurinhas/${s.id}.mp3`,
 });
 
-export const celebrateSpeech = (a: { id: string; celebrate: string }): Spoken => ({
+/** Comemoração depois do acerto. `celebrateAudio` reaproveita uma gravação (ex.: o nome da palavra). */
+export const celebrateSpeech = (a: { id: string; celebrate: string; celebrateAudio?: string }): Spoken => ({
   text: a.celebrate,
-  file: `atividades/${a.id}_comemora.mp3`,
+  file: a.celebrateAudio ?? `atividades/${a.id}_comemora.mp3`,
 });
 
-/** Palavras ditas sozinhas (ex.: cenas da sequência "acordar", "café"). */
+/** Palavras ditas sozinhas (ex.: cenas da sequência "acordar", "café", nomes do vocabulário). */
 export const wordSpeech = (text: string): Spoken => ({ text, file: `palavras/${slug(text)}.mp3` });
+
+/** Nome de uma palavra do vocabulário, dito com entusiasmo ("Bola!"). Mesmo arquivo de `wordSpeech`. */
+export const nameSpeech = (word: string): Spoken => ({
+  text: `${word.charAt(0).toUpperCase()}${word.slice(1)}!`,
+  file: `palavras/${slug(word)}.mp3`,
+});

@@ -14,6 +14,7 @@ npm run test         # Vitest (motor, adaptação, componentes, conteúdo)
 npm run e2e          # Playwright (fluxo completo + checagem de rastreadores)
 npm run audio:manifest  # atualiza public/audio/manifest.json depois de gravar áudios
 npm run assets:lista    # regenera ASSETS-PENDENTES.md (frases e áudios a gravar)
+npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (docs/voz.md; precisa de .venv-voz)
 ```
 
 ## Regras do projeto (não negociáveis)
@@ -33,11 +34,18 @@ npm run assets:lista    # regenera ASSETS-PENDENTES.md (frases e áudios a grava
 ## Arquitetura (resumo)
 
 - `src/content/*.json` + `schema.ts` (Zod): atividades e trilhas. Novas atividades = editar JSON.
+  A trilha "Nomes das coisas" é montada em `content/nomes.ts` a partir do banco `vocabulario.json`
+  (palavra/tema novo = editar o banco). Tipos: choose-image, match, word-read, count-tap, trace,
+  drag-drop, sequence, emotion, free-tap, say-word, sort, memory, body-tap.
 - `src/engine/`: lógica pura e testada (frases sem repetir, escada de erro, sessão, adaptação).
+  Sessão de vocabulário: 1–3 palavras em foco, passos por nível (`PASSOS_PALAVRA`), fecha com um jogo.
+  `say-word` e `memory` não são avaliados (`isScored`): não mudam nível nem percentuais.
 - `src/activities/`: um componente por tipo; `ActivityRenderer` escolhe pelo `type`.
   Atividades de escolha usam o hook `useChoiceFeedback` (1º erro acolhe, 2º reduz e brilha, 3º demonstra).
-- `src/audio/voice.ts`: `voice.speak(frase | texto)` → arquivo gravado (se listado em
-  `public/audio/manifest.json`) ou TTS pt-BR. Nunca rejeita.
+- `src/audio/voice.ts`: `voice.speak(frase | texto)` → arquivo de voz (se listado em
+  `public/audio/manifest.json`) ou TTS pt-BR (vozes naturais primeiro, Google por último). Nunca rejeita.
+  Arquivos 🤖 sintéticos (OmniVoice, offline) estão em `public/audio/sinteticos.json`; gravação humana
+  no mesmo caminho os substitui.
 - `src/audio/recordings.ts`: caminho da gravação de falas que vêm do conteúdo (lugares, fases,
   figurinhas, comemorações, palavras). Sem imports: `scripts/lista-assets.mjs` importa direto no Node.
   Fala nova no app = frase no catálogo (`phrases.ts`) ou função aqui, nunca string solta.
@@ -51,7 +59,8 @@ npm run assets:lista    # regenera ASSETS-PENDENTES.md (frases e áudios a grava
 ## Documentos
 
 `docs/PLANO.md` (plano, perguntas em aberto), `docs/adaptacao.md`, `docs/metricas.md`,
-`docs/privacidade.md`, `docs/supabase.md`, `ASSETS-PENDENTES.md` (gerado).
+`docs/privacidade.md`, `docs/supabase.md`, `docs/pesquisa-atividades.md` (base pedagógica e fontes),
+`docs/voz.md` (voz sintética e gravação), `ASSETS-PENDENTES.md` (gerado).
 
 - Imagens do conteúdo são strings: `emoji:🍎`, `shape:circulo:azul`, `face:feliz`, `money:nota-2`,
   `dots:3`, `text:A`, `color:azul`, `mascot:pingo`, `img:/arquivo.svg`, com `@0.5` para escala.

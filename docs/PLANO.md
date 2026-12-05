@@ -83,7 +83,7 @@ Os "dias em que eu brinquei" são derivados das sessões (datas distintas), ent�
 2. **Tablets da escola.** As crianças vão usar tablets compartilhados (vários perfis no mesmo aparelho) ou cada família no seu? Isso muda se o professor precisa do Supabase (online) já no primeiro teste.
 3. **Supabase.** Você quer que eu crie o projeto no Supabase (pela integração) ou prefere criar e me passar a URL? O app já funciona sem ele.
 4. **Letras do nome.** Posso gerar atividades com as letras do apelido da criança ("Ache a letra G de Gabi")? O apelido já fica guardado; não seria dado novo.
-5. **Quem grava a voz.** Voz feminina ou masculina? Isso define "Estou orgulhoso/orgulhosa de você!" nas gravações.
+5. **Quem grava a voz.** ~~Voz feminina ou masculina?~~ Decidido: **feminina** ("Estou orgulhosa de você!"). A voz sintética provisória já é feminina (`docs/voz.md`); a gravação humana deve seguir.
 
 ## 6. Sugestões de nome (seção 14)
 
@@ -91,7 +91,7 @@ Os "dias em que eu brinquei" são derivados das sessões (datas distintas), ent�
 2. **Passinhos** — "cada passinho conta"; reforça aprender no próprio tempo.
 3. **Trilha Amiga** — destaca o mapa com mascotes e o acolhimento.
 
-Mascotes: **Leo** (leão, guia — vem do protótipo), **Tuca** (tartaruga, Primeiros passos — "no seu tempo"), **Lila** (coruja, Letras e palavras), **Pingo** (polvo, Números — 8 braços para contar), **Nina** (gatinha, Meu dia a dia).
+Mascotes: **Leo** (leão, guia — vem do protótipo; também da trilha Nomes das coisas), **Tuca** (tartaruga, Primeiros passos — "no seu tempo"), **Lila** (coruja, Letras e palavras), **Pingo** (polvo, Números — 8 braços para contar), **Nina** (gatinha, Meu dia a dia).
 
 ## 7. Paleta (seção 14)
 
@@ -99,6 +99,7 @@ Mascotes: **Leo** (leão, guia — vem do protótipo), **Tuca** (tartaruga, Prim
 | ---------------- | ---------------------- | -------------------------------------------------------------------------------------- |
 | Fundo            | `#FFF8EC` creme quente | Menos brilho que o branco puro; menos cansaço visual.                                  |
 | Texto e bordas   | `#1F2A44` azul-marinho | Contraste ≈ 13,9:1 com o fundo (WCAG AAA). Bordas grossas ajudam quem tem baixa visão. |
+| Nomes das coisas | `#FDE3EE` / `#A3326B`  | Rosa.                                                                                  |
 | Primeiros passos | `#DDF3E4` / `#1E7A4C`  | Verde: calma, começo.                                                                  |
 | Letras           | `#E9E4FB` / `#5A44C2`  | Lilás.                                                                                 |
 | Números          | `#FFE6CC` / `#A35200`  | Pêssego.                                                                               |
@@ -115,12 +116,27 @@ Sem vermelho na interface da criança: cor nunca sinaliza erro. Cor também nunc
 - **Sequência da rotina** é feita com toques (toca na cena que vem primeiro, depois na próxima), sem arrastar.
 - **Mascote no celular**: em telas pequenas o mascote some durante a atividade, para não cobrir as opções. No tablet ele continua.
 - **Letra "Maior"**: com a maior escala de letra, a tela rola e nada fica cortado em cima (centralização segura em vez de centralização comum).
+- **"Fale comigo" sem microfone**: o app não ouve nem grava a criança (privacidade e nada de "não entendi"). Toda tentativa vale: o adulto ou a criança toca em "Eu falei!". Por isso esse tipo, e o jogo da memória, não entram nos percentuais do painel.
+- **Esquema corporal**: as áreas de toque da figura têm no mínimo 64 px; em tela muito baixa a página rola em vez de encolher a figura.
 
 ## 9. Situação
 
-Todas as 9 fases estão prontas e testadas (`npm run check` e `npm run e2e`). O que falta não é código:
+Todas as 9 fases estão prontas e testadas (`npm run check` e `npm run e2e`).
 
-- **Gravar os áudios** (hoje a voz do aparelho fala no lugar): lista e guia de gravação em `ASSETS-PENDENTES.md`. Depois de gravar, `npm run audio:manifest`.
+Depois da primeira versão (pedido do usuário: voz mais humana e exercícios
+baseados em pesquisa):
+
+- **Trilha "Nomes das coisas"** (7 temas, 82 palavras), montada do banco
+  `src/content/vocabulario.json` com a sequência do _See and Learn_. Tipos
+  novos: falar o nome, separar em grupos, jogo da memória e esquema corporal.
+  Pesquisa e fontes em `docs/pesquisa-atividades.md`.
+- **Voz sintética neural** (OmniVoice BR-PT, offline, uma voz feminina) no
+  lugar da voz do aparelho; a do Google virou a última opção (`docs/voz.md`).
+
+O que falta não é código:
+
+- **Gravar os áudios com voz humana** (hoje a voz sintética provisória ou a do aparelho fala no lugar): lista e guia de gravação em `ASSETS-PENDENTES.md`. Depois de gravar, `npm run audio:manifest`.
+- **Revisar o banco de palavras com a escola** (palavras regionais, sílabas, ordem) e ouvir os áudios marcados para revisão em `public/audio/sinteticos.json`.
 - **Ilustrações próprias** no lugar dos emojis provisórios (mesma lista).
 - **Projeto no Supabase**, se quiserem a nuvem: passo a passo em `docs/supabase.md`. Sem ele o app funciona só no aparelho.
 - **Aprovação do comitê de ética** antes de coletar dados com crianças (o termo do app não substitui o TCLE).

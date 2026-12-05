@@ -1,14 +1,25 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page } from '@playwright/test';
+import { gerarNomes, type Vocabulario } from '../../src/content/nomes.ts';
 
-type RawActivity = { id: string; type: string; answer?: string | string[]; freeTap?: { taps: number } };
+type RawActivity = {
+  id: string;
+  type: string;
+  answer?: string | string[];
+  freeTap?: { taps: number };
+  sort?: { items: { id: string; group: string }[] };
+};
 
-const dir = fileURLToPath(new URL('../../src/content/atividades/', import.meta.url));
+const content = fileURLToPath(new URL('../../src/content/', import.meta.url));
+const nomes = gerarNomes(JSON.parse(readFileSync(`${content}vocabulario.json`, 'utf8')) as Vocabulario);
 export const ACTIVITIES: Record<string, RawActivity> = Object.fromEntries(
-  ['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'].flatMap((t) =>
-    (JSON.parse(readFileSync(`${dir}${t}.json`, 'utf8')) as RawActivity[]).map((a) => [a.id, a]),
-  ),
+  [
+    ...(nomes.atividades as RawActivity[]),
+    ...['primeiros-passos', 'letras', 'numeros', 'dia-a-dia'].flatMap(
+      (t) => JSON.parse(readFileSync(`${content}atividades/${t}.json`, 'utf8')) as RawActivity[],
+    ),
+  ].map((a) => [a.id, a]),
 );
 
 /** Portão parental: segurar 3 s + conta fácil. */
@@ -35,7 +46,33 @@ export async function solveCurrent(page: Page) {
     const n = await objs.count();
     for (let k = 0; k < n; k++) await objs.nth(k).click({ force: true });
   }
-  if (act.type === 'free-tap') {
+  if (act.type === 'say-word') {
+    await page.getByTestId('eu-falei').click();
+  } else if (act.type === 'sort') {
+    const objeto = page.getByTestId('objeto-separar');
+    while (await objeto.count()) {
+      const item = await objeto.getAttribute('data-item');
+      const grupo = act.sort?.items.find((i) => i.id === item)?.group;
+      await page.locator(`[data-group="${grupo}"]`).click();
+      await page.waitForFunction(
+        (prev) => document.querySelector('[data-testid=objeto-separar]')?.getAttribute('data-item') !== prev,
+        item,
+      );
+    }
+  } else if (act.type === 'memory') {
+    // Espera as cartas virarem (depois de a criança olhar todas abertas).
+    await page.locator('[data-card]:not([data-up])').first().waitFor({ timeout: 15_000 });
+    const ids = await page
+      .locator('[data-card]')
+      .evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-card')))]);
+    for (const id of ids) {
+      const par = page.locator(`[data-card="${id}"]`);
+      await par.nth(0).click();
+      await par.nth(1).click();
+    }
+  } else if (act.type === 'body-tap') {
+    await page.locator(`[data-part="${act.answer}"]`).first().click();
+  } else if (act.type === 'free-tap') {
     const box = (await page.getByTestId('area-toque').boundingBox())!;
     for (let k = 0; k < (act.freeTap?.taps ?? 8); k++)
       await page.mouse.click(box.x + 40 + k * 30, box.y + 60);

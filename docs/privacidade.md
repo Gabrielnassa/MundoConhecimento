@@ -55,6 +55,13 @@ rastreamento.
 Não há links para fora, compras, chat, anúncios nem contato com outras
 pessoas. A criança não digita nada.
 
+O app **não usa microfone nem câmera**. No "Fale comigo" a criança fala para
+o adulto ao lado; nada é gravado nem analisado — quem toca em "Eu falei!" é
+a própria criança ou o adulto.
+
+A voz do app são arquivos de áudio que vêm junto com o app (`docs/voz.md`):
+nenhum texto é enviado a serviço de voz na internet.
+
 ## Versão do termo
 
 `src/features/adult/consentText.ts` (`CONSENT_VERSION`). Mudou o texto, mude a
