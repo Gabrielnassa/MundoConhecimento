@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **1064 de 1485** com arquivo: 0 gravados por pessoa, 1064 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **1485 de 1485** com arquivo: 0 gravados por pessoa, 1485 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -717,7 +717,7 @@ com licença clara e registrada.
 | 🤖 | Surpreso! | `palavras/surpreso.mp3` |  |
 | 🤖 | Morango! | `palavras/morango.mp3` |  |
 
-## Enunciados — nomes (206/399)
+## Enunciados — nomes (399/399)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -927,201 +927,201 @@ com licença clara e registrada.
 | 🤖 | Cadê a meia? | `atividades/no-roupas-meia-cade.mp3` | no-roupas-meia-cade |
 | 🤖 | Fale comigo: meia! | `atividades/no-roupas-meia-fale.mp3` | no-roupas-meia-fale |
 | 🤖 | Ache a palavra meia. | `atividades/no-roupas-meia-palavra.mp3` | no-roupas-meia-palavra |
-| ⏳ | Ache o boné igual. | `atividades/no-roupas-bone-igual.mp3` | no-roupas-bone-igual |
-| ⏳ | Toque no boné. | `atividades/no-roupas-bone-cade.mp3` | no-roupas-bone-cade |
-| ⏳ | Fale comigo: boné! | `atividades/no-roupas-bone-fale.mp3` | no-roupas-bone-fale |
-| ⏳ | Ache a palavra boné. | `atividades/no-roupas-bone-palavra.mp3` | no-roupas-bone-palavra |
-| ⏳ | Ache o casaco igual. | `atividades/no-roupas-casaco-igual.mp3` | no-roupas-casaco-igual |
-| ⏳ | Cadê o casaco? | `atividades/no-roupas-casaco-cade.mp3` | no-roupas-casaco-cade |
-| ⏳ | Fale comigo: casaco! | `atividades/no-roupas-casaco-fale.mp3` | no-roupas-casaco-fale |
-| ⏳ | Ache a palavra casaco. | `atividades/no-roupas-casaco-palavra.mp3` | no-roupas-casaco-palavra |
-| ⏳ | Ache o chinelo igual. | `atividades/no-roupas-chinelo-igual.mp3` | no-roupas-chinelo-igual |
-| ⏳ | Toque no chinelo. | `atividades/no-roupas-chinelo-cade.mp3` | no-roupas-chinelo-cade |
-| ⏳ | Fale comigo: chinelo! | `atividades/no-roupas-chinelo-fale.mp3` | no-roupas-chinelo-fale |
-| ⏳ | Ache a palavra chinelo. | `atividades/no-roupas-chinelo-palavra.mp3` | no-roupas-chinelo-palavra |
-| ⏳ | Ache os óculos igual. | `atividades/no-roupas-oculos-igual.mp3` | no-roupas-oculos-igual |
-| ⏳ | Cadê os óculos? | `atividades/no-roupas-oculos-cade.mp3` | no-roupas-oculos-cade |
-| ⏳ | Fale comigo: óculos! | `atividades/no-roupas-oculos-fale.mp3` | no-roupas-oculos-fale |
-| ⏳ | Ache a palavra óculos. | `atividades/no-roupas-oculos-palavra.mp3` | no-roupas-oculos-palavra |
-| ⏳ | Ache a luva igual. | `atividades/no-roupas-luva-igual.mp3` | no-roupas-luva-igual |
-| ⏳ | Toque na luva. | `atividades/no-roupas-luva-cade.mp3` | no-roupas-luva-cade |
-| ⏳ | Fale comigo: luva! | `atividades/no-roupas-luva-fale.mp3` | no-roupas-luva-fale |
-| ⏳ | Ache a palavra luva. | `atividades/no-roupas-luva-palavra.mp3` | no-roupas-luva-palavra |
-| ⏳ | Ache o shorts igual. | `atividades/no-roupas-shorts-igual.mp3` | no-roupas-shorts-igual |
-| ⏳ | Cadê o shorts? | `atividades/no-roupas-shorts-cade.mp3` | no-roupas-shorts-cade |
-| ⏳ | Fale comigo: shorts! | `atividades/no-roupas-shorts-fale.mp3` | no-roupas-shorts-fale |
-| ⏳ | Ache a palavra shorts. | `atividades/no-roupas-shorts-palavra.mp3` | no-roupas-shorts-palavra |
-| ⏳ | O que vai no pé? | `atividades/no-roupas-pergunta-1.mp3` | no-roupas-pergunta-1 |
-| ⏳ | O que vai na cabeça? | `atividades/no-roupas-pergunta-2.mp3` | no-roupas-pergunta-2 |
-| ⏳ | O que a gente usa no frio? | `atividades/no-roupas-pergunta-3.mp3` | no-roupas-pergunta-3 |
-| ⏳ | O que vai na mão? | `atividades/no-roupas-pergunta-4.mp3` | no-roupas-pergunta-4 |
-| ⏳ | O que ajuda a enxergar? | `atividades/no-roupas-pergunta-5.mp3` | no-roupas-pergunta-5 |
-| ⏳ | O que vai dentro do tênis? | `atividades/no-roupas-pergunta-6.mp3` | no-roupas-pergunta-6 |
-| ⏳ | Qual é de vestir? | `atividades/no-roupas-grupo-1.mp3` | no-roupas-grupo-1 |
-| ⏳ | Qual é de vestir? | `atividades/no-roupas-grupo-2.mp3` | no-roupas-grupo-2 |
-| ⏳ | Vestir ou brincar? | `atividades/no-roupas-separar.mp3` | no-roupas-separar |
-| ⏳ | Ache os pares! | `atividades/no-roupas-memoria.mp3` | no-roupas-memoria |
-| ⏳ | Ache a bola igual. | `atividades/no-brincar-bola-igual.mp3` | no-brincar-bola-igual |
-| ⏳ | Cadê a bola? | `atividades/no-brincar-bola-cade.mp3` | no-brincar-bola-cade |
-| ⏳ | Fale comigo: bola! | `atividades/no-brincar-bola-fale.mp3` | no-brincar-bola-fale |
-| ⏳ | Ache a palavra bola. | `atividades/no-brincar-bola-palavra.mp3` | no-brincar-bola-palavra |
-| ⏳ | Ache o ursinho igual. | `atividades/no-brincar-ursinho-igual.mp3` | no-brincar-ursinho-igual |
-| ⏳ | Toque no ursinho. | `atividades/no-brincar-ursinho-cade.mp3` | no-brincar-ursinho-cade |
-| ⏳ | Fale comigo: ursinho! | `atividades/no-brincar-ursinho-fale.mp3` | no-brincar-ursinho-fale |
-| ⏳ | Ache a palavra ursinho. | `atividades/no-brincar-ursinho-palavra.mp3` | no-brincar-ursinho-palavra |
-| ⏳ | Ache o balão igual. | `atividades/no-brincar-balao-igual.mp3` | no-brincar-balao-igual |
-| ⏳ | Cadê o balão? | `atividades/no-brincar-balao-cade.mp3` | no-brincar-balao-cade |
-| ⏳ | Fale comigo: balão! | `atividades/no-brincar-balao-fale.mp3` | no-brincar-balao-fale |
-| ⏳ | Ache a palavra balão. | `atividades/no-brincar-balao-palavra.mp3` | no-brincar-balao-palavra |
-| ⏳ | Ache a pipa igual. | `atividades/no-brincar-pipa-igual.mp3` | no-brincar-pipa-igual |
-| ⏳ | Toque na pipa. | `atividades/no-brincar-pipa-cade.mp3` | no-brincar-pipa-cade |
-| ⏳ | Fale comigo: pipa! | `atividades/no-brincar-pipa-fale.mp3` | no-brincar-pipa-fale |
-| ⏳ | Ache a palavra pipa. | `atividades/no-brincar-pipa-palavra.mp3` | no-brincar-pipa-palavra |
-| ⏳ | Ache o tambor igual. | `atividades/no-brincar-tambor-igual.mp3` | no-brincar-tambor-igual |
-| ⏳ | Cadê o tambor? | `atividades/no-brincar-tambor-cade.mp3` | no-brincar-tambor-cade |
-| ⏳ | Fale comigo: tambor! | `atividades/no-brincar-tambor-fale.mp3` | no-brincar-tambor-fale |
-| ⏳ | Ache a palavra tambor. | `atividades/no-brincar-tambor-palavra.mp3` | no-brincar-tambor-palavra |
-| ⏳ | Ache o quebra-cabeça igual. | `atividades/no-brincar-quebra-cabeca-igual.mp3` | no-brincar-quebra-cabeca-igual |
-| ⏳ | Toque no quebra-cabeça. | `atividades/no-brincar-quebra-cabeca-cade.mp3` | no-brincar-quebra-cabeca-cade |
-| ⏳ | Fale comigo: quebra-cabeça! | `atividades/no-brincar-quebra-cabeca-fale.mp3` | no-brincar-quebra-cabeca-fale |
-| ⏳ | Ache a palavra quebra-cabeça. | `atividades/no-brincar-quebra-cabeca-palavra.mp3` | no-brincar-quebra-cabeca-palavra |
-| ⏳ | Ache o livro igual. | `atividades/no-brincar-livro-igual.mp3` | no-brincar-livro-igual |
-| ⏳ | Cadê o livro? | `atividades/no-brincar-livro-cade.mp3` | no-brincar-livro-cade |
-| ⏳ | Fale comigo: livro! | `atividades/no-brincar-livro-fale.mp3` | no-brincar-livro-fale |
-| ⏳ | Ache a palavra livro. | `atividades/no-brincar-livro-palavra.mp3` | no-brincar-livro-palavra |
-| ⏳ | Ache o lápis igual. | `atividades/no-brincar-lapis-igual.mp3` | no-brincar-lapis-igual |
-| ⏳ | Toque no lápis. | `atividades/no-brincar-lapis-cade.mp3` | no-brincar-lapis-cade |
-| ⏳ | Fale comigo: lápis! | `atividades/no-brincar-lapis-fale.mp3` | no-brincar-lapis-fale |
-| ⏳ | Ache a palavra lápis. | `atividades/no-brincar-lapis-palavra.mp3` | no-brincar-lapis-palavra |
-| ⏳ | Ache a mochila igual. | `atividades/no-brincar-mochila-igual.mp3` | no-brincar-mochila-igual |
-| ⏳ | Cadê a mochila? | `atividades/no-brincar-mochila-cade.mp3` | no-brincar-mochila-cade |
-| ⏳ | Fale comigo: mochila! | `atividades/no-brincar-mochila-fale.mp3` | no-brincar-mochila-fale |
-| ⏳ | Ache a palavra mochila. | `atividades/no-brincar-mochila-palavra.mp3` | no-brincar-mochila-palavra |
-| ⏳ | Ache a tesoura igual. | `atividades/no-brincar-tesoura-igual.mp3` | no-brincar-tesoura-igual |
-| ⏳ | Toque na tesoura. | `atividades/no-brincar-tesoura-cade.mp3` | no-brincar-tesoura-cade |
-| ⏳ | Fale comigo: tesoura! | `atividades/no-brincar-tesoura-fale.mp3` | no-brincar-tesoura-fale |
-| ⏳ | Ache a palavra tesoura. | `atividades/no-brincar-tesoura-palavra.mp3` | no-brincar-tesoura-palavra |
-| ⏳ | Ache o giz igual. | `atividades/no-brincar-giz-igual.mp3` | no-brincar-giz-igual |
-| ⏳ | Cadê o giz? | `atividades/no-brincar-giz-cade.mp3` | no-brincar-giz-cade |
-| ⏳ | Fale comigo: giz! | `atividades/no-brincar-giz-fale.mp3` | no-brincar-giz-fale |
-| ⏳ | Ache a palavra giz. | `atividades/no-brincar-giz-palavra.mp3` | no-brincar-giz-palavra |
-| ⏳ | Ache a tinta igual. | `atividades/no-brincar-tinta-igual.mp3` | no-brincar-tinta-igual |
-| ⏳ | Toque na tinta. | `atividades/no-brincar-tinta-cade.mp3` | no-brincar-tinta-cade |
-| ⏳ | Fale comigo: tinta! | `atividades/no-brincar-tinta-fale.mp3` | no-brincar-tinta-fale |
-| ⏳ | Ache a palavra tinta. | `atividades/no-brincar-tinta-palavra.mp3` | no-brincar-tinta-palavra |
-| ⏳ | O que a gente chuta? | `atividades/no-brincar-pergunta-1.mp3` | no-brincar-pergunta-1 |
-| ⏳ | Com o que a gente desenha? | `atividades/no-brincar-pergunta-2.mp3` | no-brincar-pergunta-2 |
-| ⏳ | Com o que a gente corta? | `atividades/no-brincar-pergunta-3.mp3` | no-brincar-pergunta-3 |
-| ⏳ | O que voa no céu? | `atividades/no-brincar-pergunta-4.mp3` | no-brincar-pergunta-4 |
-| ⏳ | O que faz tum-tum? | `atividades/no-brincar-pergunta-5.mp3` | no-brincar-pergunta-5 |
-| ⏳ | Onde guarda o material? | `atividades/no-brincar-pergunta-6.mp3` | no-brincar-pergunta-6 |
-| ⏳ | O que tem histórias? | `atividades/no-brincar-pergunta-7.mp3` | no-brincar-pergunta-7 |
-| ⏳ | Qual é de brincar? | `atividades/no-brincar-grupo-1.mp3` | no-brincar-grupo-1 |
-| ⏳ | Qual é de brincar? | `atividades/no-brincar-grupo-2.mp3` | no-brincar-grupo-2 |
-| ⏳ | Brinquedo ou bicho? | `atividades/no-brincar-separar.mp3` | no-brincar-separar |
-| ⏳ | Ache os pares! | `atividades/no-brincar-memoria.mp3` | no-brincar-memoria |
-| ⏳ | Ache o carro igual. | `atividades/no-rua-carro-igual.mp3` | no-rua-carro-igual |
-| ⏳ | Cadê o carro? | `atividades/no-rua-carro-cade.mp3` | no-rua-carro-cade |
-| ⏳ | Fale comigo: carro! | `atividades/no-rua-carro-fale.mp3` | no-rua-carro-fale |
-| ⏳ | Ache a palavra carro. | `atividades/no-rua-carro-palavra.mp3` | no-rua-carro-palavra |
-| ⏳ | Ache o ônibus igual. | `atividades/no-rua-onibus-igual.mp3` | no-rua-onibus-igual |
-| ⏳ | Toque no ônibus. | `atividades/no-rua-onibus-cade.mp3` | no-rua-onibus-cade |
-| ⏳ | Fale comigo: ônibus! | `atividades/no-rua-onibus-fale.mp3` | no-rua-onibus-fale |
-| ⏳ | Ache a palavra ônibus. | `atividades/no-rua-onibus-palavra.mp3` | no-rua-onibus-palavra |
-| ⏳ | Ache a bicicleta igual. | `atividades/no-rua-bicicleta-igual.mp3` | no-rua-bicicleta-igual |
-| ⏳ | Cadê a bicicleta? | `atividades/no-rua-bicicleta-cade.mp3` | no-rua-bicicleta-cade |
-| ⏳ | Fale comigo: bicicleta! | `atividades/no-rua-bicicleta-fale.mp3` | no-rua-bicicleta-fale |
-| ⏳ | Ache a palavra bicicleta. | `atividades/no-rua-bicicleta-palavra.mp3` | no-rua-bicicleta-palavra |
-| ⏳ | Ache a moto igual. | `atividades/no-rua-moto-igual.mp3` | no-rua-moto-igual |
-| ⏳ | Toque na moto. | `atividades/no-rua-moto-cade.mp3` | no-rua-moto-cade |
-| ⏳ | Fale comigo: moto! | `atividades/no-rua-moto-fale.mp3` | no-rua-moto-fale |
-| ⏳ | Ache a palavra moto. | `atividades/no-rua-moto-palavra.mp3` | no-rua-moto-palavra |
-| ⏳ | Ache o caminhão igual. | `atividades/no-rua-caminhao-igual.mp3` | no-rua-caminhao-igual |
-| ⏳ | Cadê o caminhão? | `atividades/no-rua-caminhao-cade.mp3` | no-rua-caminhao-cade |
-| ⏳ | Fale comigo: caminhão! | `atividades/no-rua-caminhao-fale.mp3` | no-rua-caminhao-fale |
-| ⏳ | Ache a palavra caminhão. | `atividades/no-rua-caminhao-palavra.mp3` | no-rua-caminhao-palavra |
-| ⏳ | Ache o avião igual. | `atividades/no-rua-aviao-igual.mp3` | no-rua-aviao-igual |
-| ⏳ | Toque no avião. | `atividades/no-rua-aviao-cade.mp3` | no-rua-aviao-cade |
-| ⏳ | Fale comigo: avião! | `atividades/no-rua-aviao-fale.mp3` | no-rua-aviao-fale |
-| ⏳ | Ache a palavra avião. | `atividades/no-rua-aviao-palavra.mp3` | no-rua-aviao-palavra |
-| ⏳ | Ache o barco igual. | `atividades/no-rua-barco-igual.mp3` | no-rua-barco-igual |
-| ⏳ | Cadê o barco? | `atividades/no-rua-barco-cade.mp3` | no-rua-barco-cade |
-| ⏳ | Fale comigo: barco! | `atividades/no-rua-barco-fale.mp3` | no-rua-barco-fale |
-| ⏳ | Ache a palavra barco. | `atividades/no-rua-barco-palavra.mp3` | no-rua-barco-palavra |
-| ⏳ | Ache o trem igual. | `atividades/no-rua-trem-igual.mp3` | no-rua-trem-igual |
-| ⏳ | Toque no trem. | `atividades/no-rua-trem-cade.mp3` | no-rua-trem-cade |
-| ⏳ | Fale comigo: trem! | `atividades/no-rua-trem-fale.mp3` | no-rua-trem-fale |
-| ⏳ | Ache a palavra trem. | `atividades/no-rua-trem-palavra.mp3` | no-rua-trem-palavra |
-| ⏳ | Ache a ambulância igual. | `atividades/no-rua-ambulancia-igual.mp3` | no-rua-ambulancia-igual |
-| ⏳ | Cadê a ambulância? | `atividades/no-rua-ambulancia-cade.mp3` | no-rua-ambulancia-cade |
-| ⏳ | Fale comigo: ambulância! | `atividades/no-rua-ambulancia-fale.mp3` | no-rua-ambulancia-fale |
-| ⏳ | Ache a palavra ambulância. | `atividades/no-rua-ambulancia-palavra.mp3` | no-rua-ambulancia-palavra |
-| ⏳ | Ache a árvore igual. | `atividades/no-rua-arvore-igual.mp3` | no-rua-arvore-igual |
-| ⏳ | Toque na árvore. | `atividades/no-rua-arvore-cade.mp3` | no-rua-arvore-cade |
-| ⏳ | Fale comigo: árvore! | `atividades/no-rua-arvore-fale.mp3` | no-rua-arvore-fale |
-| ⏳ | Ache a palavra árvore. | `atividades/no-rua-arvore-palavra.mp3` | no-rua-arvore-palavra |
-| ⏳ | Ache a flor igual. | `atividades/no-rua-flor-igual.mp3` | no-rua-flor-igual |
-| ⏳ | Cadê a flor? | `atividades/no-rua-flor-cade.mp3` | no-rua-flor-cade |
-| ⏳ | Fale comigo: flor! | `atividades/no-rua-flor-fale.mp3` | no-rua-flor-fale |
-| ⏳ | Ache a palavra flor. | `atividades/no-rua-flor-palavra.mp3` | no-rua-flor-palavra |
-| ⏳ | Ache o sol igual. | `atividades/no-rua-sol-igual.mp3` | no-rua-sol-igual |
-| ⏳ | Toque no sol. | `atividades/no-rua-sol-cade.mp3` | no-rua-sol-cade |
-| ⏳ | Fale comigo: sol! | `atividades/no-rua-sol-fale.mp3` | no-rua-sol-fale |
-| ⏳ | Ache a palavra sol. | `atividades/no-rua-sol-palavra.mp3` | no-rua-sol-palavra |
-| ⏳ | O que voa? | `atividades/no-rua-pergunta-1.mp3` | no-rua-pergunta-1 |
-| ⏳ | O que anda na água? | `atividades/no-rua-pergunta-2.mp3` | no-rua-pergunta-2 |
-| ⏳ | O que tem pedal? | `atividades/no-rua-pergunta-3.mp3` | no-rua-pergunta-3 |
-| ⏳ | Quem leva para o hospital? | `atividades/no-rua-pergunta-4.mp3` | no-rua-pergunta-4 |
-| ⏳ | O que brilha no céu? | `atividades/no-rua-pergunta-5.mp3` | no-rua-pergunta-5 |
-| ⏳ | O que anda no trilho? | `atividades/no-rua-pergunta-6.mp3` | no-rua-pergunta-6 |
-| ⏳ | Onde o passarinho mora? | `atividades/no-rua-pergunta-7.mp3` | no-rua-pergunta-7 |
-| ⏳ | Na rua ou em casa? | `atividades/no-rua-separar.mp3` | no-rua-separar |
-| ⏳ | Ache os pares! | `atividades/no-rua-memoria.mp3` | no-rua-memoria |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-correndo-igual.mp3` | no-acoes-correndo-igual |
-| ⏳ | Quem está correndo? | `atividades/no-acoes-correndo-cade.mp3` | no-acoes-correndo-cade |
-| ⏳ | Fale comigo: correndo! | `atividades/no-acoes-correndo-fale.mp3` | no-acoes-correndo-fale |
-| ⏳ | Ache a palavra correndo. | `atividades/no-acoes-correndo-palavra.mp3` | no-acoes-correndo-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-dormindo-igual.mp3` | no-acoes-dormindo-igual |
-| ⏳ | Quem está dormindo? | `atividades/no-acoes-dormindo-cade.mp3` | no-acoes-dormindo-cade |
-| ⏳ | Fale comigo: dormindo! | `atividades/no-acoes-dormindo-fale.mp3` | no-acoes-dormindo-fale |
-| ⏳ | Ache a palavra dormindo. | `atividades/no-acoes-dormindo-palavra.mp3` | no-acoes-dormindo-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-nadando-igual.mp3` | no-acoes-nadando-igual |
-| ⏳ | Quem está nadando? | `atividades/no-acoes-nadando-cade.mp3` | no-acoes-nadando-cade |
-| ⏳ | Fale comigo: nadando! | `atividades/no-acoes-nadando-fale.mp3` | no-acoes-nadando-fale |
-| ⏳ | Ache a palavra nadando. | `atividades/no-acoes-nadando-palavra.mp3` | no-acoes-nadando-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-dancando-igual.mp3` | no-acoes-dancando-igual |
-| ⏳ | Quem está dançando? | `atividades/no-acoes-dancando-cade.mp3` | no-acoes-dancando-cade |
-| ⏳ | Fale comigo: dançando! | `atividades/no-acoes-dancando-fale.mp3` | no-acoes-dancando-fale |
-| ⏳ | Ache a palavra dançando. | `atividades/no-acoes-dancando-palavra.mp3` | no-acoes-dancando-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-pedalando-igual.mp3` | no-acoes-pedalando-igual |
-| ⏳ | Quem está pedalando? | `atividades/no-acoes-pedalando-cade.mp3` | no-acoes-pedalando-cade |
-| ⏳ | Fale comigo: pedalando! | `atividades/no-acoes-pedalando-fale.mp3` | no-acoes-pedalando-fale |
-| ⏳ | Ache a palavra pedalando. | `atividades/no-acoes-pedalando-palavra.mp3` | no-acoes-pedalando-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-comendo-igual.mp3` | no-acoes-comendo-igual |
-| ⏳ | Quem está comendo? | `atividades/no-acoes-comendo-cade.mp3` | no-acoes-comendo-cade |
-| ⏳ | Fale comigo: comendo! | `atividades/no-acoes-comendo-fale.mp3` | no-acoes-comendo-fale |
-| ⏳ | Ache a palavra comendo. | `atividades/no-acoes-comendo-palavra.mp3` | no-acoes-comendo-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-chorando-igual.mp3` | no-acoes-chorando-igual |
-| ⏳ | Quem está chorando? | `atividades/no-acoes-chorando-cade.mp3` | no-acoes-chorando-cade |
-| ⏳ | Fale comigo: chorando! | `atividades/no-acoes-chorando-fale.mp3` | no-acoes-chorando-fale |
-| ⏳ | Ache a palavra chorando. | `atividades/no-acoes-chorando-palavra.mp3` | no-acoes-chorando-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-rindo-igual.mp3` | no-acoes-rindo-igual |
-| ⏳ | Quem está rindo? | `atividades/no-acoes-rindo-cade.mp3` | no-acoes-rindo-cade |
-| ⏳ | Fale comigo: rindo! | `atividades/no-acoes-rindo-fale.mp3` | no-acoes-rindo-fale |
-| ⏳ | Ache a palavra rindo. | `atividades/no-acoes-rindo-palavra.mp3` | no-acoes-rindo-palavra |
-| ⏳ | Ache a figura igual. | `atividades/no-acoes-tomando-banho-igual.mp3` | no-acoes-tomando-banho-igual |
-| ⏳ | Quem está tomando banho? | `atividades/no-acoes-tomando-banho-cade.mp3` | no-acoes-tomando-banho-cade |
-| ⏳ | Fale comigo: tomando banho! | `atividades/no-acoes-tomando-banho-fale.mp3` | no-acoes-tomando-banho-fale |
-| ⏳ | Ache a palavra tomando banho. | `atividades/no-acoes-tomando-banho-palavra.mp3` | no-acoes-tomando-banho-palavra |
-| ⏳ | O que a gente faz na cama? | `atividades/no-acoes-pergunta-1.mp3` | no-acoes-pergunta-1 |
-| ⏳ | O que a gente faz na piscina? | `atividades/no-acoes-pergunta-2.mp3` | no-acoes-pergunta-2 |
-| ⏳ | O que a gente faz com música? | `atividades/no-acoes-pergunta-3.mp3` | no-acoes-pergunta-3 |
-| ⏳ | O que a gente faz na bicicleta? | `atividades/no-acoes-pergunta-4.mp3` | no-acoes-pergunta-4 |
-| ⏳ | Quem está triste? | `atividades/no-acoes-pergunta-5.mp3` | no-acoes-pergunta-5 |
-| ⏳ | Quem está feliz? | `atividades/no-acoes-pergunta-6.mp3` | no-acoes-pergunta-6 |
-| ⏳ | Ache os pares! | `atividades/no-acoes-memoria.mp3` | no-acoes-memoria |
+| 🤖 | Ache o boné igual. | `atividades/no-roupas-bone-igual.mp3` | no-roupas-bone-igual |
+| 🤖 | Toque no boné. | `atividades/no-roupas-bone-cade.mp3` | no-roupas-bone-cade |
+| 🤖 | Fale comigo: boné! | `atividades/no-roupas-bone-fale.mp3` | no-roupas-bone-fale |
+| 🤖 | Ache a palavra boné. | `atividades/no-roupas-bone-palavra.mp3` | no-roupas-bone-palavra |
+| 🤖 | Ache o casaco igual. | `atividades/no-roupas-casaco-igual.mp3` | no-roupas-casaco-igual |
+| 🤖 | Cadê o casaco? | `atividades/no-roupas-casaco-cade.mp3` | no-roupas-casaco-cade |
+| 🤖 | Fale comigo: casaco! | `atividades/no-roupas-casaco-fale.mp3` | no-roupas-casaco-fale |
+| 🤖 | Ache a palavra casaco. | `atividades/no-roupas-casaco-palavra.mp3` | no-roupas-casaco-palavra |
+| 🤖 | Ache o chinelo igual. | `atividades/no-roupas-chinelo-igual.mp3` | no-roupas-chinelo-igual |
+| 🤖 | Toque no chinelo. | `atividades/no-roupas-chinelo-cade.mp3` | no-roupas-chinelo-cade |
+| 🤖 | Fale comigo: chinelo! | `atividades/no-roupas-chinelo-fale.mp3` | no-roupas-chinelo-fale |
+| 🤖 | Ache a palavra chinelo. | `atividades/no-roupas-chinelo-palavra.mp3` | no-roupas-chinelo-palavra |
+| 🤖 | Ache os óculos igual. | `atividades/no-roupas-oculos-igual.mp3` | no-roupas-oculos-igual |
+| 🤖 | Cadê os óculos? | `atividades/no-roupas-oculos-cade.mp3` | no-roupas-oculos-cade |
+| 🤖 | Fale comigo: óculos! | `atividades/no-roupas-oculos-fale.mp3` | no-roupas-oculos-fale |
+| 🤖 | Ache a palavra óculos. | `atividades/no-roupas-oculos-palavra.mp3` | no-roupas-oculos-palavra |
+| 🤖 | Ache a luva igual. | `atividades/no-roupas-luva-igual.mp3` | no-roupas-luva-igual |
+| 🤖 | Toque na luva. | `atividades/no-roupas-luva-cade.mp3` | no-roupas-luva-cade |
+| 🤖 | Fale comigo: luva! | `atividades/no-roupas-luva-fale.mp3` | no-roupas-luva-fale |
+| 🤖 | Ache a palavra luva. | `atividades/no-roupas-luva-palavra.mp3` | no-roupas-luva-palavra |
+| 🤖 | Ache o shorts igual. | `atividades/no-roupas-shorts-igual.mp3` | no-roupas-shorts-igual |
+| 🤖 | Cadê o shorts? | `atividades/no-roupas-shorts-cade.mp3` | no-roupas-shorts-cade |
+| 🤖 | Fale comigo: shorts! | `atividades/no-roupas-shorts-fale.mp3` | no-roupas-shorts-fale |
+| 🤖 | Ache a palavra shorts. | `atividades/no-roupas-shorts-palavra.mp3` | no-roupas-shorts-palavra |
+| 🤖 | O que vai no pé? | `atividades/no-roupas-pergunta-1.mp3` | no-roupas-pergunta-1 |
+| 🤖 | O que vai na cabeça? | `atividades/no-roupas-pergunta-2.mp3` | no-roupas-pergunta-2 |
+| 🤖 | O que a gente usa no frio? | `atividades/no-roupas-pergunta-3.mp3` | no-roupas-pergunta-3 |
+| 🤖 | O que vai na mão? | `atividades/no-roupas-pergunta-4.mp3` | no-roupas-pergunta-4 |
+| 🤖 | O que ajuda a enxergar? | `atividades/no-roupas-pergunta-5.mp3` | no-roupas-pergunta-5 |
+| 🤖 | O que vai dentro do tênis? | `atividades/no-roupas-pergunta-6.mp3` | no-roupas-pergunta-6 |
+| 🤖 | Qual é de vestir? | `atividades/no-roupas-grupo-1.mp3` | no-roupas-grupo-1 |
+| 🤖 | Qual é de vestir? | `atividades/no-roupas-grupo-2.mp3` | no-roupas-grupo-2 |
+| 🤖 | Vestir ou brincar? | `atividades/no-roupas-separar.mp3` | no-roupas-separar |
+| 🤖 | Ache os pares! | `atividades/no-roupas-memoria.mp3` | no-roupas-memoria |
+| 🤖 | Ache a bola igual. | `atividades/no-brincar-bola-igual.mp3` | no-brincar-bola-igual |
+| 🤖 | Cadê a bola? | `atividades/no-brincar-bola-cade.mp3` | no-brincar-bola-cade |
+| 🤖 | Fale comigo: bola! | `atividades/no-brincar-bola-fale.mp3` | no-brincar-bola-fale |
+| 🤖 | Ache a palavra bola. | `atividades/no-brincar-bola-palavra.mp3` | no-brincar-bola-palavra |
+| 🤖 | Ache o ursinho igual. | `atividades/no-brincar-ursinho-igual.mp3` | no-brincar-ursinho-igual |
+| 🤖 | Toque no ursinho. | `atividades/no-brincar-ursinho-cade.mp3` | no-brincar-ursinho-cade |
+| 🤖 | Fale comigo: ursinho! | `atividades/no-brincar-ursinho-fale.mp3` | no-brincar-ursinho-fale |
+| 🤖 | Ache a palavra ursinho. | `atividades/no-brincar-ursinho-palavra.mp3` | no-brincar-ursinho-palavra |
+| 🤖 | Ache o balão igual. | `atividades/no-brincar-balao-igual.mp3` | no-brincar-balao-igual |
+| 🤖 | Cadê o balão? | `atividades/no-brincar-balao-cade.mp3` | no-brincar-balao-cade |
+| 🤖 | Fale comigo: balão! | `atividades/no-brincar-balao-fale.mp3` | no-brincar-balao-fale |
+| 🤖 | Ache a palavra balão. | `atividades/no-brincar-balao-palavra.mp3` | no-brincar-balao-palavra |
+| 🤖 | Ache a pipa igual. | `atividades/no-brincar-pipa-igual.mp3` | no-brincar-pipa-igual |
+| 🤖 | Toque na pipa. | `atividades/no-brincar-pipa-cade.mp3` | no-brincar-pipa-cade |
+| 🤖 | Fale comigo: pipa! | `atividades/no-brincar-pipa-fale.mp3` | no-brincar-pipa-fale |
+| 🤖 | Ache a palavra pipa. | `atividades/no-brincar-pipa-palavra.mp3` | no-brincar-pipa-palavra |
+| 🤖 | Ache o tambor igual. | `atividades/no-brincar-tambor-igual.mp3` | no-brincar-tambor-igual |
+| 🤖 | Cadê o tambor? | `atividades/no-brincar-tambor-cade.mp3` | no-brincar-tambor-cade |
+| 🤖 | Fale comigo: tambor! | `atividades/no-brincar-tambor-fale.mp3` | no-brincar-tambor-fale |
+| 🤖 | Ache a palavra tambor. | `atividades/no-brincar-tambor-palavra.mp3` | no-brincar-tambor-palavra |
+| 🤖 | Ache o quebra-cabeça igual. | `atividades/no-brincar-quebra-cabeca-igual.mp3` | no-brincar-quebra-cabeca-igual |
+| 🤖 | Toque no quebra-cabeça. | `atividades/no-brincar-quebra-cabeca-cade.mp3` | no-brincar-quebra-cabeca-cade |
+| 🤖 | Fale comigo: quebra-cabeça! | `atividades/no-brincar-quebra-cabeca-fale.mp3` | no-brincar-quebra-cabeca-fale |
+| 🤖 | Ache a palavra quebra-cabeça. | `atividades/no-brincar-quebra-cabeca-palavra.mp3` | no-brincar-quebra-cabeca-palavra |
+| 🤖 | Ache o livro igual. | `atividades/no-brincar-livro-igual.mp3` | no-brincar-livro-igual |
+| 🤖 | Cadê o livro? | `atividades/no-brincar-livro-cade.mp3` | no-brincar-livro-cade |
+| 🤖 | Fale comigo: livro! | `atividades/no-brincar-livro-fale.mp3` | no-brincar-livro-fale |
+| 🤖 | Ache a palavra livro. | `atividades/no-brincar-livro-palavra.mp3` | no-brincar-livro-palavra |
+| 🤖 | Ache o lápis igual. | `atividades/no-brincar-lapis-igual.mp3` | no-brincar-lapis-igual |
+| 🤖 | Toque no lápis. | `atividades/no-brincar-lapis-cade.mp3` | no-brincar-lapis-cade |
+| 🤖 | Fale comigo: lápis! | `atividades/no-brincar-lapis-fale.mp3` | no-brincar-lapis-fale |
+| 🤖 | Ache a palavra lápis. | `atividades/no-brincar-lapis-palavra.mp3` | no-brincar-lapis-palavra |
+| 🤖 | Ache a mochila igual. | `atividades/no-brincar-mochila-igual.mp3` | no-brincar-mochila-igual |
+| 🤖 | Cadê a mochila? | `atividades/no-brincar-mochila-cade.mp3` | no-brincar-mochila-cade |
+| 🤖 | Fale comigo: mochila! | `atividades/no-brincar-mochila-fale.mp3` | no-brincar-mochila-fale |
+| 🤖 | Ache a palavra mochila. | `atividades/no-brincar-mochila-palavra.mp3` | no-brincar-mochila-palavra |
+| 🤖 | Ache a tesoura igual. | `atividades/no-brincar-tesoura-igual.mp3` | no-brincar-tesoura-igual |
+| 🤖 | Toque na tesoura. | `atividades/no-brincar-tesoura-cade.mp3` | no-brincar-tesoura-cade |
+| 🤖 | Fale comigo: tesoura! | `atividades/no-brincar-tesoura-fale.mp3` | no-brincar-tesoura-fale |
+| 🤖 | Ache a palavra tesoura. | `atividades/no-brincar-tesoura-palavra.mp3` | no-brincar-tesoura-palavra |
+| 🤖 | Ache o giz igual. | `atividades/no-brincar-giz-igual.mp3` | no-brincar-giz-igual |
+| 🤖 | Cadê o giz? | `atividades/no-brincar-giz-cade.mp3` | no-brincar-giz-cade |
+| 🤖 | Fale comigo: giz! | `atividades/no-brincar-giz-fale.mp3` | no-brincar-giz-fale |
+| 🤖 | Ache a palavra giz. | `atividades/no-brincar-giz-palavra.mp3` | no-brincar-giz-palavra |
+| 🤖 | Ache a tinta igual. | `atividades/no-brincar-tinta-igual.mp3` | no-brincar-tinta-igual |
+| 🤖 | Toque na tinta. | `atividades/no-brincar-tinta-cade.mp3` | no-brincar-tinta-cade |
+| 🤖 | Fale comigo: tinta! | `atividades/no-brincar-tinta-fale.mp3` | no-brincar-tinta-fale |
+| 🤖 | Ache a palavra tinta. | `atividades/no-brincar-tinta-palavra.mp3` | no-brincar-tinta-palavra |
+| 🤖 | O que a gente chuta? | `atividades/no-brincar-pergunta-1.mp3` | no-brincar-pergunta-1 |
+| 🤖 | Com o que a gente desenha? | `atividades/no-brincar-pergunta-2.mp3` | no-brincar-pergunta-2 |
+| 🤖 | Com o que a gente corta? | `atividades/no-brincar-pergunta-3.mp3` | no-brincar-pergunta-3 |
+| 🤖 | O que voa no céu? | `atividades/no-brincar-pergunta-4.mp3` | no-brincar-pergunta-4 |
+| 🤖 | O que faz tum-tum? | `atividades/no-brincar-pergunta-5.mp3` | no-brincar-pergunta-5 |
+| 🤖 | Onde guarda o material? | `atividades/no-brincar-pergunta-6.mp3` | no-brincar-pergunta-6 |
+| 🤖 | O que tem histórias? | `atividades/no-brincar-pergunta-7.mp3` | no-brincar-pergunta-7 |
+| 🤖 | Qual é de brincar? | `atividades/no-brincar-grupo-1.mp3` | no-brincar-grupo-1 |
+| 🤖 | Qual é de brincar? | `atividades/no-brincar-grupo-2.mp3` | no-brincar-grupo-2 |
+| 🤖 | Brinquedo ou bicho? | `atividades/no-brincar-separar.mp3` | no-brincar-separar |
+| 🤖 | Ache os pares! | `atividades/no-brincar-memoria.mp3` | no-brincar-memoria |
+| 🤖 | Ache o carro igual. | `atividades/no-rua-carro-igual.mp3` | no-rua-carro-igual |
+| 🤖 | Cadê o carro? | `atividades/no-rua-carro-cade.mp3` | no-rua-carro-cade |
+| 🤖 | Fale comigo: carro! | `atividades/no-rua-carro-fale.mp3` | no-rua-carro-fale |
+| 🤖 | Ache a palavra carro. | `atividades/no-rua-carro-palavra.mp3` | no-rua-carro-palavra |
+| 🤖 | Ache o ônibus igual. | `atividades/no-rua-onibus-igual.mp3` | no-rua-onibus-igual |
+| 🤖 | Toque no ônibus. | `atividades/no-rua-onibus-cade.mp3` | no-rua-onibus-cade |
+| 🤖 | Fale comigo: ônibus! | `atividades/no-rua-onibus-fale.mp3` | no-rua-onibus-fale |
+| 🤖 | Ache a palavra ônibus. | `atividades/no-rua-onibus-palavra.mp3` | no-rua-onibus-palavra |
+| 🤖 | Ache a bicicleta igual. | `atividades/no-rua-bicicleta-igual.mp3` | no-rua-bicicleta-igual |
+| 🤖 | Cadê a bicicleta? | `atividades/no-rua-bicicleta-cade.mp3` | no-rua-bicicleta-cade |
+| 🤖 | Fale comigo: bicicleta! | `atividades/no-rua-bicicleta-fale.mp3` | no-rua-bicicleta-fale |
+| 🤖 | Ache a palavra bicicleta. | `atividades/no-rua-bicicleta-palavra.mp3` | no-rua-bicicleta-palavra |
+| 🤖 | Ache a moto igual. | `atividades/no-rua-moto-igual.mp3` | no-rua-moto-igual |
+| 🤖 | Toque na moto. | `atividades/no-rua-moto-cade.mp3` | no-rua-moto-cade |
+| 🤖 | Fale comigo: moto! | `atividades/no-rua-moto-fale.mp3` | no-rua-moto-fale |
+| 🤖 | Ache a palavra moto. | `atividades/no-rua-moto-palavra.mp3` | no-rua-moto-palavra |
+| 🤖 | Ache o caminhão igual. | `atividades/no-rua-caminhao-igual.mp3` | no-rua-caminhao-igual |
+| 🤖 | Cadê o caminhão? | `atividades/no-rua-caminhao-cade.mp3` | no-rua-caminhao-cade |
+| 🤖 | Fale comigo: caminhão! | `atividades/no-rua-caminhao-fale.mp3` | no-rua-caminhao-fale |
+| 🤖 | Ache a palavra caminhão. | `atividades/no-rua-caminhao-palavra.mp3` | no-rua-caminhao-palavra |
+| 🤖 | Ache o avião igual. | `atividades/no-rua-aviao-igual.mp3` | no-rua-aviao-igual |
+| 🤖 | Toque no avião. | `atividades/no-rua-aviao-cade.mp3` | no-rua-aviao-cade |
+| 🤖 | Fale comigo: avião! | `atividades/no-rua-aviao-fale.mp3` | no-rua-aviao-fale |
+| 🤖 | Ache a palavra avião. | `atividades/no-rua-aviao-palavra.mp3` | no-rua-aviao-palavra |
+| 🤖 | Ache o barco igual. | `atividades/no-rua-barco-igual.mp3` | no-rua-barco-igual |
+| 🤖 | Cadê o barco? | `atividades/no-rua-barco-cade.mp3` | no-rua-barco-cade |
+| 🤖 | Fale comigo: barco! | `atividades/no-rua-barco-fale.mp3` | no-rua-barco-fale |
+| 🤖 | Ache a palavra barco. | `atividades/no-rua-barco-palavra.mp3` | no-rua-barco-palavra |
+| 🤖 | Ache o trem igual. | `atividades/no-rua-trem-igual.mp3` | no-rua-trem-igual |
+| 🤖 | Toque no trem. | `atividades/no-rua-trem-cade.mp3` | no-rua-trem-cade |
+| 🤖 | Fale comigo: trem! | `atividades/no-rua-trem-fale.mp3` | no-rua-trem-fale |
+| 🤖 | Ache a palavra trem. | `atividades/no-rua-trem-palavra.mp3` | no-rua-trem-palavra |
+| 🤖 | Ache a ambulância igual. | `atividades/no-rua-ambulancia-igual.mp3` | no-rua-ambulancia-igual |
+| 🤖 | Cadê a ambulância? | `atividades/no-rua-ambulancia-cade.mp3` | no-rua-ambulancia-cade |
+| 🤖 | Fale comigo: ambulância! | `atividades/no-rua-ambulancia-fale.mp3` | no-rua-ambulancia-fale |
+| 🤖 | Ache a palavra ambulância. | `atividades/no-rua-ambulancia-palavra.mp3` | no-rua-ambulancia-palavra |
+| 🤖 | Ache a árvore igual. | `atividades/no-rua-arvore-igual.mp3` | no-rua-arvore-igual |
+| 🤖 | Toque na árvore. | `atividades/no-rua-arvore-cade.mp3` | no-rua-arvore-cade |
+| 🤖 | Fale comigo: árvore! | `atividades/no-rua-arvore-fale.mp3` | no-rua-arvore-fale |
+| 🤖 | Ache a palavra árvore. | `atividades/no-rua-arvore-palavra.mp3` | no-rua-arvore-palavra |
+| 🤖 | Ache a flor igual. | `atividades/no-rua-flor-igual.mp3` | no-rua-flor-igual |
+| 🤖 | Cadê a flor? | `atividades/no-rua-flor-cade.mp3` | no-rua-flor-cade |
+| 🤖 | Fale comigo: flor! | `atividades/no-rua-flor-fale.mp3` | no-rua-flor-fale |
+| 🤖 | Ache a palavra flor. | `atividades/no-rua-flor-palavra.mp3` | no-rua-flor-palavra |
+| 🤖 | Ache o sol igual. | `atividades/no-rua-sol-igual.mp3` | no-rua-sol-igual |
+| 🤖 | Toque no sol. | `atividades/no-rua-sol-cade.mp3` | no-rua-sol-cade |
+| 🤖 | Fale comigo: sol! | `atividades/no-rua-sol-fale.mp3` | no-rua-sol-fale |
+| 🤖 | Ache a palavra sol. | `atividades/no-rua-sol-palavra.mp3` | no-rua-sol-palavra |
+| 🤖 | O que voa? | `atividades/no-rua-pergunta-1.mp3` | no-rua-pergunta-1 |
+| 🤖 | O que anda na água? | `atividades/no-rua-pergunta-2.mp3` | no-rua-pergunta-2 |
+| 🤖 | O que tem pedal? | `atividades/no-rua-pergunta-3.mp3` | no-rua-pergunta-3 |
+| 🤖 | Quem leva para o hospital? | `atividades/no-rua-pergunta-4.mp3` | no-rua-pergunta-4 |
+| 🤖 | O que brilha no céu? | `atividades/no-rua-pergunta-5.mp3` | no-rua-pergunta-5 |
+| 🤖 | O que anda no trilho? | `atividades/no-rua-pergunta-6.mp3` | no-rua-pergunta-6 |
+| 🤖 | Onde o passarinho mora? | `atividades/no-rua-pergunta-7.mp3` | no-rua-pergunta-7 |
+| 🤖 | Na rua ou em casa? | `atividades/no-rua-separar.mp3` | no-rua-separar |
+| 🤖 | Ache os pares! | `atividades/no-rua-memoria.mp3` | no-rua-memoria |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-correndo-igual.mp3` | no-acoes-correndo-igual |
+| 🤖 | Quem está correndo? | `atividades/no-acoes-correndo-cade.mp3` | no-acoes-correndo-cade |
+| 🤖 | Fale comigo: correndo! | `atividades/no-acoes-correndo-fale.mp3` | no-acoes-correndo-fale |
+| 🤖 | Ache a palavra correndo. | `atividades/no-acoes-correndo-palavra.mp3` | no-acoes-correndo-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-dormindo-igual.mp3` | no-acoes-dormindo-igual |
+| 🤖 | Quem está dormindo? | `atividades/no-acoes-dormindo-cade.mp3` | no-acoes-dormindo-cade |
+| 🤖 | Fale comigo: dormindo! | `atividades/no-acoes-dormindo-fale.mp3` | no-acoes-dormindo-fale |
+| 🤖 | Ache a palavra dormindo. | `atividades/no-acoes-dormindo-palavra.mp3` | no-acoes-dormindo-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-nadando-igual.mp3` | no-acoes-nadando-igual |
+| 🤖 | Quem está nadando? | `atividades/no-acoes-nadando-cade.mp3` | no-acoes-nadando-cade |
+| 🤖 | Fale comigo: nadando! | `atividades/no-acoes-nadando-fale.mp3` | no-acoes-nadando-fale |
+| 🤖 | Ache a palavra nadando. | `atividades/no-acoes-nadando-palavra.mp3` | no-acoes-nadando-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-dancando-igual.mp3` | no-acoes-dancando-igual |
+| 🤖 | Quem está dançando? | `atividades/no-acoes-dancando-cade.mp3` | no-acoes-dancando-cade |
+| 🤖 | Fale comigo: dançando! | `atividades/no-acoes-dancando-fale.mp3` | no-acoes-dancando-fale |
+| 🤖 | Ache a palavra dançando. | `atividades/no-acoes-dancando-palavra.mp3` | no-acoes-dancando-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-pedalando-igual.mp3` | no-acoes-pedalando-igual |
+| 🤖 | Quem está pedalando? | `atividades/no-acoes-pedalando-cade.mp3` | no-acoes-pedalando-cade |
+| 🤖 | Fale comigo: pedalando! | `atividades/no-acoes-pedalando-fale.mp3` | no-acoes-pedalando-fale |
+| 🤖 | Ache a palavra pedalando. | `atividades/no-acoes-pedalando-palavra.mp3` | no-acoes-pedalando-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-comendo-igual.mp3` | no-acoes-comendo-igual |
+| 🤖 | Quem está comendo? | `atividades/no-acoes-comendo-cade.mp3` | no-acoes-comendo-cade |
+| 🤖 | Fale comigo: comendo! | `atividades/no-acoes-comendo-fale.mp3` | no-acoes-comendo-fale |
+| 🤖 | Ache a palavra comendo. | `atividades/no-acoes-comendo-palavra.mp3` | no-acoes-comendo-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-chorando-igual.mp3` | no-acoes-chorando-igual |
+| 🤖 | Quem está chorando? | `atividades/no-acoes-chorando-cade.mp3` | no-acoes-chorando-cade |
+| 🤖 | Fale comigo: chorando! | `atividades/no-acoes-chorando-fale.mp3` | no-acoes-chorando-fale |
+| 🤖 | Ache a palavra chorando. | `atividades/no-acoes-chorando-palavra.mp3` | no-acoes-chorando-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-rindo-igual.mp3` | no-acoes-rindo-igual |
+| 🤖 | Quem está rindo? | `atividades/no-acoes-rindo-cade.mp3` | no-acoes-rindo-cade |
+| 🤖 | Fale comigo: rindo! | `atividades/no-acoes-rindo-fale.mp3` | no-acoes-rindo-fale |
+| 🤖 | Ache a palavra rindo. | `atividades/no-acoes-rindo-palavra.mp3` | no-acoes-rindo-palavra |
+| 🤖 | Ache a figura igual. | `atividades/no-acoes-tomando-banho-igual.mp3` | no-acoes-tomando-banho-igual |
+| 🤖 | Quem está tomando banho? | `atividades/no-acoes-tomando-banho-cade.mp3` | no-acoes-tomando-banho-cade |
+| 🤖 | Fale comigo: tomando banho! | `atividades/no-acoes-tomando-banho-fale.mp3` | no-acoes-tomando-banho-fale |
+| 🤖 | Ache a palavra tomando banho. | `atividades/no-acoes-tomando-banho-palavra.mp3` | no-acoes-tomando-banho-palavra |
+| 🤖 | O que a gente faz na cama? | `atividades/no-acoes-pergunta-1.mp3` | no-acoes-pergunta-1 |
+| 🤖 | O que a gente faz na piscina? | `atividades/no-acoes-pergunta-2.mp3` | no-acoes-pergunta-2 |
+| 🤖 | O que a gente faz com música? | `atividades/no-acoes-pergunta-3.mp3` | no-acoes-pergunta-3 |
+| 🤖 | O que a gente faz na bicicleta? | `atividades/no-acoes-pergunta-4.mp3` | no-acoes-pergunta-4 |
+| 🤖 | Quem está triste? | `atividades/no-acoes-pergunta-5.mp3` | no-acoes-pergunta-5 |
+| 🤖 | Quem está feliz? | `atividades/no-acoes-pergunta-6.mp3` | no-acoes-pergunta-6 |
+| 🤖 | Ache os pares! | `atividades/no-acoes-memoria.mp3` | no-acoes-memoria |
 
-## Comemorações — nomes (22/48)
+## Comemorações — nomes (48/48)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -1147,32 +1147,32 @@ com licença clara e registrada.
 | 🤖 | Com a escova! | `atividades/no-casa-pergunta-5_comemora.mp3` | no-casa-pergunta-5 |
 | 🤖 | Com o sabonete! | `atividades/no-casa-pergunta-6_comemora.mp3` | no-casa-pergunta-6 |
 | 🤖 | Com a colher! | `atividades/no-casa-pergunta-7_comemora.mp3` | no-casa-pergunta-7 |
-| ⏳ | O tênis vai no pé! | `atividades/no-roupas-pergunta-1_comemora.mp3` | no-roupas-pergunta-1 |
-| ⏳ | O boné vai na cabeça! | `atividades/no-roupas-pergunta-2_comemora.mp3` | no-roupas-pergunta-2 |
-| ⏳ | Casaco no frio! | `atividades/no-roupas-pergunta-3_comemora.mp3` | no-roupas-pergunta-3 |
-| ⏳ | A luva vai na mão! | `atividades/no-roupas-pergunta-4_comemora.mp3` | no-roupas-pergunta-4 |
-| ⏳ | Os óculos! | `atividades/no-roupas-pergunta-5_comemora.mp3` | no-roupas-pergunta-5 |
-| ⏳ | A meia! | `atividades/no-roupas-pergunta-6_comemora.mp3` | no-roupas-pergunta-6 |
-| ⏳ | A gente chuta a bola! | `atividades/no-brincar-pergunta-1_comemora.mp3` | no-brincar-pergunta-1 |
-| ⏳ | Com o lápis! | `atividades/no-brincar-pergunta-2_comemora.mp3` | no-brincar-pergunta-2 |
-| ⏳ | Com a tesoura! | `atividades/no-brincar-pergunta-3_comemora.mp3` | no-brincar-pergunta-3 |
-| ⏳ | A pipa voa! | `atividades/no-brincar-pergunta-4_comemora.mp3` | no-brincar-pergunta-4 |
-| ⏳ | O tambor faz tum-tum! | `atividades/no-brincar-pergunta-5_comemora.mp3` | no-brincar-pergunta-5 |
-| ⏳ | Na mochila! | `atividades/no-brincar-pergunta-6_comemora.mp3` | no-brincar-pergunta-6 |
-| ⏳ | O livro tem histórias! | `atividades/no-brincar-pergunta-7_comemora.mp3` | no-brincar-pergunta-7 |
-| ⏳ | O avião voa! | `atividades/no-rua-pergunta-1_comemora.mp3` | no-rua-pergunta-1 |
-| ⏳ | O barco anda na água! | `atividades/no-rua-pergunta-2_comemora.mp3` | no-rua-pergunta-2 |
-| ⏳ | A bicicleta tem pedal! | `atividades/no-rua-pergunta-3_comemora.mp3` | no-rua-pergunta-3 |
-| ⏳ | A ambulância! | `atividades/no-rua-pergunta-4_comemora.mp3` | no-rua-pergunta-4 |
-| ⏳ | O sol brilha! | `atividades/no-rua-pergunta-5_comemora.mp3` | no-rua-pergunta-5 |
-| ⏳ | O trem anda no trilho! | `atividades/no-rua-pergunta-6_comemora.mp3` | no-rua-pergunta-6 |
-| ⏳ | Na árvore! | `atividades/no-rua-pergunta-7_comemora.mp3` | no-rua-pergunta-7 |
-| ⏳ | Na cama, a gente dorme! | `atividades/no-acoes-pergunta-1_comemora.mp3` | no-acoes-pergunta-1 |
-| ⏳ | Na piscina, a gente nada! | `atividades/no-acoes-pergunta-2_comemora.mp3` | no-acoes-pergunta-2 |
-| ⏳ | Com música, a gente dança! | `atividades/no-acoes-pergunta-3_comemora.mp3` | no-acoes-pergunta-3 |
-| ⏳ | Na bicicleta, a gente pedala! | `atividades/no-acoes-pergunta-4_comemora.mp3` | no-acoes-pergunta-4 |
-| ⏳ | Está chorando. Vamos dar um abraço? | `atividades/no-acoes-pergunta-5_comemora.mp3` | no-acoes-pergunta-5 |
-| ⏳ | Está rindo de alegria! | `atividades/no-acoes-pergunta-6_comemora.mp3` | no-acoes-pergunta-6 |
+| 🤖 | O tênis vai no pé! | `atividades/no-roupas-pergunta-1_comemora.mp3` | no-roupas-pergunta-1 |
+| 🤖 | O boné vai na cabeça! | `atividades/no-roupas-pergunta-2_comemora.mp3` | no-roupas-pergunta-2 |
+| 🤖 | Casaco no frio! | `atividades/no-roupas-pergunta-3_comemora.mp3` | no-roupas-pergunta-3 |
+| 🤖 | A luva vai na mão! | `atividades/no-roupas-pergunta-4_comemora.mp3` | no-roupas-pergunta-4 |
+| 🤖 | Os óculos! | `atividades/no-roupas-pergunta-5_comemora.mp3` | no-roupas-pergunta-5 |
+| 🤖 | A meia! | `atividades/no-roupas-pergunta-6_comemora.mp3` | no-roupas-pergunta-6 |
+| 🤖 | A gente chuta a bola! | `atividades/no-brincar-pergunta-1_comemora.mp3` | no-brincar-pergunta-1 |
+| 🤖 | Com o lápis! | `atividades/no-brincar-pergunta-2_comemora.mp3` | no-brincar-pergunta-2 |
+| 🤖 | Com a tesoura! | `atividades/no-brincar-pergunta-3_comemora.mp3` | no-brincar-pergunta-3 |
+| 🤖 | A pipa voa! | `atividades/no-brincar-pergunta-4_comemora.mp3` | no-brincar-pergunta-4 |
+| 🤖 | O tambor faz tum-tum! | `atividades/no-brincar-pergunta-5_comemora.mp3` | no-brincar-pergunta-5 |
+| 🤖 | Na mochila! | `atividades/no-brincar-pergunta-6_comemora.mp3` | no-brincar-pergunta-6 |
+| 🤖 | O livro tem histórias! | `atividades/no-brincar-pergunta-7_comemora.mp3` | no-brincar-pergunta-7 |
+| 🤖 | O avião voa! | `atividades/no-rua-pergunta-1_comemora.mp3` | no-rua-pergunta-1 |
+| 🤖 | O barco anda na água! | `atividades/no-rua-pergunta-2_comemora.mp3` | no-rua-pergunta-2 |
+| 🤖 | A bicicleta tem pedal! | `atividades/no-rua-pergunta-3_comemora.mp3` | no-rua-pergunta-3 |
+| 🤖 | A ambulância! | `atividades/no-rua-pergunta-4_comemora.mp3` | no-rua-pergunta-4 |
+| 🤖 | O sol brilha! | `atividades/no-rua-pergunta-5_comemora.mp3` | no-rua-pergunta-5 |
+| 🤖 | O trem anda no trilho! | `atividades/no-rua-pergunta-6_comemora.mp3` | no-rua-pergunta-6 |
+| 🤖 | Na árvore! | `atividades/no-rua-pergunta-7_comemora.mp3` | no-rua-pergunta-7 |
+| 🤖 | Na cama, a gente dorme! | `atividades/no-acoes-pergunta-1_comemora.mp3` | no-acoes-pergunta-1 |
+| 🤖 | Na piscina, a gente nada! | `atividades/no-acoes-pergunta-2_comemora.mp3` | no-acoes-pergunta-2 |
+| 🤖 | Com música, a gente dança! | `atividades/no-acoes-pergunta-3_comemora.mp3` | no-acoes-pergunta-3 |
+| 🤖 | Na bicicleta, a gente pedala! | `atividades/no-acoes-pergunta-4_comemora.mp3` | no-acoes-pergunta-4 |
+| 🤖 | Está chorando. Vamos dar um abraço? | `atividades/no-acoes-pergunta-5_comemora.mp3` | no-acoes-pergunta-5 |
+| 🤖 | Está rindo de alegria! | `atividades/no-acoes-pergunta-6_comemora.mp3` | no-acoes-pergunta-6 |
 
 ## Palavras (Agora fale!) (90/90)
 
@@ -1302,81 +1302,81 @@ com licença clara e registrada.
 | 🤖 | Qual está surpreso? | `atividades/pp-emocoes-004.mp3` | pp-emocoes-004 |
 | 🤖 | Qual está com medo? | `atividades/pp-emocoes-005.mp3` | pp-emocoes-005 |
 
-## Comemorações — primeiros-passos (0/12)
+## Comemorações — primeiros-passos (12/12)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | É vermelho! | `atividades/pp-cores-001_comemora.mp3` | pp-cores-001 |
-| ⏳ | É azul! | `atividades/pp-cores-002_comemora.mp3` | pp-cores-002 |
-| ⏳ | É amarelo! | `atividades/pp-cores-003_comemora.mp3` | pp-cores-003 |
-| ⏳ | É verde! | `atividades/pp-cores-004_comemora.mp3` | pp-cores-004 |
-| ⏳ | É laranja! | `atividades/pp-cores-005_comemora.mp3` | pp-cores-005 |
-| ⏳ | O morango é vermelho! | `atividades/pp-cores-006_comemora.mp3` | pp-cores-006 |
-| ⏳ | A banana é amarela! | `atividades/pp-cores-007_comemora.mp3` | pp-cores-007 |
-| ⏳ | É uma bola! | `atividades/pp-formas-001_comemora.mp3` | pp-formas-001 |
-| ⏳ | É um triângulo! | `atividades/pp-formas-002_comemora.mp3` | pp-formas-002 |
-| ⏳ | É um quadrado! | `atividades/pp-formas-003_comemora.mp3` | pp-formas-003 |
-| ⏳ | É uma estrela! | `atividades/pp-formas-004_comemora.mp3` | pp-formas-004 |
-| ⏳ | É um coração! | `atividades/pp-formas-005_comemora.mp3` | pp-formas-005 |
+| 🤖 | É vermelho! | `atividades/pp-cores-001_comemora.mp3` | pp-cores-001 |
+| 🤖 | É azul! | `atividades/pp-cores-002_comemora.mp3` | pp-cores-002 |
+| 🤖 | É amarelo! | `atividades/pp-cores-003_comemora.mp3` | pp-cores-003 |
+| 🤖 | É verde! | `atividades/pp-cores-004_comemora.mp3` | pp-cores-004 |
+| 🤖 | É laranja! | `atividades/pp-cores-005_comemora.mp3` | pp-cores-005 |
+| 🤖 | O morango é vermelho! | `atividades/pp-cores-006_comemora.mp3` | pp-cores-006 |
+| 🤖 | A banana é amarela! | `atividades/pp-cores-007_comemora.mp3` | pp-cores-007 |
+| 🤖 | É uma bola! | `atividades/pp-formas-001_comemora.mp3` | pp-formas-001 |
+| 🤖 | É um triângulo! | `atividades/pp-formas-002_comemora.mp3` | pp-formas-002 |
+| 🤖 | É um quadrado! | `atividades/pp-formas-003_comemora.mp3` | pp-formas-003 |
+| 🤖 | É uma estrela! | `atividades/pp-formas-004_comemora.mp3` | pp-formas-004 |
+| 🤖 | É um coração! | `atividades/pp-formas-005_comemora.mp3` | pp-formas-005 |
 
-## Enunciados — letras (0/52)
+## Enunciados — letras (52/52)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Toque na letra A. | `atividades/le-vogais-001.mp3` | le-vogais-001 |
-| ⏳ | Toque na letra E. | `atividades/le-vogais-002.mp3` | le-vogais-002 |
-| ⏳ | Toque na letra I. | `atividades/le-vogais-003.mp3` | le-vogais-003 |
-| ⏳ | Toque na letra O. | `atividades/le-vogais-004.mp3` | le-vogais-004 |
-| ⏳ | Toque na letra U. | `atividades/le-vogais-005.mp3` | le-vogais-005 |
-| ⏳ | Qual letra é igual? | `atividades/le-vogais-006.mp3` | le-vogais-006 |
-| ⏳ | Qual letra é igual? | `atividades/le-vogais-007.mp3` | le-vogais-007 |
-| ⏳ | Vamos traçar a letra A! | `atividades/le-tracar-a.mp3` | le-tracar-a |
-| ⏳ | Vamos traçar a letra E! | `atividades/le-tracar-e.mp3` | le-tracar-e |
-| ⏳ | Vamos traçar a letra I! | `atividades/le-tracar-i.mp3` | le-tracar-i |
-| ⏳ | Vamos traçar a letra O! | `atividades/le-tracar-o.mp3` | le-tracar-o |
-| ⏳ | Vamos traçar a letra U! | `atividades/le-tracar-u.mp3` | le-tracar-u |
-| ⏳ | Toque na palavra casa. | `atividades/le-palavras-001.mp3` | le-palavras-001 |
-| ⏳ | Toque na palavra água. | `atividades/le-palavras-002.mp3` | le-palavras-002 |
-| ⏳ | Toque na palavra mamãe. | `atividades/le-palavras-003.mp3` | le-palavras-003 |
-| ⏳ | Toque na palavra papai. | `atividades/le-palavras-004.mp3` | le-palavras-004 |
-| ⏳ | Toque na palavra comer. | `atividades/le-palavras-005.mp3` | le-palavras-005 |
-| ⏳ | Toque na palavra dormir. | `atividades/le-palavras-006.mp3` | le-palavras-006 |
-| ⏳ | Toque na palavra banho. | `atividades/le-palavras-007.mp3` | le-palavras-007 |
-| ⏳ | Toque na palavra gato. | `atividades/le-palavras-008.mp3` | le-palavras-008 |
-| ⏳ | Toque na palavra bola. | `atividades/le-palavras-009.mp3` | le-palavras-009 |
-| ⏳ | Toque na palavra sol. | `atividades/le-palavras-010.mp3` | le-palavras-010 |
-| ⏳ | Toque na palavra pão. | `atividades/le-palavras-011.mp3` | le-palavras-011 |
-| ⏳ | Toque na palavra carro. | `atividades/le-palavras-012.mp3` | le-palavras-012 |
-| ⏳ | Toque na palavra cachorro. | `atividades/le-palavras-013.mp3` | le-palavras-013 |
-| ⏳ | Toque na palavra leite. | `atividades/le-palavras-014.mp3` | le-palavras-014 |
-| ⏳ | Bola começa com qual letra? | `atividades/le-primeira-001.mp3` | le-primeira-001 |
-| ⏳ | Gato começa com qual letra? | `atividades/le-primeira-002.mp3` | le-primeira-002 |
-| ⏳ | Pato começa com qual letra? | `atividades/le-primeira-003.mp3` | le-primeira-003 |
-| ⏳ | Sol começa com qual letra? | `atividades/le-primeira-004.mp3` | le-primeira-004 |
-| ⏳ | Macaco começa com qual letra? | `atividades/le-primeira-005.mp3` | le-primeira-005 |
-| ⏳ | Vamos traçar a letra B! | `atividades/le-tracar-b.mp3` | le-tracar-b |
-| ⏳ | Vamos traçar a letra C! | `atividades/le-tracar-c.mp3` | le-tracar-c |
-| ⏳ | Vamos traçar a letra D! | `atividades/le-tracar-d.mp3` | le-tracar-d |
-| ⏳ | Vamos traçar a letra F! | `atividades/le-tracar-f.mp3` | le-tracar-f |
-| ⏳ | Vamos traçar a letra G! | `atividades/le-tracar-g.mp3` | le-tracar-g |
-| ⏳ | Vamos traçar a letra H! | `atividades/le-tracar-h.mp3` | le-tracar-h |
-| ⏳ | Vamos traçar a letra J! | `atividades/le-tracar-j.mp3` | le-tracar-j |
-| ⏳ | Vamos traçar a letra K! | `atividades/le-tracar-k.mp3` | le-tracar-k |
-| ⏳ | Vamos traçar a letra L! | `atividades/le-tracar-l.mp3` | le-tracar-l |
-| ⏳ | Vamos traçar a letra M! | `atividades/le-tracar-m.mp3` | le-tracar-m |
-| ⏳ | Vamos traçar a letra N! | `atividades/le-tracar-n.mp3` | le-tracar-n |
-| ⏳ | Vamos traçar a letra P! | `atividades/le-tracar-p.mp3` | le-tracar-p |
-| ⏳ | Vamos traçar a letra Q! | `atividades/le-tracar-q.mp3` | le-tracar-q |
-| ⏳ | Vamos traçar a letra R! | `atividades/le-tracar-r.mp3` | le-tracar-r |
-| ⏳ | Vamos traçar a letra S! | `atividades/le-tracar-s.mp3` | le-tracar-s |
-| ⏳ | Vamos traçar a letra T! | `atividades/le-tracar-t.mp3` | le-tracar-t |
-| ⏳ | Vamos traçar a letra V! | `atividades/le-tracar-v.mp3` | le-tracar-v |
-| ⏳ | Vamos traçar a letra W! | `atividades/le-tracar-w.mp3` | le-tracar-w |
-| ⏳ | Vamos traçar a letra X! | `atividades/le-tracar-x.mp3` | le-tracar-x |
-| ⏳ | Vamos traçar a letra Y! | `atividades/le-tracar-y.mp3` | le-tracar-y |
-| ⏳ | Vamos traçar a letra Z! | `atividades/le-tracar-z.mp3` | le-tracar-z |
+| 🤖 | Toque na letra A. | `atividades/le-vogais-001.mp3` | le-vogais-001 |
+| 🤖 | Toque na letra E. | `atividades/le-vogais-002.mp3` | le-vogais-002 |
+| 🤖 | Toque na letra I. | `atividades/le-vogais-003.mp3` | le-vogais-003 |
+| 🤖 | Toque na letra O. | `atividades/le-vogais-004.mp3` | le-vogais-004 |
+| 🤖 | Toque na letra U. | `atividades/le-vogais-005.mp3` | le-vogais-005 |
+| 🤖 | Qual letra é igual? | `atividades/le-vogais-006.mp3` | le-vogais-006 |
+| 🤖 | Qual letra é igual? | `atividades/le-vogais-007.mp3` | le-vogais-007 |
+| 🤖 | Vamos traçar a letra A! | `atividades/le-tracar-a.mp3` | le-tracar-a |
+| 🤖 | Vamos traçar a letra E! | `atividades/le-tracar-e.mp3` | le-tracar-e |
+| 🤖 | Vamos traçar a letra I! | `atividades/le-tracar-i.mp3` | le-tracar-i |
+| 🤖 | Vamos traçar a letra O! | `atividades/le-tracar-o.mp3` | le-tracar-o |
+| 🤖 | Vamos traçar a letra U! | `atividades/le-tracar-u.mp3` | le-tracar-u |
+| 🤖 | Toque na palavra casa. | `atividades/le-palavras-001.mp3` | le-palavras-001 |
+| 🤖 | Toque na palavra água. | `atividades/le-palavras-002.mp3` | le-palavras-002 |
+| 🤖 | Toque na palavra mamãe. | `atividades/le-palavras-003.mp3` | le-palavras-003 |
+| 🤖 | Toque na palavra papai. | `atividades/le-palavras-004.mp3` | le-palavras-004 |
+| 🤖 | Toque na palavra comer. | `atividades/le-palavras-005.mp3` | le-palavras-005 |
+| 🤖 | Toque na palavra dormir. | `atividades/le-palavras-006.mp3` | le-palavras-006 |
+| 🤖 | Toque na palavra banho. | `atividades/le-palavras-007.mp3` | le-palavras-007 |
+| 🤖 | Toque na palavra gato. | `atividades/le-palavras-008.mp3` | le-palavras-008 |
+| 🤖 | Toque na palavra bola. | `atividades/le-palavras-009.mp3` | le-palavras-009 |
+| 🤖 | Toque na palavra sol. | `atividades/le-palavras-010.mp3` | le-palavras-010 |
+| 🤖 | Toque na palavra pão. | `atividades/le-palavras-011.mp3` | le-palavras-011 |
+| 🤖 | Toque na palavra carro. | `atividades/le-palavras-012.mp3` | le-palavras-012 |
+| 🤖 | Toque na palavra cachorro. | `atividades/le-palavras-013.mp3` | le-palavras-013 |
+| 🤖 | Toque na palavra leite. | `atividades/le-palavras-014.mp3` | le-palavras-014 |
+| 🤖 | Bola começa com qual letra? | `atividades/le-primeira-001.mp3` | le-primeira-001 |
+| 🤖 | Gato começa com qual letra? | `atividades/le-primeira-002.mp3` | le-primeira-002 |
+| 🤖 | Pato começa com qual letra? | `atividades/le-primeira-003.mp3` | le-primeira-003 |
+| 🤖 | Sol começa com qual letra? | `atividades/le-primeira-004.mp3` | le-primeira-004 |
+| 🤖 | Macaco começa com qual letra? | `atividades/le-primeira-005.mp3` | le-primeira-005 |
+| 🤖 | Vamos traçar a letra B! | `atividades/le-tracar-b.mp3` | le-tracar-b |
+| 🤖 | Vamos traçar a letra C! | `atividades/le-tracar-c.mp3` | le-tracar-c |
+| 🤖 | Vamos traçar a letra D! | `atividades/le-tracar-d.mp3` | le-tracar-d |
+| 🤖 | Vamos traçar a letra F! | `atividades/le-tracar-f.mp3` | le-tracar-f |
+| 🤖 | Vamos traçar a letra G! | `atividades/le-tracar-g.mp3` | le-tracar-g |
+| 🤖 | Vamos traçar a letra H! | `atividades/le-tracar-h.mp3` | le-tracar-h |
+| 🤖 | Vamos traçar a letra J! | `atividades/le-tracar-j.mp3` | le-tracar-j |
+| 🤖 | Vamos traçar a letra K! | `atividades/le-tracar-k.mp3` | le-tracar-k |
+| 🤖 | Vamos traçar a letra L! | `atividades/le-tracar-l.mp3` | le-tracar-l |
+| 🤖 | Vamos traçar a letra M! | `atividades/le-tracar-m.mp3` | le-tracar-m |
+| 🤖 | Vamos traçar a letra N! | `atividades/le-tracar-n.mp3` | le-tracar-n |
+| 🤖 | Vamos traçar a letra P! | `atividades/le-tracar-p.mp3` | le-tracar-p |
+| 🤖 | Vamos traçar a letra Q! | `atividades/le-tracar-q.mp3` | le-tracar-q |
+| 🤖 | Vamos traçar a letra R! | `atividades/le-tracar-r.mp3` | le-tracar-r |
+| 🤖 | Vamos traçar a letra S! | `atividades/le-tracar-s.mp3` | le-tracar-s |
+| 🤖 | Vamos traçar a letra T! | `atividades/le-tracar-t.mp3` | le-tracar-t |
+| 🤖 | Vamos traçar a letra V! | `atividades/le-tracar-v.mp3` | le-tracar-v |
+| 🤖 | Vamos traçar a letra W! | `atividades/le-tracar-w.mp3` | le-tracar-w |
+| 🤖 | Vamos traçar a letra X! | `atividades/le-tracar-x.mp3` | le-tracar-x |
+| 🤖 | Vamos traçar a letra Y! | `atividades/le-tracar-y.mp3` | le-tracar-y |
+| 🤖 | Vamos traçar a letra Z! | `atividades/le-tracar-z.mp3` | le-tracar-z |
 
-## Comemorações — letras (36/50)
+## Comemorações — letras (50/50)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -1390,20 +1390,20 @@ com licença clara e registrada.
 | 🤖 | I de ilha! | `atividades/le-tracar-i_comemora.mp3` | le-tracar-i |
 | 🤖 | O de ovo! | `atividades/le-tracar-o_comemora.mp3` | le-tracar-o |
 | 🤖 | U de uva! | `atividades/le-tracar-u_comemora.mp3` | le-tracar-u |
-| ⏳ | Casa! | `atividades/le-palavras-001_comemora.mp3` | le-palavras-001 |
-| ⏳ | Água! | `atividades/le-palavras-002_comemora.mp3` | le-palavras-002 |
-| ⏳ | Mamãe! | `atividades/le-palavras-003_comemora.mp3` | le-palavras-003 |
-| ⏳ | Papai! | `atividades/le-palavras-004_comemora.mp3` | le-palavras-004 |
-| ⏳ | Comer! | `atividades/le-palavras-005_comemora.mp3` | le-palavras-005 |
-| ⏳ | Dormir! | `atividades/le-palavras-006_comemora.mp3` | le-palavras-006 |
-| ⏳ | Banho! | `atividades/le-palavras-007_comemora.mp3` | le-palavras-007 |
-| ⏳ | Gato! | `atividades/le-palavras-008_comemora.mp3` | le-palavras-008 |
-| ⏳ | Bola! | `atividades/le-palavras-009_comemora.mp3` | le-palavras-009 |
-| ⏳ | Sol! | `atividades/le-palavras-010_comemora.mp3` | le-palavras-010 |
-| ⏳ | Pão! | `atividades/le-palavras-011_comemora.mp3` | le-palavras-011 |
-| ⏳ | Carro! | `atividades/le-palavras-012_comemora.mp3` | le-palavras-012 |
-| ⏳ | Cachorro! | `atividades/le-palavras-013_comemora.mp3` | le-palavras-013 |
-| ⏳ | Leite! | `atividades/le-palavras-014_comemora.mp3` | le-palavras-014 |
+| 🤖 | Casa! | `atividades/le-palavras-001_comemora.mp3` | le-palavras-001 |
+| 🤖 | Água! | `atividades/le-palavras-002_comemora.mp3` | le-palavras-002 |
+| 🤖 | Mamãe! | `atividades/le-palavras-003_comemora.mp3` | le-palavras-003 |
+| 🤖 | Papai! | `atividades/le-palavras-004_comemora.mp3` | le-palavras-004 |
+| 🤖 | Comer! | `atividades/le-palavras-005_comemora.mp3` | le-palavras-005 |
+| 🤖 | Dormir! | `atividades/le-palavras-006_comemora.mp3` | le-palavras-006 |
+| 🤖 | Banho! | `atividades/le-palavras-007_comemora.mp3` | le-palavras-007 |
+| 🤖 | Gato! | `atividades/le-palavras-008_comemora.mp3` | le-palavras-008 |
+| 🤖 | Bola! | `atividades/le-palavras-009_comemora.mp3` | le-palavras-009 |
+| 🤖 | Sol! | `atividades/le-palavras-010_comemora.mp3` | le-palavras-010 |
+| 🤖 | Pão! | `atividades/le-palavras-011_comemora.mp3` | le-palavras-011 |
+| 🤖 | Carro! | `atividades/le-palavras-012_comemora.mp3` | le-palavras-012 |
+| 🤖 | Cachorro! | `atividades/le-palavras-013_comemora.mp3` | le-palavras-013 |
+| 🤖 | Leite! | `atividades/le-palavras-014_comemora.mp3` | le-palavras-014 |
 | 🤖 | B de bola! | `atividades/le-primeira-001_comemora.mp3` | le-primeira-001 |
 | 🤖 | G de gato! | `atividades/le-primeira-002_comemora.mp3` | le-primeira-002 |
 | 🤖 | P de pato! | `atividades/le-primeira-003_comemora.mp3` | le-primeira-003 |
@@ -1431,89 +1431,89 @@ com licença clara e registrada.
 | 🤖 | Y de yakisoba! | `atividades/le-tracar-y_comemora.mp3` | le-tracar-y |
 | 🤖 | Z de zebra! | `atividades/le-tracar-z_comemora.mp3` | le-tracar-z |
 
-## Enunciados — numeros (0/39)
+## Enunciados — numeros (39/39)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Quantas maçãs? | `atividades/nu-contar-001.mp3` | nu-contar-001 |
-| ⏳ | Quantos peixes? | `atividades/nu-contar-002.mp3` | nu-contar-002 |
-| ⏳ | Quantas estrelas? | `atividades/nu-contar-003.mp3` | nu-contar-003 |
-| ⏳ | Quantos patinhos? | `atividades/nu-contar-004.mp3` | nu-contar-004 |
-| ⏳ | Quantas bolas? | `atividades/nu-contar-005.mp3` | nu-contar-005 |
-| ⏳ | Quantos carros? | `atividades/nu-contar-006.mp3` | nu-contar-006 |
-| ⏳ | Quantos pontinhos? | `atividades/nu-quant-001.mp3` | nu-quant-001 |
-| ⏳ | Toque nos 2 pontinhos. | `atividades/nu-quant-002.mp3` | nu-quant-002 |
-| ⏳ | Quantos pontinhos? | `atividades/nu-quant-003.mp3` | nu-quant-003 |
-| ⏳ | Toque nos 4 pontinhos. | `atividades/nu-quant-004.mp3` | nu-quant-004 |
-| ⏳ | Qual número é igual? | `atividades/nu-quant-005.mp3` | nu-quant-005 |
-| ⏳ | Qual número é igual? | `atividades/nu-quant-006.mp3` | nu-quant-006 |
-| ⏳ | Vamos traçar o número 0! | `atividades/nu-tracar-00.mp3` | nu-tracar-00 |
-| ⏳ | Vamos traçar o número 1! | `atividades/nu-tracar-01.mp3` | nu-tracar-01 |
-| ⏳ | Vamos traçar o número 2! | `atividades/nu-tracar-02.mp3` | nu-tracar-02 |
-| ⏳ | Vamos traçar o número 3! | `atividades/nu-tracar-03.mp3` | nu-tracar-03 |
-| ⏳ | Vamos traçar o número 4! | `atividades/nu-tracar-04.mp3` | nu-tracar-04 |
-| ⏳ | Vamos traçar o número 5! | `atividades/nu-tracar-05.mp3` | nu-tracar-05 |
-| ⏳ | Vamos traçar o número 6! | `atividades/nu-tracar-06.mp3` | nu-tracar-06 |
-| ⏳ | Vamos traçar o número 7! | `atividades/nu-tracar-07.mp3` | nu-tracar-07 |
-| ⏳ | Vamos traçar o número 8! | `atividades/nu-tracar-08.mp3` | nu-tracar-08 |
-| ⏳ | Vamos traçar o número 9! | `atividades/nu-tracar-09.mp3` | nu-tracar-09 |
-| ⏳ | Vamos traçar o número 10! | `atividades/nu-tracar-10.mp3` | nu-tracar-10 |
-| ⏳ | Quantos peixinhos? | `atividades/nu-contar-007.mp3` | nu-contar-007 |
-| ⏳ | Quantos balões? | `atividades/nu-contar-008.mp3` | nu-contar-008 |
-| ⏳ | Quantas flores? | `atividades/nu-contar-009.mp3` | nu-contar-009 |
-| ⏳ | Quantas joaninhas? | `atividades/nu-contar-010.mp3` | nu-contar-010 |
-| ⏳ | Onde tem mais biscoitos? | `atividades/nu-mais-001.mp3` | nu-mais-001 |
-| ⏳ | Onde tem menos morangos? | `atividades/nu-mais-002.mp3` | nu-mais-002 |
-| ⏳ | Onde tem mais bolas? | `atividades/nu-mais-003.mp3` | nu-mais-003 |
-| ⏳ | Onde tem menos peixes? | `atividades/nu-mais-004.mp3` | nu-mais-004 |
-| ⏳ | Duas maçãs e mais uma. Quantas? | `atividades/nu-somar-001.mp3` | nu-somar-001 |
-| ⏳ | Três carros e mais dois. Quantos? | `atividades/nu-somar-002.mp3` | nu-somar-002 |
-| ⏳ | Quatro estrelas e mais três. Quantas? | `atividades/nu-somar-003.mp3` | nu-somar-003 |
-| ⏳ | Um pato e mais um. Quantos? | `atividades/nu-somar-004.mp3` | nu-somar-004 |
-| ⏳ | Um passarinho voou. Quantos ficaram? | `atividades/nu-tirar-001.mp3` | nu-tirar-001 |
-| ⏳ | Dois balões voaram. Quantos ficaram? | `atividades/nu-tirar-002.mp3` | nu-tirar-002 |
-| ⏳ | Comi um biscoito. Quantos ficaram? | `atividades/nu-tirar-003.mp3` | nu-tirar-003 |
-| ⏳ | Uma bola sumiu. Quantas ficaram? | `atividades/nu-tirar-004.mp3` | nu-tirar-004 |
+| 🤖 | Quantas maçãs? | `atividades/nu-contar-001.mp3` | nu-contar-001 |
+| 🤖 | Quantos peixes? | `atividades/nu-contar-002.mp3` | nu-contar-002 |
+| 🤖 | Quantas estrelas? | `atividades/nu-contar-003.mp3` | nu-contar-003 |
+| 🤖 | Quantos patinhos? | `atividades/nu-contar-004.mp3` | nu-contar-004 |
+| 🤖 | Quantas bolas? | `atividades/nu-contar-005.mp3` | nu-contar-005 |
+| 🤖 | Quantos carros? | `atividades/nu-contar-006.mp3` | nu-contar-006 |
+| 🤖 | Quantos pontinhos? | `atividades/nu-quant-001.mp3` | nu-quant-001 |
+| 🤖 | Toque nos 2 pontinhos. | `atividades/nu-quant-002.mp3` | nu-quant-002 |
+| 🤖 | Quantos pontinhos? | `atividades/nu-quant-003.mp3` | nu-quant-003 |
+| 🤖 | Toque nos 4 pontinhos. | `atividades/nu-quant-004.mp3` | nu-quant-004 |
+| 🤖 | Qual número é igual? | `atividades/nu-quant-005.mp3` | nu-quant-005 |
+| 🤖 | Qual número é igual? | `atividades/nu-quant-006.mp3` | nu-quant-006 |
+| 🤖 | Vamos traçar o número 0! | `atividades/nu-tracar-00.mp3` | nu-tracar-00 |
+| 🤖 | Vamos traçar o número 1! | `atividades/nu-tracar-01.mp3` | nu-tracar-01 |
+| 🤖 | Vamos traçar o número 2! | `atividades/nu-tracar-02.mp3` | nu-tracar-02 |
+| 🤖 | Vamos traçar o número 3! | `atividades/nu-tracar-03.mp3` | nu-tracar-03 |
+| 🤖 | Vamos traçar o número 4! | `atividades/nu-tracar-04.mp3` | nu-tracar-04 |
+| 🤖 | Vamos traçar o número 5! | `atividades/nu-tracar-05.mp3` | nu-tracar-05 |
+| 🤖 | Vamos traçar o número 6! | `atividades/nu-tracar-06.mp3` | nu-tracar-06 |
+| 🤖 | Vamos traçar o número 7! | `atividades/nu-tracar-07.mp3` | nu-tracar-07 |
+| 🤖 | Vamos traçar o número 8! | `atividades/nu-tracar-08.mp3` | nu-tracar-08 |
+| 🤖 | Vamos traçar o número 9! | `atividades/nu-tracar-09.mp3` | nu-tracar-09 |
+| 🤖 | Vamos traçar o número 10! | `atividades/nu-tracar-10.mp3` | nu-tracar-10 |
+| 🤖 | Quantos peixinhos? | `atividades/nu-contar-007.mp3` | nu-contar-007 |
+| 🤖 | Quantos balões? | `atividades/nu-contar-008.mp3` | nu-contar-008 |
+| 🤖 | Quantas flores? | `atividades/nu-contar-009.mp3` | nu-contar-009 |
+| 🤖 | Quantas joaninhas? | `atividades/nu-contar-010.mp3` | nu-contar-010 |
+| 🤖 | Onde tem mais biscoitos? | `atividades/nu-mais-001.mp3` | nu-mais-001 |
+| 🤖 | Onde tem menos morangos? | `atividades/nu-mais-002.mp3` | nu-mais-002 |
+| 🤖 | Onde tem mais bolas? | `atividades/nu-mais-003.mp3` | nu-mais-003 |
+| 🤖 | Onde tem menos peixes? | `atividades/nu-mais-004.mp3` | nu-mais-004 |
+| 🤖 | Duas maçãs e mais uma. Quantas? | `atividades/nu-somar-001.mp3` | nu-somar-001 |
+| 🤖 | Três carros e mais dois. Quantos? | `atividades/nu-somar-002.mp3` | nu-somar-002 |
+| 🤖 | Quatro estrelas e mais três. Quantas? | `atividades/nu-somar-003.mp3` | nu-somar-003 |
+| 🤖 | Um pato e mais um. Quantos? | `atividades/nu-somar-004.mp3` | nu-somar-004 |
+| 🤖 | Um passarinho voou. Quantos ficaram? | `atividades/nu-tirar-001.mp3` | nu-tirar-001 |
+| 🤖 | Dois balões voaram. Quantos ficaram? | `atividades/nu-tirar-002.mp3` | nu-tirar-002 |
+| 🤖 | Comi um biscoito. Quantos ficaram? | `atividades/nu-tirar-003.mp3` | nu-tirar-003 |
+| 🤖 | Uma bola sumiu. Quantas ficaram? | `atividades/nu-tirar-004.mp3` | nu-tirar-004 |
 
-## Comemorações — numeros (0/35)
+## Comemorações — numeros (35/35)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Três maçãs! | `atividades/nu-contar-001_comemora.mp3` | nu-contar-001 |
-| ⏳ | Dois peixes! | `atividades/nu-contar-002_comemora.mp3` | nu-contar-002 |
-| ⏳ | Quatro estrelas! | `atividades/nu-contar-003_comemora.mp3` | nu-contar-003 |
-| ⏳ | Cinco patinhos! | `atividades/nu-contar-004_comemora.mp3` | nu-contar-004 |
-| ⏳ | Uma bola! | `atividades/nu-contar-005_comemora.mp3` | nu-contar-005 |
-| ⏳ | Três carros! | `atividades/nu-contar-006_comemora.mp3` | nu-contar-006 |
-| ⏳ | Três! | `atividades/nu-quant-001_comemora.mp3` | nu-quant-001 |
-| ⏳ | Dois! | `atividades/nu-quant-002_comemora.mp3` | nu-quant-002 |
-| ⏳ | Cinco! | `atividades/nu-quant-003_comemora.mp3` | nu-quant-003 |
-| ⏳ | Quatro! | `atividades/nu-quant-004_comemora.mp3` | nu-quant-004 |
-| ⏳ | Sete! | `atividades/nu-quant-005_comemora.mp3` | nu-quant-005 |
-| ⏳ | Cinco! | `atividades/nu-quant-006_comemora.mp3` | nu-quant-006 |
-| ⏳ | Zero! | `atividades/nu-tracar-00_comemora.mp3` | nu-tracar-00 |
-| ⏳ | Um! | `atividades/nu-tracar-01_comemora.mp3` | nu-tracar-01 |
-| ⏳ | Dois! | `atividades/nu-tracar-02_comemora.mp3` | nu-tracar-02 |
-| ⏳ | Três! | `atividades/nu-tracar-03_comemora.mp3` | nu-tracar-03 |
-| ⏳ | Quatro! | `atividades/nu-tracar-04_comemora.mp3` | nu-tracar-04 |
-| ⏳ | Cinco! | `atividades/nu-tracar-05_comemora.mp3` | nu-tracar-05 |
-| ⏳ | Seis! | `atividades/nu-tracar-06_comemora.mp3` | nu-tracar-06 |
-| ⏳ | Sete! | `atividades/nu-tracar-07_comemora.mp3` | nu-tracar-07 |
-| ⏳ | Oito! | `atividades/nu-tracar-08_comemora.mp3` | nu-tracar-08 |
-| ⏳ | Nove! | `atividades/nu-tracar-09_comemora.mp3` | nu-tracar-09 |
-| ⏳ | Dez! | `atividades/nu-tracar-10_comemora.mp3` | nu-tracar-10 |
-| ⏳ | Seis peixinhos! | `atividades/nu-contar-007_comemora.mp3` | nu-contar-007 |
-| ⏳ | Oito balões! | `atividades/nu-contar-008_comemora.mp3` | nu-contar-008 |
-| ⏳ | Dez flores! | `atividades/nu-contar-009_comemora.mp3` | nu-contar-009 |
-| ⏳ | Sete joaninhas! | `atividades/nu-contar-010_comemora.mp3` | nu-contar-010 |
-| ⏳ | Três maçãs! | `atividades/nu-somar-001_comemora.mp3` | nu-somar-001 |
-| ⏳ | Cinco carros! | `atividades/nu-somar-002_comemora.mp3` | nu-somar-002 |
-| ⏳ | Sete estrelas! | `atividades/nu-somar-003_comemora.mp3` | nu-somar-003 |
-| ⏳ | Dois patos! | `atividades/nu-somar-004_comemora.mp3` | nu-somar-004 |
-| ⏳ | Ficaram dois! | `atividades/nu-tirar-001_comemora.mp3` | nu-tirar-001 |
-| ⏳ | Ficaram dois! | `atividades/nu-tirar-002_comemora.mp3` | nu-tirar-002 |
-| ⏳ | Ficaram quatro! | `atividades/nu-tirar-003_comemora.mp3` | nu-tirar-003 |
-| ⏳ | Ficou uma! | `atividades/nu-tirar-004_comemora.mp3` | nu-tirar-004 |
+| 🤖 | Três maçãs! | `atividades/nu-contar-001_comemora.mp3` | nu-contar-001 |
+| 🤖 | Dois peixes! | `atividades/nu-contar-002_comemora.mp3` | nu-contar-002 |
+| 🤖 | Quatro estrelas! | `atividades/nu-contar-003_comemora.mp3` | nu-contar-003 |
+| 🤖 | Cinco patinhos! | `atividades/nu-contar-004_comemora.mp3` | nu-contar-004 |
+| 🤖 | Uma bola! | `atividades/nu-contar-005_comemora.mp3` | nu-contar-005 |
+| 🤖 | Três carros! | `atividades/nu-contar-006_comemora.mp3` | nu-contar-006 |
+| 🤖 | Três! | `atividades/nu-quant-001_comemora.mp3` | nu-quant-001 |
+| 🤖 | Dois! | `atividades/nu-quant-002_comemora.mp3` | nu-quant-002 |
+| 🤖 | Cinco! | `atividades/nu-quant-003_comemora.mp3` | nu-quant-003 |
+| 🤖 | Quatro! | `atividades/nu-quant-004_comemora.mp3` | nu-quant-004 |
+| 🤖 | Sete! | `atividades/nu-quant-005_comemora.mp3` | nu-quant-005 |
+| 🤖 | Cinco! | `atividades/nu-quant-006_comemora.mp3` | nu-quant-006 |
+| 🤖 | Zero! | `atividades/nu-tracar-00_comemora.mp3` | nu-tracar-00 |
+| 🤖 | Um! | `atividades/nu-tracar-01_comemora.mp3` | nu-tracar-01 |
+| 🤖 | Dois! | `atividades/nu-tracar-02_comemora.mp3` | nu-tracar-02 |
+| 🤖 | Três! | `atividades/nu-tracar-03_comemora.mp3` | nu-tracar-03 |
+| 🤖 | Quatro! | `atividades/nu-tracar-04_comemora.mp3` | nu-tracar-04 |
+| 🤖 | Cinco! | `atividades/nu-tracar-05_comemora.mp3` | nu-tracar-05 |
+| 🤖 | Seis! | `atividades/nu-tracar-06_comemora.mp3` | nu-tracar-06 |
+| 🤖 | Sete! | `atividades/nu-tracar-07_comemora.mp3` | nu-tracar-07 |
+| 🤖 | Oito! | `atividades/nu-tracar-08_comemora.mp3` | nu-tracar-08 |
+| 🤖 | Nove! | `atividades/nu-tracar-09_comemora.mp3` | nu-tracar-09 |
+| 🤖 | Dez! | `atividades/nu-tracar-10_comemora.mp3` | nu-tracar-10 |
+| 🤖 | Seis peixinhos! | `atividades/nu-contar-007_comemora.mp3` | nu-contar-007 |
+| 🤖 | Oito balões! | `atividades/nu-contar-008_comemora.mp3` | nu-contar-008 |
+| 🤖 | Dez flores! | `atividades/nu-contar-009_comemora.mp3` | nu-contar-009 |
+| 🤖 | Sete joaninhas! | `atividades/nu-contar-010_comemora.mp3` | nu-contar-010 |
+| 🤖 | Três maçãs! | `atividades/nu-somar-001_comemora.mp3` | nu-somar-001 |
+| 🤖 | Cinco carros! | `atividades/nu-somar-002_comemora.mp3` | nu-somar-002 |
+| 🤖 | Sete estrelas! | `atividades/nu-somar-003_comemora.mp3` | nu-somar-003 |
+| 🤖 | Dois patos! | `atividades/nu-somar-004_comemora.mp3` | nu-somar-004 |
+| 🤖 | Ficaram dois! | `atividades/nu-tirar-001_comemora.mp3` | nu-tirar-001 |
+| 🤖 | Ficaram dois! | `atividades/nu-tirar-002_comemora.mp3` | nu-tirar-002 |
+| 🤖 | Ficaram quatro! | `atividades/nu-tirar-003_comemora.mp3` | nu-tirar-003 |
+| 🤖 | Ficou uma! | `atividades/nu-tirar-004_comemora.mp3` | nu-tirar-004 |
 
 ## Enunciados — dia-a-dia (52/52)
 
@@ -1585,57 +1585,57 @@ com licença clara e registrada.
 | 🤖 | broto | `palavras/broto.mp3` |  |
 | 🤖 | pintinho | `palavras/pintinho.mp3` |  |
 
-## Comemorações — dia-a-dia (0/47)
+## Comemorações — dia-a-dia (47/47)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Isso, o nariz! | `atividades/dd-corpo-001_comemora.mp3` | dd-corpo-001 |
-| ⏳ | Isso, a orelha! | `atividades/dd-corpo-002_comemora.mp3` | dd-corpo-002 |
-| ⏳ | Isso, a mão! | `atividades/dd-corpo-003_comemora.mp3` | dd-corpo-003 |
-| ⏳ | Isso, o pé! | `atividades/dd-corpo-004_comemora.mp3` | dd-corpo-004 |
-| ⏳ | Isso, o olho! | `atividades/dd-corpo-005_comemora.mp3` | dd-corpo-005 |
-| ⏳ | Nariz! | `atividades/dd-corpo-toque-nariz_comemora.mp3` | dd-corpo-toque-nariz |
-| ⏳ | Olhos! | `atividades/dd-corpo-toque-olhos_comemora.mp3` | dd-corpo-toque-olhos |
-| ⏳ | Boca! | `atividades/dd-corpo-toque-boca_comemora.mp3` | dd-corpo-toque-boca |
-| ⏳ | Orelha! | `atividades/dd-corpo-toque-orelha_comemora.mp3` | dd-corpo-toque-orelha |
-| ⏳ | Cabelo! | `atividades/dd-corpo-toque-cabelo_comemora.mp3` | dd-corpo-toque-cabelo |
-| ⏳ | Mão! | `atividades/dd-corpo-toque-mao_comemora.mp3` | dd-corpo-toque-mao |
-| ⏳ | Pé! | `atividades/dd-corpo-toque-pe_comemora.mp3` | dd-corpo-toque-pe |
-| ⏳ | Barriga! | `atividades/dd-corpo-toque-barriga_comemora.mp3` | dd-corpo-toque-barriga |
-| ⏳ | Cabeça! | `atividades/dd-corpo-toque-cabeca_comemora.mp3` | dd-corpo-toque-cabeca |
-| ⏳ | Braço! | `atividades/dd-corpo-toque-braco_comemora.mp3` | dd-corpo-toque-braco |
-| ⏳ | Perna! | `atividades/dd-corpo-toque-perna_comemora.mp3` | dd-corpo-toque-perna |
-| ⏳ | Sabonete! | `atividades/dd-higiene-001_comemora.mp3` | dd-higiene-001 |
-| ⏳ | Escova de dente! | `atividades/dd-higiene-002_comemora.mp3` | dd-higiene-002 |
-| ⏳ | Lixo no lixo! | `atividades/dd-higiene-003_comemora.mp3` | dd-higiene-003 |
-| ⏳ | Tudo guardado! | `atividades/dd-higiene-004_comemora.mp3` | dd-higiene-004 |
-| ⏳ | Cesta cheia de frutas! | `atividades/dd-alimentos-001_comemora.mp3` | dd-alimentos-001 |
-| ⏳ | Muito bem! | `atividades/dd-alimentos-002_comemora.mp3` | dd-alimentos-002 |
-| ⏳ | A maçã é de comer! | `atividades/dd-alimentos-003_comemora.mp3` | dd-alimentos-003 |
-| ⏳ | Leite é de beber! | `atividades/dd-alimentos-004_comemora.mp3` | dd-alimentos-004 |
-| ⏳ | De noite tem lua! | `atividades/dd-tempo-001_comemora.mp3` | dd-tempo-001 |
-| ⏳ | De dia tem sol! | `atividades/dd-tempo-002_comemora.mp3` | dd-tempo-002 |
-| ⏳ | De noite a gente dorme! | `atividades/dd-tempo-003_comemora.mp3` | dd-tempo-003 |
-| ⏳ | Depois vem o pintinho! | `atividades/dd-tempo-004_comemora.mp3` | dd-tempo-004 |
-| ⏳ | Vem a flor! | `atividades/dd-tempo-005_comemora.mp3` | dd-tempo-005 |
-| ⏳ | Um real! | `atividades/dd-dinheiro-001_comemora.mp3` | dd-dinheiro-001 |
-| ⏳ | Dois reais! | `atividades/dd-dinheiro-002_comemora.mp3` | dd-dinheiro-002 |
-| ⏳ | Isso é dinheiro! | `atividades/dd-dinheiro-003_comemora.mp3` | dd-dinheiro-003 |
-| ⏳ | Dá para comprar a bala! | `atividades/dd-dinheiro-004_comemora.mp3` | dd-dinheiro-004 |
-| ⏳ | Dá para comprar o sorvete! | `atividades/dd-dinheiro-005_comemora.mp3` | dd-dinheiro-005 |
-| ⏳ | Pronto para brincar! | `atividades/dd-vestir-001_comemora.mp3` | dd-vestir-001 |
-| ⏳ | Bem quentinho! | `atividades/dd-vestir-002_comemora.mp3` | dd-vestir-002 |
-| ⏳ | Pronto para o sol! | `atividades/dd-vestir-003_comemora.mp3` | dd-vestir-003 |
-| ⏳ | Pronta para a festa! | `atividades/dd-vestir-004_comemora.mp3` | dd-vestir-004 |
-| ⏳ | Pronto para a escola! | `atividades/dd-vestir-005_comemora.mp3` | dd-vestir-005 |
-| ⏳ | Pronta para passear! | `atividades/dd-vestir-006_comemora.mp3` | dd-vestir-006 |
-| ⏳ | Pão no carrinho! | `atividades/dd-mercado-001_comemora.mp3` | dd-mercado-001 |
-| ⏳ | Leite no carrinho! | `atividades/dd-mercado-002_comemora.mp3` | dd-mercado-002 |
-| ⏳ | Frutas no carrinho! | `atividades/dd-mercado-003_comemora.mp3` | dd-mercado-003 |
-| ⏳ | Compras feitas! | `atividades/dd-mercado-004_comemora.mp3` | dd-mercado-004 |
-| ⏳ | No mercado! | `atividades/dd-mercado-005_comemora.mp3` | dd-mercado-005 |
-| ⏳ | Quarto arrumado! | `atividades/dd-arrumar-001_comemora.mp3` | dd-arrumar-001 |
-| ⏳ | Tudo no lugar! | `atividades/dd-arrumar-002_comemora.mp3` | dd-arrumar-002 |
+| 🤖 | Isso, o nariz! | `atividades/dd-corpo-001_comemora.mp3` | dd-corpo-001 |
+| 🤖 | Isso, a orelha! | `atividades/dd-corpo-002_comemora.mp3` | dd-corpo-002 |
+| 🤖 | Isso, a mão! | `atividades/dd-corpo-003_comemora.mp3` | dd-corpo-003 |
+| 🤖 | Isso, o pé! | `atividades/dd-corpo-004_comemora.mp3` | dd-corpo-004 |
+| 🤖 | Isso, o olho! | `atividades/dd-corpo-005_comemora.mp3` | dd-corpo-005 |
+| 🤖 | Nariz! | `atividades/dd-corpo-toque-nariz_comemora.mp3` | dd-corpo-toque-nariz |
+| 🤖 | Olhos! | `atividades/dd-corpo-toque-olhos_comemora.mp3` | dd-corpo-toque-olhos |
+| 🤖 | Boca! | `atividades/dd-corpo-toque-boca_comemora.mp3` | dd-corpo-toque-boca |
+| 🤖 | Orelha! | `atividades/dd-corpo-toque-orelha_comemora.mp3` | dd-corpo-toque-orelha |
+| 🤖 | Cabelo! | `atividades/dd-corpo-toque-cabelo_comemora.mp3` | dd-corpo-toque-cabelo |
+| 🤖 | Mão! | `atividades/dd-corpo-toque-mao_comemora.mp3` | dd-corpo-toque-mao |
+| 🤖 | Pé! | `atividades/dd-corpo-toque-pe_comemora.mp3` | dd-corpo-toque-pe |
+| 🤖 | Barriga! | `atividades/dd-corpo-toque-barriga_comemora.mp3` | dd-corpo-toque-barriga |
+| 🤖 | Cabeça! | `atividades/dd-corpo-toque-cabeca_comemora.mp3` | dd-corpo-toque-cabeca |
+| 🤖 | Braço! | `atividades/dd-corpo-toque-braco_comemora.mp3` | dd-corpo-toque-braco |
+| 🤖 | Perna! | `atividades/dd-corpo-toque-perna_comemora.mp3` | dd-corpo-toque-perna |
+| 🤖 | Sabonete! | `atividades/dd-higiene-001_comemora.mp3` | dd-higiene-001 |
+| 🤖 | Escova de dente! | `atividades/dd-higiene-002_comemora.mp3` | dd-higiene-002 |
+| 🤖 | Lixo no lixo! | `atividades/dd-higiene-003_comemora.mp3` | dd-higiene-003 |
+| 🤖 | Tudo guardado! | `atividades/dd-higiene-004_comemora.mp3` | dd-higiene-004 |
+| 🤖 | Cesta cheia de frutas! | `atividades/dd-alimentos-001_comemora.mp3` | dd-alimentos-001 |
+| 🤖 | Muito bem! | `atividades/dd-alimentos-002_comemora.mp3` | dd-alimentos-002 |
+| 🤖 | A maçã é de comer! | `atividades/dd-alimentos-003_comemora.mp3` | dd-alimentos-003 |
+| 🤖 | Leite é de beber! | `atividades/dd-alimentos-004_comemora.mp3` | dd-alimentos-004 |
+| 🤖 | De noite tem lua! | `atividades/dd-tempo-001_comemora.mp3` | dd-tempo-001 |
+| 🤖 | De dia tem sol! | `atividades/dd-tempo-002_comemora.mp3` | dd-tempo-002 |
+| 🤖 | De noite a gente dorme! | `atividades/dd-tempo-003_comemora.mp3` | dd-tempo-003 |
+| 🤖 | Depois vem o pintinho! | `atividades/dd-tempo-004_comemora.mp3` | dd-tempo-004 |
+| 🤖 | Vem a flor! | `atividades/dd-tempo-005_comemora.mp3` | dd-tempo-005 |
+| 🤖 | Um real! | `atividades/dd-dinheiro-001_comemora.mp3` | dd-dinheiro-001 |
+| 🤖 | Dois reais! | `atividades/dd-dinheiro-002_comemora.mp3` | dd-dinheiro-002 |
+| 🤖 | Isso é dinheiro! | `atividades/dd-dinheiro-003_comemora.mp3` | dd-dinheiro-003 |
+| 🤖 | Dá para comprar a bala! | `atividades/dd-dinheiro-004_comemora.mp3` | dd-dinheiro-004 |
+| 🤖 | Dá para comprar o sorvete! | `atividades/dd-dinheiro-005_comemora.mp3` | dd-dinheiro-005 |
+| 🤖 | Pronto para brincar! | `atividades/dd-vestir-001_comemora.mp3` | dd-vestir-001 |
+| 🤖 | Bem quentinho! | `atividades/dd-vestir-002_comemora.mp3` | dd-vestir-002 |
+| 🤖 | Pronto para o sol! | `atividades/dd-vestir-003_comemora.mp3` | dd-vestir-003 |
+| 🤖 | Pronta para a festa! | `atividades/dd-vestir-004_comemora.mp3` | dd-vestir-004 |
+| 🤖 | Pronto para a escola! | `atividades/dd-vestir-005_comemora.mp3` | dd-vestir-005 |
+| 🤖 | Pronta para passear! | `atividades/dd-vestir-006_comemora.mp3` | dd-vestir-006 |
+| 🤖 | Pão no carrinho! | `atividades/dd-mercado-001_comemora.mp3` | dd-mercado-001 |
+| 🤖 | Leite no carrinho! | `atividades/dd-mercado-002_comemora.mp3` | dd-mercado-002 |
+| 🤖 | Frutas no carrinho! | `atividades/dd-mercado-003_comemora.mp3` | dd-mercado-003 |
+| 🤖 | Compras feitas! | `atividades/dd-mercado-004_comemora.mp3` | dd-mercado-004 |
+| 🤖 | No mercado! | `atividades/dd-mercado-005_comemora.mp3` | dd-mercado-005 |
+| 🤖 | Quarto arrumado! | `atividades/dd-arrumar-001_comemora.mp3` | dd-arrumar-001 |
+| 🤖 | Tudo no lugar! | `atividades/dd-arrumar-002_comemora.mp3` | dd-arrumar-002 |
 
 ## Enunciados — brincar (33/33)
 
@@ -1675,20 +1675,20 @@ com licença clara e registrada.
 | 🤖 | Dance com a Bia! | `atividades/danca_comece.mp3` | br-danca-01 |
 | 🤖 | Ache os pares! | `atividades/memoria_ache_pares.mp3` | br-memoria-01 |
 
-## Livrinho (frases das páginas) (7/10)
+## Livrinho (frases das páginas) (10/10)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | A vaca mora na fazenda. | `atividades/br-livro-01_historia.mp3` | br-livro-01 |
+| 🤖 | A vaca mora na fazenda. | `atividades/br-livro-01_historia.mp3` | br-livro-01 |
 | 🤖 | A galinha botou um ovo. | `atividades/br-livro-02_historia.mp3` | br-livro-02 |
 | 🤖 | O gato dorme no sofá. | `atividades/br-livro-03_historia.mp3` | br-livro-03 |
-| ⏳ | O peixe nada no mar. | `atividades/br-livro-04_historia.mp3` | br-livro-04 |
+| 🤖 | O peixe nada no mar. | `atividades/br-livro-04_historia.mp3` | br-livro-04 |
 | 🤖 | No parque eu brinco de bola. | `atividades/br-livro-05_historia.mp3` | br-livro-05 |
 | 🤖 | A vovó fez um bolo. | `atividades/br-livro-06_historia.mp3` | br-livro-06 |
 | 🤖 | Hora de dormir com o ursinho. | `atividades/br-livro-07_historia.mp3` | br-livro-07 |
 | 🤖 | O barco passeia no mar. | `atividades/br-livro-08_historia.mp3` | br-livro-08 |
 | 🤖 | O passarinho canta na árvore. | `atividades/br-livro-09_historia.mp3` | br-livro-09 |
-| ⏳ | A maçã é uma fruta gostosa. | `atividades/br-livro-10_historia.mp3` | br-livro-10 |
+| 🤖 | A maçã é uma fruta gostosa. | `atividades/br-livro-10_historia.mp3` | br-livro-10 |
 
 ## Ilustrações (trocar emoji por SVG próprio)
 
