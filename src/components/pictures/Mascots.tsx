@@ -325,10 +325,34 @@ function Bia({ mood }: { mood: MascotMood }) {
   return (
     <>
       {/* asas */}
-      <ellipse cx="52" cy="62" rx="34" ry="24" fill="#DCEEFB" stroke={INK} strokeWidth={4} transform="rotate(-25 52 62)" />
-      <ellipse cx="148" cy="62" rx="34" ry="24" fill="#DCEEFB" stroke={INK} strokeWidth={4} transform="rotate(25 148 62)" />
+      <ellipse
+        cx="52"
+        cy="62"
+        rx="34"
+        ry="24"
+        fill="#DCEEFB"
+        stroke={INK}
+        strokeWidth={4}
+        transform="rotate(-25 52 62)"
+      />
+      <ellipse
+        cx="148"
+        cy="62"
+        rx="34"
+        ry="24"
+        fill="#DCEEFB"
+        stroke={INK}
+        strokeWidth={4}
+        transform="rotate(25 148 62)"
+      />
       {/* antenas */}
-      <path d="M84 50 Q76 24 62 18 M116 50 Q124 24 138 18" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path
+        d="M84 50 Q76 24 62 18 M116 50 Q124 24 138 18"
+        stroke={INK}
+        strokeWidth={4}
+        fill="none"
+        strokeLinecap="round"
+      />
       <circle cx="60" cy="17" r="8" fill="#5B3A29" stroke={INK} strokeWidth={3} />
       <circle cx="140" cy="17" r="8" fill="#5B3A29" stroke={INK} strokeWidth={3} />
       {/* corpo redondo com listras */}

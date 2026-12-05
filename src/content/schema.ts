@@ -303,7 +303,16 @@ const Dance = z.object({
   dance: z.object({ moves: z.array(z.enum(DANCE_MOVES)).min(2).max(4) }),
 });
 
-export const DRESS_PIECES = ['camiseta', 'bermuda', 'calca', 'vestido', 'meia', 'sapato', 'casaco', 'bone'] as const;
+export const DRESS_PIECES = [
+  'camiseta',
+  'bermuda',
+  'calca',
+  'vestido',
+  'meia',
+  'sapato',
+  'casaco',
+  'bone',
+] as const;
 export type DressPiece = (typeof DRESS_PIECES)[number];
 
 /** Vista-se (vida diária): vestir a criança da figura; o sapato vem depois da meia etc. */
@@ -370,7 +379,10 @@ export const Activity = z
         ctx.addIssue({ code: 'custom', message: `${a.id}: pregadores repetidos` });
       const cores = new Set(a.clip.pairs.filter((c) => c.card.startsWith('color:')).map((c) => c.color));
       if (cores.has('vermelho') && cores.has('verde'))
-        ctx.addIssue({ code: 'custom', message: `${a.id}: vermelho e verde juntos confundem quem é daltônico` });
+        ctx.addIssue({
+          code: 'custom',
+          message: `${a.id}: vermelho e verde juntos confundem quem é daltônico`,
+        });
     }
     if (a.type === 'scene') {
       for (const id of Object.keys(a.scene.places ?? {}))
@@ -386,7 +398,10 @@ export const Activity = z
         ctx.addIssue({ code: 'custom', message: `${a.id}: peça de roupa repetida` });
       const embaixo = ps.filter((x) => x === 'bermuda' || x === 'calca' || x === 'vestido');
       if (embaixo.length > 1)
-        ctx.addIssue({ code: 'custom', message: `${a.id}: só uma peça de baixo (bermuda, calça ou vestido)` });
+        ctx.addIssue({
+          code: 'custom',
+          message: `${a.id}: só uma peça de baixo (bermuda, calça ou vestido)`,
+        });
       if (ps.includes('vestido') && ps.includes('camiseta'))
         ctx.addIssue({ code: 'custom', message: `${a.id}: vestido não vai com camiseta` });
     }

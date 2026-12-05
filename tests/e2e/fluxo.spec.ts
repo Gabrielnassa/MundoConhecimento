@@ -152,7 +152,8 @@ test.describe('Mundo do Conhecimento', () => {
         );
       }
     }
-    for (const t of ['puzzle', 'hide', 'clip', 'scene', 'dance', 'memory', 'dress']) expect(tipos, t).toContain(t);
+    for (const t of ['puzzle', 'hide', 'clip', 'scene', 'dance', 'memory', 'dress'])
+      expect(tipos, t).toContain(t);
   });
 
   test('sem nenhum script, fonte ou estilo de outro site', async ({ page }) => {

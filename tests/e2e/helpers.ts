@@ -108,7 +108,9 @@ export async function solveCurrent(page: Page) {
     const pecas = act.dress?.pieces ?? [];
     const figura = page.getByTestId('figura-vestir');
     for (let k = 0; k < pecas.length && (await page.locator('[data-roupa]').count()); k++) {
-      const vestidas = ((await figura.getAttribute('data-vestidas')) ?? '').split(' ').filter(Boolean) as Roupa[];
+      const vestidas = ((await figura.getAttribute('data-vestidas')) ?? '')
+        .split(' ')
+        .filter(Boolean) as Roupa[];
       const vistas = (await page
         .locator('[data-roupa]')
         .evaluateAll((els) => els.map((e) => e.getAttribute('data-roupa')))) as Roupa[];

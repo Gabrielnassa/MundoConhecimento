@@ -75,15 +75,13 @@ export function MemoryActivity({ activity, planned, onSolved, setReplay }: Activ
       sfx.play('estrela');
       if (next.size * 2 === deck.length) {
         done.current = true;
-        void voice
-          .speak(nameSpeech(card.text))
-          .then(() =>
-            onSolved({
-              result: 'correct',
-              errors: misses,
-              responseTimeMs: performance.now() - start.current,
-            }),
-          );
+        void voice.speak(nameSpeech(card.text)).then(() =>
+          onSolved({
+            result: 'correct',
+            errors: misses,
+            responseTimeMs: performance.now() - start.current,
+          }),
+        );
       } else {
         void voice.sequence([nameSpeech(card.text), FRASES.memoriaPar]);
       }

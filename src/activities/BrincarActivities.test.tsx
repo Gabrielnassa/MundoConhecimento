@@ -229,7 +229,10 @@ describe('Livrinho', () => {
 
 describe('Livrinho: lugar de cada figura', () => {
   it('na praia, peixe e barco ficam na água; a concha, na areia', () => {
-    const [peixe, barco, concha] = posicoes('mar', ['peixe', 'barco', 'concha'], { peixe: 'agua', barco: 'agua' });
+    const [peixe, barco, concha] = posicoes('mar', ['peixe', 'barco', 'concha'], {
+      peixe: 'agua',
+      barco: 'agua',
+    });
     expect(peixe![1]).toBeLessThan(70);
     expect(barco![1]).toBeLessThan(70);
     expect(concha![1]).toBeGreaterThan(80);

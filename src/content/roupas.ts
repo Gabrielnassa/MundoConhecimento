@@ -4,15 +4,7 @@
  * casaco, depois da camiseta ou do vestido). Sem imports: os scripts do Node
  * (falas.mjs) também leem este arquivo.
  */
-export type Roupa =
-  | 'camiseta'
-  | 'bermuda'
-  | 'calca'
-  | 'vestido'
-  | 'meia'
-  | 'sapato'
-  | 'casaco'
-  | 'bone';
+export type Roupa = 'camiseta' | 'bermuda' | 'calca' | 'vestido' | 'meia' | 'sapato' | 'casaco' | 'bone';
 
 export const ROUPAS: Record<Roupa, { nome: string; emoji: string; antes: Roupa[] }> = {
   camiseta: { nome: 'camiseta', emoji: '👕', antes: [] },

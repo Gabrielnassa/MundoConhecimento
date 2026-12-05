@@ -8,16 +8,7 @@
 import { audioSettings, getAudioContext } from './context';
 
 export type SfxName =
-  | 'acerto'
-  | 'bloop'
-  | 'fanfarra'
-  | 'pop'
-  | 'conta'
-  | 'estrela'
-  | 'festa'
-  | 'tum'
-  | 'tac'
-  | 'woosh';
+  'acerto' | 'bloop' | 'fanfarra' | 'pop' | 'conta' | 'estrela' | 'festa' | 'tum' | 'tac' | 'woosh';
 
 type Note = {
   freq: number;

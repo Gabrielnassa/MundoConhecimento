@@ -52,7 +52,9 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
 
   useEffect(() => {
     const primeiro = pregadores[0];
-    void voice.sequence(primeiro ? [promptPhrase(activity), nameSpeech(primeiro.name)] : [promptPhrase(activity)]);
+    void voice.sequence(
+      primeiro ? [promptPhrase(activity), nameSpeech(primeiro.name)] : [promptPhrase(activity)],
+    );
   }, [activity, pregadores]);
 
   useEffect(() => {
@@ -89,7 +91,10 @@ export function ClipActivity({ activity, planned, onSolved, onMiss, setReplay }:
                   data-pin={item.id}
                   aria-label={item.name}
                   onClick={() => void voice.speak(nameSpeech(item.name))}
-                  className={cn('relative h-full w-24 touch-none sm:w-28', wiggle > 0 && !reduce && 'balancar')}
+                  className={cn(
+                    'relative h-full w-24 touch-none sm:w-28',
+                    wiggle > 0 && !reduce && 'balancar',
+                  )}
                   {...drag.handlers}
                 >
                   <ClothespinSvg cor={item.color} label={item.label} simbolo={simbolo(item)} />

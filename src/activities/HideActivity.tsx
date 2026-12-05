@@ -115,7 +115,11 @@ export function HideActivity({ activity, planned, onSolved, onMiss, setReplay }:
   return (
     <ActivityFrame text={activity.prompt.text}>
       <div className="flex w-full max-w-3xl flex-col items-center" data-testid="esconde" data-fase={fase}>
-        <div className="flex justify-center gap-5 pt-28 sm:gap-10 sm:pt-32" role="group" aria-label="Onde está?">
+        <div
+          className="flex justify-center gap-5 pt-28 sm:gap-10 sm:pt-32"
+          role="group"
+          aria-label="Onde está?"
+        >
           {ordem.map((c, i) => {
             const st = stateFor(c);
             const temObjeto = c === alvo;
@@ -160,7 +164,10 @@ export function HideActivity({ activity, planned, onSolved, onMiss, setReplay }:
           })}
         </div>
         {/* mesa */}
-        <div className="borda-crianca -mt-1 h-5 w-full max-w-xl rounded-full bg-[#e3b98f]" aria-hidden="true" />
+        <div
+          className="borda-crianca -mt-1 h-5 w-full max-w-xl rounded-full bg-[#e3b98f]"
+          aria-hidden="true"
+        />
       </div>
     </ActivityFrame>
   );

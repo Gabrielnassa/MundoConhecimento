@@ -20,7 +20,11 @@ export function Despedida({ mascot, onBack }: { mascot: string; onBack: () => vo
         className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-5 overflow-y-auto p-6 text-center"
         data-testid="despedida"
       >
-        <Mascot id={mascot} mood="dormindo" className="h-[clamp(7rem,28vh,13rem)] w-[clamp(7rem,28vh,13rem)]" />
+        <Mascot
+          id={mascot}
+          mood="dormindo"
+          className="h-[clamp(7rem,28vh,13rem)] w-[clamp(7rem,28vh,13rem)]"
+        />
         <h1 className="text-[1.6em] font-semibold">Que bom brincar com você! Até logo!</h1>
         <BigButton tom="azul" className="min-w-56 text-[1.2em]" onClick={onBack} falar={FRASES.voltarMundo}>
           🌍 Voltar ao mundo

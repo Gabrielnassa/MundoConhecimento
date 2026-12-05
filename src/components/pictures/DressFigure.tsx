@@ -62,13 +62,19 @@ export function DressFigure({ vestidas }: { vestidas: readonly Roupa[] }) {
         )}
         {tem('camiseta') && (
           <>
-            <path d="M104 124 L196 124 L222 168 L200 180 L194 166 L194 252 L106 252 L106 166 L100 180 L78 168 Z" fill="#7fb8e8" />
+            <path
+              d="M104 124 L196 124 L222 168 L200 180 L194 166 L194 252 L106 252 L106 166 L100 180 L78 168 Z"
+              fill="#7fb8e8"
+            />
             <path d="M132 124 Q150 140 168 124" fill="none" />
           </>
         )}
         {tem('casaco') && (
           <>
-            <path d="M102 120 L198 120 L230 252 L204 258 L196 200 L196 262 L104 262 L104 200 L96 258 L70 252 Z" fill="#2e9d4a" />
+            <path
+              d="M102 120 L198 120 L230 252 L204 258 L196 200 L196 262 L104 262 L104 200 L96 258 L70 252 Z"
+              fill="#2e9d4a"
+            />
             <path d="M150 124 L150 262" strokeWidth={4} />
             <circle cx={150} cy={160} r={4} fill={INK} stroke="none" />
             <circle cx={150} cy={200} r={4} fill={INK} stroke="none" />
