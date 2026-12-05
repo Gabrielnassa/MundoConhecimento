@@ -249,6 +249,22 @@ Pedido do usuário: mais festa no acerto, recompensa melhor, música infantil e
   no app"; preferimos motivação boa: o limite diário e o "Descansar" ficam, e
   as dicas para casa levam a brincadeira para fora da tela.
 
+### Previsibilidade: rotina, aviso de troca e modo calmo
+
+Para crianças autistas (e muitas com SD), saber **o que vem agora e depois**
+diminui a ansiedade nas trocas; agendas visuais são uma prática baseada em
+evidência no autismo (suportes visuais, NPDC).
+
+- **Minha rotina:** cartão grande "Agora" e menor "Depois", com figura, texto e
+  voz; a criança toca em ✅ "Feito!" e a rotina anda. Embaixo, o dia inteiro,
+  com os passos feitos marcados. O adulto escolhe os passos (19 opções:
+  acordar, escola, terapia, remédio, banho, dormir...). Recomeça a cada dia.
+- **Aviso de troca:** na penúltima atividade a voz diz "Mais uma e acabou!" e
+  a última fruta da barra ganha uma bandeirinha 🏁: o fim não pega de surpresa.
+- **Modo calmo:** desliga a musiquinha, o confete, a música de fundo e o
+  movimento, e baixa o volume, para quem se incomoda com estímulo (hiper-
+  sensibilidade sensorial é comum no autismo). Cada item também tem chave própria.
+
 ## Limitações
 
 - As imagens ainda são **emojis**. O _See and Learn_ recomenda fotos reais e

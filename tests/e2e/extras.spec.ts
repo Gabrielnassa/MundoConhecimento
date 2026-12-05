@@ -69,6 +69,17 @@ test('Desenhar, Cantar, Falar com figuras e Meus amigos', async ({ page }) => {
   await expect(page.getByTestId('falar-frase')).toBeEnabled();
   await page.getByTestId('voltar').click();
 
+  // Minha rotina: agora → feito → o "depois" vira "agora".
+  await page.getByTestId('extra-rotina').click();
+  await expect(page.getByTestId('agora')).toHaveAttribute('data-passo', 'acordar');
+  await expect(page.getByTestId('depois')).toHaveAttribute('data-passo', 'escovar');
+  expect(await smallTargets(page), 'alvos < 64 px na rotina').toEqual([]);
+  await page.getByTestId('feito').click();
+  await expect(page.locator('[data-testid=agora][data-passo=escovar]')).toBeVisible();
+  await expect(page.getByTestId('agora')).toHaveCount(1);
+  await expect(page.locator('[data-testid=dia] [data-feito]')).toHaveCount(1);
+  await page.getByTestId('voltar').click();
+
   // Meus amigos: sem estrelas ainda, mostra quanto falta para o primeiro.
   await page.getByTestId('extra-amigos').click();
   await expect(page.getByTestId('proximo-amigo')).toBeVisible();

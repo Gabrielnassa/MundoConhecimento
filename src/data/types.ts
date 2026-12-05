@@ -64,6 +64,8 @@ export type ChildSettings = {
   fonoMode?: boolean;
   /** Sons em foco escolhidos pela fono (ex.: ["p", "m", "a"]). Vazio = sequência padrão. */
   speechTargets?: string[];
+  /** Passos da "Minha rotina" (ids de `content/rotina.ts`), escolhidos pelo adulto. */
+  routine?: string[];
   updatedAt: string;
   synced: Synced;
 };

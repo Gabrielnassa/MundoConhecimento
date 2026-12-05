@@ -167,6 +167,11 @@ export const EXTRAS = {
   prancha: p('Fale com figuras!', 'extras/prancha.mp3'),
   toqueFigura: p('Toque nas figuras!', 'extras/toque_figura.mp3'),
   maisUma: p('Mais uma e acabou!', 'extras/mais_uma.mp3'),
+  rotina: p('Minha rotina!', 'extras/rotina.mp3'),
+  agora: p('Agora:', 'extras/agora.mp3'),
+  depois: p('Depois:', 'extras/depois.mp3'),
+  feito: p('Feito! Muito bem!', 'extras/feito.mp3'),
+  rotinaPronta: p('Tudo feito hoje!', 'extras/rotina_pronta.mp3'),
 };
 
 export const COLECAO = {

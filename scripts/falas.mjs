@@ -20,6 +20,7 @@ const { AMIGOS } = await import(ROOT + 'src/content/amigos.ts');
 const { CONTORNOS, CORES_DESENHO } = await import(ROOT + 'src/content/desenhos.ts');
 const { CANTIGAS } = await import(ROOT + 'src/content/cantigas.ts');
 const { PRANCHA } = await import(ROOT + 'src/content/prancha.ts');
+const { PASSOS_ROTINA } = await import(ROOT + 'src/content/rotina.ts');
 
 /** Arquivos que existem em public/audio/ (manifest) e quais deles são voz sintética. */
 export function audioStatus() {
@@ -83,6 +84,10 @@ export function listarFalas() {
       rec.pranchaSpeech,
     ))
       add('Prancha de comunicação', f.text, f.file);
+  for (const p of PASSOS_ROTINA) {
+    const f = rec.rotinaSpeech(p);
+    add('Minha rotina (passos do dia)', f.text, f.file);
+  }
   for (const p of Object.values(phrases.COLECAO)) add('Coleção e calendário', p.text, p.file);
   for (let n = 0; n <= 20; n++) {
     const p = phrases.numeroFalado(n);

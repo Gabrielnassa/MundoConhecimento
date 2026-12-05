@@ -122,6 +122,9 @@ export const repo = {
       }
     }
     await tx.done;
+    // Marcas locais da criança (amigos já vistos, rotina do dia...).
+    const meta = await db.getAllKeys('meta');
+    for (const k of meta) if (String(k).endsWith(`:${childId}`)) await db.delete('meta', k);
     await repo.queueDeletion('child', childId);
   },
 

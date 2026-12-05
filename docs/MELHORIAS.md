@@ -23,11 +23,11 @@ Ordem sugerida: do que mais ajuda a criança para o que é mais trabalhoso.
 
 ## 3. Autismo e rotina
 
-- **Agenda visual:** "primeiro → depois" e a rotina do dia (acordar, escola,
-  banho, dormir) com figuras, montada pelo adulto.
-- **Aviso de troca:** "Mais uma e acabou" antes do fim da sessão, com figura.
-- **Ajustes sensoriais:** desligar o confete e a música de festa
-  separadamente; tela com menos cores; sons mais baixos.
+- ✅ **Agenda visual:** lugar "Minha rotina" (agora → depois, o dia todo com
+  figuras), passos escolhidos pelo adulto.
+- ✅ **Aviso de troca:** "Mais uma e acabou!" na penúltima atividade, com 🏁.
+- ✅ **Ajustes sensoriais:** musiquinha e confete separados + "Modo calmo".
+- **Ainda falta:** tela com menos cores (tema de contraste suave).
 
 ## 4. O adulto personaliza
 

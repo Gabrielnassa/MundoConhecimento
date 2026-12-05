@@ -63,4 +63,10 @@ export const cantigaSpeech = (c: { id: string; nome: string }): Spoken => ({
 });
 
 /** Figura ou categoria da prancha de comunicação (frase curta: "Quero", "Água"). */
+/** Passo da "Minha rotina". */
+export const rotinaSpeech = (p: { id: string; texto: string }): Spoken => ({
+  text: `${p.texto}!`,
+  file: `rotina/${p.id}.mp3`,
+});
+
 export const pranchaSpeech = (texto: string): Spoken => ({ text: texto, file: `prancha/${slug(texto)}.mp3` });

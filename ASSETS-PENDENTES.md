@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **914 de 1460** com arquivo: 0 gravados por pessoa, 914 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **914 de 1485** com arquivo: 0 gravados por pessoa, 914 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -160,7 +160,7 @@ com licença clara e registrada.
 | 🤖 | 100 estrelas! | `conquistas/cem_estrelas.mp3` |  |
 | 🤖 | Conquista nova! | `conquistas/nova_conquista.mp3` |  |
 
-## Lugares extras (baú, desenho, músicas, prancha) (18/41)
+## Lugares extras (baú, desenho, músicas, prancha) (18/47)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -186,6 +186,12 @@ com licença clara e registrada.
 | ⏳ | Cante junto comigo! | `extras/cante_junto.mp3` |  |
 | ⏳ | Fale com figuras! | `extras/prancha.mp3` |  |
 | ⏳ | Toque nas figuras! | `extras/toque_figura.mp3` |  |
+| ⏳ | Mais uma e acabou! | `extras/mais_uma.mp3` |  |
+| ⏳ | Minha rotina! | `extras/rotina.mp3` |  |
+| ⏳ | Agora: | `extras/agora.mp3` |  |
+| ⏳ | Depois: | `extras/depois.mp3` |  |
+| ⏳ | Feito! Muito bem! | `extras/feito.mp3` |  |
+| ⏳ | Tudo feito hoje! | `extras/rotina_pronta.mp3` |  |
 | 🤖 | Vermelho! | `palavras/vermelho.mp3` |  |
 | 🤖 | Laranja! | `palavras/laranja.mp3` |  |
 | 🤖 | Amarelo! | `palavras/amarelo.mp3` |  |
@@ -311,6 +317,30 @@ com licença clara e registrada.
 | ⏳ | Tomar banho | `prancha/tomar_banho.mp3` |  |
 | ⏳ | Lavar a mão | `prancha/lavar_a_mao.mp3` |  |
 | ⏳ | Abraço | `prancha/abraco.mp3` |  |
+
+## Minha rotina (passos do dia) (0/19)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| ⏳ | Acordar! | `rotina/acordar.mp3` |  |
+| ⏳ | Ir ao banheiro! | `rotina/banheiro.mp3` |  |
+| ⏳ | Escovar os dentes! | `rotina/escovar.mp3` |  |
+| ⏳ | Tomar café! | `rotina/cafe.mp3` |  |
+| ⏳ | Vestir a roupa! | `rotina/vestir.mp3` |  |
+| ⏳ | Tomar o remédio! | `rotina/remedio.mp3` |  |
+| ⏳ | Ir para a escola! | `rotina/escola.mp3` |  |
+| ⏳ | Ir para a terapia! | `rotina/terapia.mp3` |  |
+| ⏳ | Almoçar! | `rotina/almoco.mp3` |  |
+| ⏳ | Descansar! | `rotina/descansar.mp3` |  |
+| ⏳ | Fazer a lição! | `rotina/licao.mp3` |  |
+| ⏳ | Brincar! | `rotina/brincar.mp3` |  |
+| ⏳ | Lanchar! | `rotina/lanche.mp3` |  |
+| ⏳ | Jogar no tablet! | `rotina/tablet.mp3` |  |
+| ⏳ | Tomar banho! | `rotina/banho.mp3` |  |
+| ⏳ | Jantar! | `rotina/jantar.mp3` |  |
+| ⏳ | Pôr o pijama! | `rotina/pijama.mp3` |  |
+| ⏳ | Ouvir uma história! | `rotina/historia.mp3` |  |
+| ⏳ | Dormir! | `rotina/dormir.mp3` |  |
 
 ## Coleção e calendário (5/5)
 

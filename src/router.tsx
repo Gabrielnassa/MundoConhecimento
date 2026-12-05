@@ -49,6 +49,7 @@ const PranchaPage = lazy(() =>
   import('./features/child/PranchaPage').then((m) => ({ default: m.PranchaPage })),
 );
 const AmigosPage = lazy(() => import('./features/child/AmigosPage').then((m) => ({ default: m.AmigosPage })));
+const RotinaPage = lazy(() => import('./features/child/RotinaPage').then((m) => ({ default: m.RotinaPage })));
 const DesignPage = lazy(() => import('./features/DesignPage').then((m) => ({ default: m.DesignPage })));
 
 const wait = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
@@ -67,6 +68,7 @@ const routes: RouteObject[] = [
       { path: '/cantar', element: wait(<CantarPage />) },
       { path: '/falar-figuras', element: wait(<PranchaPage />) },
       { path: '/amigos', element: wait(<AmigosPage />) },
+      { path: '/rotina', element: wait(<RotinaPage />) },
     ],
   },
   {

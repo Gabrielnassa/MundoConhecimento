@@ -81,8 +81,11 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   da IndexedDB v3, máx. `MAX_DESENHOS`), `/cantar` (`CantarPage`, cantigas de **domínio público** com letra própria em
   `content/cantigas.ts`, tocadas por `audio/cantiga.ts`), `/falar-figuras` (prancha de comunicação, `content/prancha.ts`)
   e `/amigos` (fazendinha: 1 amigo a cada `ESTRELAS_POR_AMIGO` estrelas, `content/amigos.ts`; o baú do fim da sessão
-  mostra os novos, `takeNewFriends`). Nunca usar músicas, nomes ou personagens de marcas (ex.: Galinha Pintadinha).
+  mostra os novos, `takeNewFriends`) e `/rotina` (agenda visual agora → depois, passos em `content/rotina.ts`,
+  escolhidos em Configurações → Minha rotina = `settings.routine`; o dia fica na `meta` `rotinaDia:<id>`). Nunca usar músicas, nomes ou personagens de marcas (ex.: Galinha Pintadinha).
 - Acerto: confete pequeno + `sfx.musiquinha()` (jingles sintetizados); sequência de acertos = confete grande.
+  Ajustes sensoriais por criança: `jinglesOn`, `confettiOn` e o botão "Modo calmo" (Configurações).
+  Penúltima atividade da sessão: "Mais uma e acabou!" e 🏁 na última fruta (`ProgressFruits ultima`).
 
 ## Documentos
 

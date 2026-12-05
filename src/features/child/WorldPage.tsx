@@ -20,6 +20,7 @@ const EXTRAS_MUNDO = [
   { to: '/cantar', icone: '🎵', nome: 'Cantar', tom: 'lilas', falar: EXTRAS.cantar },
   { to: '/falar-figuras', icone: '🗣️', nome: 'Falar com figuras', tom: 'azul', falar: EXTRAS.prancha },
   { to: '/amigos', icone: '🏡', nome: 'Meus amigos', tom: 'verde', falar: EXTRAS.meusAmigos },
+  { to: '/rotina', icone: '⏰', nome: 'Minha rotina', tom: 'estrela', falar: EXTRAS.rotina },
 ] as const;
 
 /** Mundo: os lugares (trilhas) como ilhas com mascote. A voz diz o nome ao tocar. */

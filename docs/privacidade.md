@@ -12,18 +12,19 @@ supervisão pelos responsáveis).
 
 ## O que é coletado
 
-| Dado                                                      | Por quê                            | Onde                                 |
-| --------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
-| Apelido da criança (até 20 letras)                        | A voz chama a criança pelo apelido | Aparelho (e nuvem, se houver login)  |
-| Avatar (desenho de bicho)                                 | A criança se reconhece sem ler     | Idem                                 |
-| Faixa de idade (4–5, 6–7, 8–10, outra)                    | Painel e pesquisa                  | Idem                                 |
-| Como a voz fala ("esperta"/"esperto"/neutro)              | Concordância das frases            | Idem                                 |
-| Brincadeiras: atividade, resultado, tempo, nível de apoio | Adaptação e evolução               | Idem                                 |
-| Fala: alvo treinado, duração do som (ms), nota do adulto  | Evolução da fala (fono)            | Idem                                 |
-| Desenhos feitos no lugar "Desenhar" (imagem, até 30)      | A criança rever o que fez          | **Só no aparelho** (não vai à nuvem) |
-| Código pseudônimo (ex.: C-7F3K)                           | Substitui o apelido na pesquisa    | Idem                                 |
-| E-mail e senha do **adulto** (só com Supabase)            | Login                              | Supabase Auth                        |
-| Aceite do termo (versão, data, sim/não para pesquisa)     | Prova do consentimento             | Aparelho (e nuvem)                   |
+| Dado                                                        | Por quê                            | Onde                                 |
+| ----------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| Apelido da criança (até 20 letras)                          | A voz chama a criança pelo apelido | Aparelho (e nuvem, se houver login)  |
+| Avatar (desenho de bicho)                                   | A criança se reconhece sem ler     | Idem                                 |
+| Faixa de idade (4–5, 6–7, 8–10, outra)                      | Painel e pesquisa                  | Idem                                 |
+| Como a voz fala ("esperta"/"esperto"/neutro)                | Concordância das frases            | Idem                                 |
+| Brincadeiras: atividade, resultado, tempo, nível de apoio   | Adaptação e evolução               | Idem                                 |
+| Fala: alvo treinado, duração do som (ms), nota do adulto    | Evolução da fala (fono)            | Idem                                 |
+| Desenhos feitos no lugar "Desenhar" (imagem, até 30)        | A criança rever o que fez          | **Só no aparelho** (não vai à nuvem) |
+| Rotina do dia (passos escolhidos e o que já foi feito hoje) | Agenda visual "Minha rotina"       | **Só no aparelho** (não vai à nuvem) |
+| Código pseudônimo (ex.: C-7F3K)                             | Substitui o apelido na pesquisa    | Idem                                 |
+| E-mail e senha do **adulto** (só com Supabase)              | Login                              | Supabase Auth                        |
+| Aceite do termo (versão, data, sim/não para pesquisa)       | Prova do consentimento             | Aparelho (e nuvem)                   |
 
 **Não coletamos:** nome completo, foto, gravação de voz, vídeo, endereço, escola, CPF,
 localização, contatos, identificadores de publicidade, dados do aparelho para

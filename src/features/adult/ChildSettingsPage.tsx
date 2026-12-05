@@ -6,6 +6,7 @@ import { Card, CardDescription, CardTitle } from '@/components/adult/ui/card';
 import { Choice, Hint, Input, Label, Switch } from '@/components/adult/ui/field';
 import { Avatar } from '@/components/child/Avatar';
 import { TRAILS } from '@/content';
+import { PASSOS_ROTINA, ROTINA_PADRAO } from '@/content/rotina';
 import type { TrailId } from '@/content/schema';
 import { repo } from '@/data/repo';
 import { supabaseEnabled } from '@/data/supabase';
@@ -198,6 +199,43 @@ function SettingsForm({ child, initial }: { child: Child; initial: ChildSettings
             checked={s.jinglesOn ?? true}
             onChange={(v) => set('jinglesOn', v)}
           />
+        </Card>
+
+        <Card className="flex flex-col gap-3">
+          <CardTitle>⏰ Minha rotina</CardTitle>
+          <CardDescription>
+            Escolha os passos do dia da criança. No lugar "Minha rotina" ela vê o que é agora e o que vem
+            depois, com figura e voz, e toca em "Feito!". Ajuda nas trocas de atividade (muito útil no
+            autismo).
+          </CardDescription>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Passos da rotina">
+            {PASSOS_ROTINA.map((p) => {
+              const lista = s.routine?.length ? s.routine : ROTINA_PADRAO;
+              const on = lista.includes(p.id);
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={on}
+                  data-rotina={p.id}
+                  onClick={() => {
+                    const next = on ? lista.filter((x) => x !== p.id) : [...lista, p.id];
+                    if (next.length) set('routine', next);
+                  }}
+                  className={
+                    'flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3 text-base font-semibold ' +
+                    (on ? 'border-azul bg-azul-claro' : 'border-tinta/20 bg-white text-tinta-suave')
+                  }
+                >
+                  <span aria-hidden="true">{p.emoji}</span>
+                  {p.texto}
+                </button>
+              );
+            })}
+          </div>
+          <Hint>
+            A ordem segue o dia (de manhã até a hora de dormir). A rotina recomeça sozinha a cada dia.
+          </Hint>
         </Card>
 
         <SpeechSettings childId={child.id} s={s} set={set} />
