@@ -37,6 +37,10 @@
   --color-azul: #1f6fb2;
   --color-rosa-claro: #fde3ee;
   --color-rosa: #a3326b;
+  /* Gráficos da área do adulto (paleta validada: série azul, trilho do mesmo tom). */
+  --color-grafico: #257de0;
+  --color-grafico-trilho: #cce3fd;
+  --color-grafico-grade: #e4e1da;
 
   --radius-bolha: 2rem;
 

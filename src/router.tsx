@@ -27,6 +27,15 @@ const AccountPage = lazy(() =>
 const PrivacyPage = lazy(() =>
   import('./features/adult/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
 );
+const ChildReportPage = lazy(() =>
+  import('./features/adult/ChildReportPage').then((m) => ({ default: m.ChildReportPage })),
+);
+const ClassroomsPage = lazy(() =>
+  import('./features/adult/ClassroomsPage').then((m) => ({ default: m.ClassroomsPage })),
+);
+const ResearchPage = lazy(() =>
+  import('./features/adult/ResearchPage').then((m) => ({ default: m.ResearchPage })),
+);
 const DesignPage = lazy(() => import('./features/DesignPage').then((m) => ({ default: m.DesignPage })));
 
 const wait = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
@@ -51,6 +60,9 @@ export const router = createBrowserRouter([
       { path: 'crianca/nova', element: wait(<ChildFormPage />) },
       { path: 'crianca/:childId/editar', element: wait(<ChildFormPage />) },
       { path: 'crianca/:childId/config', element: wait(<ChildSettingsPage />) },
+      { path: 'crianca/:childId', element: wait(<ChildReportPage />) },
+      { path: 'turmas', element: wait(<ClassroomsPage />) },
+      { path: 'pesquisa', element: wait(<ResearchPage />) },
       { path: 'conta', element: wait(<AccountPage />) },
       { path: 'privacidade', element: wait(<PrivacyPage />) },
     ],
