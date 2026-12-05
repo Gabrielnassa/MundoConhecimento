@@ -1,0 +1,108 @@
+/**
+ * Catálogo de frases faladas pelo app.
+ *
+ * Cada frase tem um texto (usado no TTS e mostrado na tela) e o caminho do
+ * arquivo gravado por voz humana (em `public/audio/`). Enquanto o arquivo não
+ * existir, o serviço de voz usa a síntese de fala do navegador (pt-BR).
+ *
+ * `{nome}` é trocado pelo apelido da criança no TTS. A versão gravada é
+ * gravada SEM o nome (ver ASSETS-PENDENTES.md).
+ *
+ * Regra: frases curtas (até ~6 palavras), palavras do dia a dia.
+ */
+export type Phrase = { text: string; file: string };
+
+const p = (text: string, file: string): Phrase => ({ text, file });
+
+/** Frases de apoio ao acerto (sorteadas sem repetir a anterior). */
+export const ACERTO: Phrase[] = [
+  p('Parabéns!', 'feedback/acerto_01.mp3'),
+  p('Muito bem!', 'feedback/acerto_02.mp3'),
+  p('Você conseguiu!', 'feedback/acerto_03.mp3'),
+  p('Isso mesmo!', 'feedback/acerto_04.mp3'),
+  p('Que demais!', 'feedback/acerto_05.mp3'),
+  p('Arrasou, {nome}!', 'feedback/acerto_06.mp3'),
+  p('Você é muito esperto!', 'feedback/acerto_07.mp3'),
+  p('Uhuu, acertou!', 'feedback/acerto_08.mp3'),
+  p('Mandou bem!', 'feedback/acerto_09.mp3'),
+  p('Estou orgulhoso de você!', 'feedback/acerto_10.mp3'),
+  p('Muito bem, {nome}!', 'feedback/acerto_11.mp3'),
+];
+
+/** Acolhimento no 1º erro (sorteado sem repetir a anterior). */
+export const ERRO_1: Phrase[] = [
+  p('Ahh, quase! Tente de novo!', 'feedback/quase_01.mp3'),
+  p('Ops! Vamos tentar outra vez?', 'feedback/quase_02.mp3'),
+  p('Tudo bem, você consegue!', 'feedback/quase_03.mp3'),
+  p('Hmm, olha de novo com calma.', 'feedback/quase_04.mp3'),
+  p('Errar faz parte! Tenta de novo.', 'feedback/quase_05.mp3'),
+];
+
+export const FRASES = {
+  dicaBrilho: p('Olha essa aqui brilhando!', 'feedback/dica_brilho.mp3'),
+  demonstracao: p('Olha! É esta aqui. Toque nela!', 'feedback/demonstracao.mp3'),
+  aprendeu: p('Isso! Agora você aprendeu!', 'feedback/aprendeu.mp3'),
+  tresSeguidos: p('Três seguidos! Que festa!', 'feedback/tres_seguidos.mp3'),
+
+  oiCrianca: p('Oi, {nome}! Vamos brincar?', 'geral/oi_crianca.mp3'),
+  quemVaiJogar: p('Quem vai jogar? Toque em você!', 'geral/quem_vai_jogar.mp3'),
+  semCriancas: p('Oi! Chame um adulto para começar.', 'geral/chame_adulto.mp3'),
+  escolhaLugar: p('Escolha um lugar para brincar!', 'geral/escolha_lugar.mp3'),
+  escolhaFase: p('Toque na parada que brilha!', 'geral/escolha_fase.mp3'),
+  primeiroEsta: p('Primeiro, vamos nesta aqui!', 'geral/primeiro_esta.mp3'),
+  segureParaSair: p('Segure a casinha para sair.', 'geral/segure_sair.mp3'),
+
+  fimSessao: p('Você terminou! Que orgulho!', 'sessao/fim_sessao.mp3'),
+  ganhouFigurinha: p('Você ganhou uma figurinha!', 'sessao/ganhou_figurinha.mp3'),
+  jogarMais: p('Jogar mais', 'sessao/jogar_mais.mp3'),
+  descansar: p('Descansar', 'sessao/descansar.mp3'),
+  horaDescansar: p('Hora de descansar! Até amanhã!', 'sessao/hora_descansar.mp3'),
+
+  minhaColecao: p('Minha coleção de figurinhas!', 'colecao/minha_colecao.mp3'),
+  diasQueBrinquei: p('Os dias em que eu brinquei!', 'colecao/dias_brinquei.mp3'),
+
+  tracarComece: p('Comece na bolinha verde.', 'atividades/tracar_comece.mp3'),
+  tracarSiga: p('Siga o caminho com o dedo.', 'atividades/tracar_siga.mp3'),
+  sequenciaPrimeiro: p('O que vem primeiro?', 'atividades/sequencia_primeiro.mp3'),
+  sequenciaDepois: p('E depois?', 'atividades/sequencia_depois.mp3'),
+  contarAgora: p('Agora toque no número.', 'atividades/contar_agora.mp3'),
+  toqueLivreFim: p('Que divertido!', 'atividades/toque_livre_fim.mp3'),
+} as const satisfies Record<string, Phrase>;
+
+export type PhraseKey = keyof typeof FRASES;
+
+/** Números falados ao contar (cada toque fala o próximo número). */
+export const NUMEROS_FALADOS = [
+  'zero',
+  'um',
+  'dois',
+  'três',
+  'quatro',
+  'cinco',
+  'seis',
+  'sete',
+  'oito',
+  'nove',
+  'dez',
+  'onze',
+  'doze',
+  'treze',
+  'catorze',
+  'quinze',
+  'dezesseis',
+  'dezessete',
+  'dezoito',
+  'dezenove',
+  'vinte',
+] as const;
+
+export function numeroFalado(n: number): Phrase {
+  const text = NUMEROS_FALADOS[n] ?? String(n);
+  return p(text, `numeros/${String(n).padStart(2, '0')}.mp3`);
+}
+
+/** Troca `{nome}` pelo apelido (ou remove com elegância se não houver). */
+export function fillName(text: string, nome?: string): string {
+  if (nome && nome.trim()) return text.replaceAll('{nome}', nome.trim());
+  return text.replace(/,?\s*\{nome\}/g, '').replace(/\s+!/g, '!');
+}

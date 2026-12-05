@@ -1,0 +1,115 @@
+# Plano do projeto — Mundo do Conhecimento Inclusivo
+
+Este documento responde à seção 0 do `SPEC.md`: arquitetura, modelo de dados, fases e perguntas em aberto.
+Também traz as sugestões pedidas na seção 14 (nome, mascotes e paleta).
+
+## 1. Decisões de arquitetura
+
+| Tema                  | Decisão                                                                                   | Por quê                                                                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base                  | Vite + React 19 + TypeScript estrito                                                      | Rápido, padrão de mercado, igual ao protótipo (fácil de comparar no TCC).                                                                                                         |
+| Roteamento            | **React Router** (v8, modo biblioteca)                                                    | API estável e muito documentada, sem geração de código. O ganho de tipagem do TanStack Router é pequeno para ~20 rotas simples, e o React Router é mais fácil de explicar no TCC. |
+| Estilo                | Tailwind CSS v4 com tokens em `src/index.css` (`@theme`)                                  | Tokens únicos (cores, fontes, raios) para criança e adulto.                                                                                                                       |
+| Componentes do adulto | Padrão shadcn/ui (cva + tailwind-merge) em `src/components/adult/ui`                      | Pedido do SPEC: shadcn só na área do adulto. A criança tem componentes próprios, maiores.                                                                                         |
+| Estado da sessão      | Zustand (`src/store/`)                                                                    | Simples, sem boilerplate, fácil de testar.                                                                                                                                        |
+| Dados                 | IndexedDB (`idb`) como **fonte principal** + TanStack Query para leitura                  | Offline-first: a criança joga sem internet. Supabase é opcional e sincroniza depois.                                                                                              |
+| Back-end              | Supabase (Postgres + Auth) com RLS, **opcional**                                          | Ativado por `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY`. Sem elas, o app funciona 100% local.                                                                                    |
+| Conteúdo              | JSON em `src/content/`, validado com Zod                                                  | Novas atividades sem mexer em código. Testes barram texto proibido ("errado").                                                                                                    |
+| Áudio                 | Howler.js (gravações) + Web Speech API (TTS pt-BR) + Web Audio API (efeitos sintetizados) | `voice.speak()` tenta o arquivo gravado e cai para o TTS.                                                                                                                         |
+| Animação              | Motion (antigo Framer Motion) + canvas-confetti                                           | Animações curtas (≤ 1,5 s), respeitando `prefers-reduced-motion` e a opção do perfil.                                                                                             |
+| PWA                   | vite-plugin-pwa (Workbox)                                                                 | Instalável e com tudo em cache para jogar offline.                                                                                                                                |
+| Testes                | Vitest + Testing Library (motor, adaptação, componentes), Playwright (fluxo completo)     | Pedido do SPEC.                                                                                                                                                                   |
+| Rastreamento          | **Nenhum**                                                                                | Sem Pixel, Analytics ou SDK de anúncios (LGPD art. 14 + ECA Digital). Teste E2E verifica.                                                                                         |
+
+## 2. Pastas
+
+```
+src/
+  audio/            voz (voice.ts), efeitos (sfx.ts), música, catálogo de frases
+  components/
+    child/          botão gigante, barra superior, progresso, mascote, avatar
+    adult/ui/       componentes estilo shadcn (área do adulto)
+    pictures/       imagens próprias em SVG (formas, rostos, dinheiro, mascotes)
+  content/          esquema Zod + JSON das trilhas e atividades
+  engine/           lógica pura: feedback, sessão, adaptação, nível de suporte
+  activities/       um componente por tipo de atividade + renderizador genérico
+  data/             IndexedDB (repositório local), sincronização Supabase, exportação CSV
+  store/            Zustand (criança atual, sessão)
+  features/
+    child/          telas da criança
+    adult/          telas do adulto (portão parental, painéis, pesquisa)
+supabase/migrations SQL do banco com RLS
+docs/               plano, adaptação, métricas, privacidade
+tests/e2e/          Playwright
+```
+
+## 3. Modelo de dados
+
+Igual no IndexedDB (local) e no Supabase (nuvem). Todas as tabelas da nuvem têm RLS.
+
+| Tabela               | Campos principais                                                                                                                                                                                                     | Observação                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `guardians`          | id (= auth.uid), display_name, role (`responsavel`/`professor`/`pesquisador`), created_at                                                                                                                             | Adulto.                                                                          |
+| `consents`           | id, guardian_id, version, accepted_at                                                                                                                                                                                 | Aceite explícito do termo (versão guardada).                                     |
+| `children`           | id, guardian_id, nickname, avatar, age_band, tratamento, pseudonym, created_at                                                                                                                                        | Só apelido, sem nome completo, sem foto. `pseudonym` (ex.: `C-7F3K`) vai no CSV. |
+| `child_settings`     | child_id, activities_per_session (3–10), max_options (2/3/4), trails_enabled, daily_limit_min, font_scale, high_contrast, voice_on, voice_rate, volume, music_on, reduced_motion, require_next_tap, unlock_all_phases | Preferências sensoriais e pedagógicas.                                           |
+| `classrooms`         | id, teacher_id, name, invite_code                                                                                                                                                                                     | Turma do professor.                                                              |
+| `classroom_children` | classroom_id, child_id, assigned_trails                                                                                                                                                                               | Vínculo feito por código de convite do responsável.                              |
+| `sessions`           | id, child_id, trail, phase_id, started_at, ended_at, planned_count, completed_count, status (`em_andamento`/`concluida`/`abandonada`), abandoned_at_index, abandoned_activity_id                                      | Métricas por sessão (seção 10).                                                  |
+| `attempts`           | id, session_id, child_id, activity_id, activity_type, skill, support_level, result (`correct`/`correct_with_hint`/`demonstrated`), errors_before_correct, response_time_ms, created_at                                | Uma linha por atividade concluída.                                               |
+| `skill_progress`     | child_id, skill, support_level, window (últimos resultados), mastered_sessions, mastered_at                                                                                                                           | Estado do algoritmo de adaptação.                                                |
+| `rewards`            | id, child_id, kind (`estrela`/`figurinha`), ref, created_at                                                                                                                                                           | Estrelas e figurinhas (só somam).                                                |
+| `sus_responses`      | id, respondent_role, answers[10], score, created_at                                                                                                                                                                   | Questionário SUS (sem identificação).                                            |
+
+Os "dias em que eu brinquei" são derivados das sessões (datas distintas), então nunca "zeram".
+
+## 4. Fases
+
+| Fase               | Entrega                                                                                                                                 | Testável no navegador                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 1. Fundação        | Projeto, tokens, componentes gigantes, voz/sons/música, rotas, PWA, ícones                                                              | `/design` (vitrine com sons, voz, mascotes) |
+| 2. Motor           | Renderizador genérico, `choose-image`, `match`, `count-tap`, feedback de acerto/erro completo, sessão de 5 com celebração, dados locais | Jogar uma sessão sem login                  |
+| 3. Mais atividades | `word-read`, `trace`, `drag-drop`, `sequence`, `emotion`, `free-tap` + JSON das 4 trilhas                                               | Todas as atividades                         |
+| 4. Mundo e mapas   | Mundo, mapa de fases, coleção de figurinhas, "dias em que eu brinquei"                                                                  | Navegação completa da criança               |
+| 5. Contas e dados  | Portão parental, consentimento, perfis, configurações sensoriais, IndexedDB, Supabase (schema + RLS + login + sincronização)            | Área do adulto                              |
+| 6. Adaptação       | Algoritmo da seção 6.4 + testes + `docs/adaptacao.md`                                                                                   | Níveis mudando no relatório                 |
+| 7. Painéis         | Relatórios do responsável e do professor, gráficos simples                                                                              | Painel por criança                          |
+| 8. Pesquisa        | CSV anonimizado, questionário SUS, `docs/metricas.md`                                                                                   | Exportar CSV                                |
+| 9. Polimento       | Acessibilidade, desempenho, E2E, revisão de textos                                                                                      | `npm run e2e`                               |
+
+## 5. Perguntas em aberto (até 5)
+
+1. **Gênero nas frases.** "Você é muito esperto!" precisa concordar com a criança. Fiz um campo opcional "Como a voz fala com a criança" (menino / menina / neutro). No modo neutro essa frase não é sorteada. Pode ser assim?
+2. **Tablets da escola.** As crianças vão usar tablets compartilhados (vários perfis no mesmo aparelho) ou cada família no seu? Isso muda se o professor precisa do Supabase (online) já no primeiro teste.
+3. **Supabase.** Você quer que eu crie o projeto no Supabase (pela integração) ou prefere criar e me passar a URL? O app já funciona sem ele.
+4. **Letras do nome.** Posso gerar atividades com as letras do apelido da criança ("Ache a letra G de Gabi")? O apelido já fica guardado; não seria dado novo.
+5. **Quem grava a voz.** Voz feminina ou masculina? Isso define "Estou orgulhoso/orgulhosa de você!" nas gravações.
+
+## 6. Sugestões de nome (seção 14)
+
+1. **Mundo do Conhecimento** — manter (já tem domínio e história no TCC).
+2. **Passinhos** — "cada passinho conta"; reforça aprender no próprio tempo.
+3. **Trilha Amiga** — destaca o mapa com mascotes e o acolhimento.
+
+Mascotes: **Leo** (leão, guia — vem do protótipo), **Tuca** (tartaruga, Primeiros passos — "no seu tempo"), **Lila** (coruja, Letras e palavras), **Pingo** (polvo, Números — 8 braços para contar), **Nina** (gatinha, Meu dia a dia).
+
+## 7. Paleta (seção 14)
+
+| Uso              | Cor                    | Justificativa                                                                          |
+| ---------------- | ---------------------- | -------------------------------------------------------------------------------------- |
+| Fundo            | `#FFF8EC` creme quente | Menos brilho que o branco puro; menos cansaço visual.                                  |
+| Texto e bordas   | `#1F2A44` azul-marinho | Contraste ≈ 13,9:1 com o fundo (WCAG AAA). Bordas grossas ajudam quem tem baixa visão. |
+| Primeiros passos | `#DDF3E4` / `#1E7A4C`  | Verde: calma, começo.                                                                  |
+| Letras           | `#E9E4FB` / `#5A44C2`  | Lilás.                                                                                 |
+| Números          | `#FFE6CC` / `#A35200`  | Pêssego.                                                                               |
+| Dia a dia        | `#DCEEFB` / `#1F6FB2`  | Azul.                                                                                  |
+| Recompensa       | `#F2B705` estrela      | Dourado só para conquistas.                                                            |
+| Dica             | `#FFE27A` brilho       | Brilho suave (bem abaixo de 3 flashes/s).                                              |
+
+Sem vermelho na interface da criança: cor nunca sinaliza erro. Cor também nunca é a única pista: sempre há forma, ícone, texto ou voz junto (problemas de visão são comuns na SD). Há modo de **alto contraste** (branco + preto, bordas de 6 px).
+
+## 8. Onde a acessibilidade venceu o SPEC
+
+- **Toque longo para sair**: o SPEC proíbe toque longo como interação, mas pede "Voltar" com toque longo de 1 s. Mantive o toque longo **só** no "Voltar", porque ali ele protege a criança de sair sem querer. Nenhuma atividade exige toque longo.
+- **Arrastar** é sempre opcional: tocar no objeto certo também o leva até o alvo.
+- **Sequência da rotina** é feita com toques (toca na cena que vem primeiro, depois na próxima), sem arrastar.

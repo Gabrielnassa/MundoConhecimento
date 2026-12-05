@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/fredoka/500.css';
+@import '@fontsource/fredoka/600.css';
+
+/*
+ * Design system — Mundo do Conhecimento
+ *
+ * Paleta calma e de alto contraste (justificativa em docs/PLANO.md):
+ *  - fundo creme quente (menos brilho que branco puro, reduz cansaço visual);
+ *  - texto azul-marinho escuro (contraste ≈ 13,9:1 sobre o creme);
+ *  - cada trilha tem um tom pastel (preenchimento) + um tom escuro (contorno/ícone);
+ *  - NENHUM vermelho na área da criança (não associar cor a "erro");
+ *  - cor nunca é a única pista: sempre há forma, ícone, texto ou voz junto.
+ */
+@theme {
+  --font-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+  --font-titulo: 'Fredoka', 'Nunito Variable', system-ui, sans-serif;
+
+  --color-fundo: #fff8ec;
+  --color-cartao: #ffffff;
+  --color-tinta: #1f2a44;
+  --color-tinta-suave: #44506b;
+  --color-borda: #1f2a44;
+
+  --color-estrela: #f2b705;
+  --color-estrela-claro: #fff1bf;
+  --color-brilho: #ffe27a;
+
+  --color-verde-claro: #ddf3e4;
+  --color-verde: #1e7a4c;
+  --color-lilas-claro: #e9e4fb;
+  --color-lilas: #5a44c2;
+  --color-pessego-claro: #ffe6cc;
+  --color-pessego: #a35200;
+  --color-azul-claro: #dceefb;
+  --color-azul: #1f6fb2;
+  --color-rosa-claro: #fde3ee;
+  --color-rosa: #a3326b;
+
+  --radius-bolha: 2rem;
+
+  --animate-pulsar: pulsar 1.8s ease-in-out infinite;
+  --animate-brilhar: brilhar 1.6s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* Brilho suave da dica (bem abaixo de 3 flashes/s). */
+@keyframes brilhar {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px var(--color-brilho),
+      0 0 24px 8px rgb(255 226 122 / 0.7);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px var(--color-brilho),
+      0 0 40px 16px rgb(255 226 122 / 0.9);
+  }
+}
+
+:root {
+  /* Escala de fonte da área da criança (configurável pelo adulto). */
+  --escala-crianca: 1;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Área da criança: fonte grande (mín. 24px), sem seleção de texto, sem menu de toque longo. */
+.area-crianca {
+  font-size: calc(1.5rem * var(--escala-crianca));
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  font-family: var(--font-titulo);
+  font-weight: 500;
+}
+
+.area-crianca img,
+.area-crianca svg {
+  -webkit-user-drag: none;
+}
+
+/* Alto contraste: fundo branco, tinta preta, bordas mais grossas. */
+.alto-contraste {
+  --color-fundo: #ffffff;
+  --color-tinta: #000000;
+  --color-tinta-suave: #000000;
+  --color-borda: #000000;
+  --color-verde-claro: #ffffff;
+  --color-lilas-claro: #ffffff;
+  --color-pessego-claro: #ffffff;
+  --color-azul-claro: #ffffff;
+  --color-rosa-claro: #ffffff;
+}
+
+.alto-contraste .borda-crianca {
+  border-width: 6px;
+}
+
+.borda-crianca {
+  border-width: 4px;
+  border-color: var(--color-borda);
+}
+
+.dica-brilho {
+  animation: var(--animate-brilhar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dica-brilho {
+    box-shadow: 0 0 0 8px var(--color-brilho);
+  }
+}
+
+.movimento-reduzido *,
+.movimento-reduzido *::before,
+.movimento-reduzido *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.movimento-reduzido .dica-brilho {
+  box-shadow: 0 0 0 8px var(--color-brilho);
+}
+
+/* Foco visível e grosso para teclado (área do adulto e acessibilidade). */
+:focus-visible {
+  outline: 4px solid var(--color-azul);
+  outline-offset: 3px;
+}
