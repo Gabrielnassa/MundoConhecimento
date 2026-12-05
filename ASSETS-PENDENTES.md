@@ -11,7 +11,7 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **0 de 979** com arquivo: 0 gravados por pessoa, 0 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Áudios | **82 de 979** com arquivo: 0 gravados por pessoa, 82 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
 | Ilustrações | 145 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
@@ -34,109 +34,109 @@ com licença clara e registrada.
   por voz humana, grave no mesmo caminho e tire o arquivo de
   `public/audio/sinteticos.json`.
 
-## Frases de acerto (0/12)
+## Frases de acerto (12/12)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Parabéns! | `feedback/acerto_01.mp3` |  |
-| ⏳ | Muito bem! | `feedback/acerto_02.mp3` |  |
-| ⏳ | Você conseguiu! | `feedback/acerto_03.mp3` |  |
-| ⏳ | Isso mesmo! | `feedback/acerto_04.mp3` |  |
-| ⏳ | Que demais! | `feedback/acerto_05.mp3` |  |
-| ⏳ | Arrasou! | `feedback/acerto_06.mp3` | gravar SEM o nome |
-| ⏳ | Você é muito esperto! | `feedback/acerto_07.mp3` |  |
-| ⏳ | Uhuu, acertou! | `feedback/acerto_08.mp3` |  |
-| ⏳ | Mandou bem! | `feedback/acerto_09.mp3` |  |
-| ⏳ | Estou orgulhosa de você! | `feedback/acerto_10.mp3` |  |
-| ⏳ | Muito bem! | `feedback/acerto_11.mp3` | gravar SEM o nome |
-| ⏳ | Você é muito esperta! | `feedback/acerto_07a.mp3` |  |
+| 🤖 | Parabéns! | `feedback/acerto_01.mp3` |  |
+| 🤖 | Muito bem! | `feedback/acerto_02.mp3` |  |
+| 🤖 | Você conseguiu! | `feedback/acerto_03.mp3` |  |
+| 🤖 | Isso mesmo! | `feedback/acerto_04.mp3` |  |
+| 🤖 | Que demais! | `feedback/acerto_05.mp3` |  |
+| 🤖 | Arrasou! | `feedback/acerto_06.mp3` | gravar SEM o nome |
+| 🤖 | Você é muito esperto! | `feedback/acerto_07.mp3` |  |
+| 🤖 | Uhuu, acertou! | `feedback/acerto_08.mp3` |  |
+| 🤖 | Mandou bem! | `feedback/acerto_09.mp3` |  |
+| 🤖 | Estou orgulhosa de você! | `feedback/acerto_10.mp3` |  |
+| 🤖 | Muito bem! | `feedback/acerto_11.mp3` | gravar SEM o nome |
+| 🤖 | Você é muito esperta! | `feedback/acerto_07a.mp3` |  |
 
-## Frases de acolhimento (1º erro) (0/5)
-
-| | Texto | Arquivo | Obs. |
-|---|---|---|---|
-| ⏳ | Ahh, quase! Tente de novo! | `feedback/quase_01.mp3` |  |
-| ⏳ | Ops! Vamos tentar outra vez? | `feedback/quase_02.mp3` |  |
-| ⏳ | Tudo bem, você consegue! | `feedback/quase_03.mp3` |  |
-| ⏳ | Hmm, olha de novo com calma. | `feedback/quase_04.mp3` |  |
-| ⏳ | Errar faz parte! Tenta de novo. | `feedback/quase_05.mp3` |  |
-
-## Frases do app (0/28)
+## Frases de acolhimento (1º erro) (5/5)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Olha essa aqui brilhando! | `feedback/dica_brilho.mp3` |  |
-| ⏳ | Olha! É esta aqui. Toque nela! | `feedback/demonstracao.mp3` |  |
-| ⏳ | Isso! Agora você aprendeu! | `feedback/aprendeu.mp3` |  |
-| ⏳ | Três seguidos! Que festa! | `feedback/tres_seguidos.mp3` |  |
-| ⏳ | Oi! Vamos brincar? | `geral/oi_crianca.mp3` | gravar SEM o nome |
-| ⏳ | Quem vai jogar? Toque em você! | `geral/quem_vai_jogar.mp3` |  |
-| ⏳ | Oi! Chame um adulto para começar. | `geral/chame_adulto.mp3` |  |
-| ⏳ | Escolha um lugar para brincar! | `geral/escolha_lugar.mp3` |  |
-| ⏳ | Toque na parada que brilha! | `geral/escolha_fase.mp3` |  |
-| ⏳ | Primeiro, vamos nesta aqui! | `geral/primeiro_esta.mp3` |  |
-| ⏳ | Segure a casinha para sair. | `geral/segure_sair.mp3` |  |
-| ⏳ | Você terminou! Que orgulho! | `sessao/fim_sessao.mp3` |  |
-| ⏳ | Você ganhou uma figurinha! | `sessao/ganhou_figurinha.mp3` |  |
-| ⏳ | Jogar mais | `sessao/jogar_mais.mp3` |  |
-| ⏳ | Descansar | `sessao/descansar.mp3` |  |
-| ⏳ | Hora de descansar! Até amanhã! | `sessao/hora_descansar.mp3` |  |
-| ⏳ | Minha coleção de figurinhas! | `colecao/minha_colecao.mp3` |  |
-| ⏳ | Os dias em que eu brinquei! | `colecao/dias_brinquei.mp3` |  |
-| ⏳ | Comece na bolinha verde. | `atividades/tracar_comece.mp3` |  |
-| ⏳ | Siga o caminho com o dedo. | `atividades/tracar_siga.mp3` |  |
-| ⏳ | O que vem primeiro? | `atividades/sequencia_primeiro.mp3` |  |
-| ⏳ | E depois? | `atividades/sequencia_depois.mp3` |  |
-| ⏳ | Agora toque no número. | `atividades/contar_agora.mp3` |  |
-| ⏳ | Que divertido! | `atividades/toque_livre_fim.mp3` |  |
-| ⏳ | Olhe bem as figuras! | `atividades/memoria_olhe.mp3` |  |
-| ⏳ | Achou o par! | `atividades/memoria_par.mp3` |  |
-| ⏳ | São diferentes! Tente outra. | `atividades/memoria_diferentes.mp3` |  |
-| ⏳ | Em qual cesta? | `atividades/separar_qual_cesta.mp3` |  |
+| 🤖 | Ahh, quase! Tente de novo! | `feedback/quase_01.mp3` |  |
+| 🤖 | Ops! Vamos tentar outra vez? | `feedback/quase_02.mp3` |  |
+| 🤖 | Tudo bem, você consegue! | `feedback/quase_03.mp3` |  |
+| 🤖 | Hmm, olha de novo com calma. | `feedback/quase_04.mp3` |  |
+| 🤖 | Errar faz parte! Tenta de novo. | `feedback/quase_05.mp3` |  |
 
-## Conquistas (0/10)
+## Frases do app (28/28)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Primeira estrela! | `conquistas/primeira_estrela.mp3` |  |
-| ⏳ | Primeira figurinha! | `conquistas/primeira_figurinha.mp3` |  |
-| ⏳ | Brincou até o fim 5 vezes! | `conquistas/cinco_sessoes.mp3` |  |
-| ⏳ | Primeiro traçado! | `conquistas/primeiro_tracado.mp3` |  |
-| ⏳ | Contou até 10! | `conquistas/contou_ate_10.mp3` |  |
-| ⏳ | Leu 10 palavras! | `conquistas/dez_palavras.mp3` |  |
-| ⏳ | Completou uma trilha inteira! | `conquistas/trilha_completa.mp3` |  |
-| ⏳ | Brincou em 10 dias! | `conquistas/dez_dias.mp3` |  |
-| ⏳ | 100 estrelas! | `conquistas/cem_estrelas.mp3` |  |
-| ⏳ | Conquista nova! | `conquistas/nova_conquista.mp3` |  |
+| 🤖 | Olha essa aqui brilhando! | `feedback/dica_brilho.mp3` |  |
+| 🤖 | Olha! É esta aqui. Toque nela! | `feedback/demonstracao.mp3` |  |
+| 🤖 | Isso! Agora você aprendeu! | `feedback/aprendeu.mp3` |  |
+| 🤖 | Três seguidos! Que festa! | `feedback/tres_seguidos.mp3` |  |
+| 🤖 | Oi! Vamos brincar? | `geral/oi_crianca.mp3` | gravar SEM o nome |
+| 🤖 | Quem vai jogar? Toque em você! | `geral/quem_vai_jogar.mp3` |  |
+| 🤖 | Oi! Chame um adulto para começar. | `geral/chame_adulto.mp3` |  |
+| 🤖 | Escolha um lugar para brincar! | `geral/escolha_lugar.mp3` |  |
+| 🤖 | Toque na parada que brilha! | `geral/escolha_fase.mp3` |  |
+| 🤖 | Primeiro, vamos nesta aqui! | `geral/primeiro_esta.mp3` |  |
+| 🤖 | Segure a casinha para sair. | `geral/segure_sair.mp3` |  |
+| 🤖 | Você terminou! Que orgulho! | `sessao/fim_sessao.mp3` |  |
+| 🤖 | Você ganhou uma figurinha! | `sessao/ganhou_figurinha.mp3` |  |
+| 🤖 | Jogar mais | `sessao/jogar_mais.mp3` |  |
+| 🤖 | Descansar | `sessao/descansar.mp3` |  |
+| 🤖 | Hora de descansar! Até amanhã! | `sessao/hora_descansar.mp3` |  |
+| 🤖 | Minha coleção de figurinhas! | `colecao/minha_colecao.mp3` |  |
+| 🤖 | Os dias em que eu brinquei! | `colecao/dias_brinquei.mp3` |  |
+| 🤖 | Comece na bolinha verde. | `atividades/tracar_comece.mp3` |  |
+| 🤖 | Siga o caminho com o dedo. | `atividades/tracar_siga.mp3` |  |
+| 🤖 | O que vem primeiro? | `atividades/sequencia_primeiro.mp3` |  |
+| 🤖 | E depois? | `atividades/sequencia_depois.mp3` |  |
+| 🤖 | Agora toque no número. | `atividades/contar_agora.mp3` |  |
+| 🤖 | Que divertido! | `atividades/toque_livre_fim.mp3` |  |
+| 🤖 | Olhe bem as figuras! | `atividades/memoria_olhe.mp3` |  |
+| 🤖 | Achou o par! | `atividades/memoria_par.mp3` |  |
+| 🤖 | São diferentes! Tente outra. | `atividades/memoria_diferentes.mp3` |  |
+| 🤖 | Em qual cesta? | `atividades/separar_qual_cesta.mp3` |  |
 
-## Coleção e calendário (0/5)
+## Conquistas (10/10)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Brinque para ganhar mais! | `colecao/brinque_para_ganhar.mp3` |  |
-| ⏳ | Você brincou em | `colecao/voce_brincou_em.mp3` |  |
-| ⏳ | dias! | `colecao/dias.mp3` |  |
-| ⏳ | Você brincou 1 dia! | `colecao/um_dia.mp3` |  |
-| ⏳ | Minhas estrelas! | `colecao/minhas_estrelas.mp3` |  |
+| 🤖 | Primeira estrela! | `conquistas/primeira_estrela.mp3` |  |
+| 🤖 | Primeira figurinha! | `conquistas/primeira_figurinha.mp3` |  |
+| 🤖 | Brincou até o fim 5 vezes! | `conquistas/cinco_sessoes.mp3` |  |
+| 🤖 | Primeiro traçado! | `conquistas/primeiro_tracado.mp3` |  |
+| 🤖 | Contou até 10! | `conquistas/contou_ate_10.mp3` |  |
+| 🤖 | Leu 10 palavras! | `conquistas/dez_palavras.mp3` |  |
+| 🤖 | Completou uma trilha inteira! | `conquistas/trilha_completa.mp3` |  |
+| 🤖 | Brincou em 10 dias! | `conquistas/dez_dias.mp3` |  |
+| 🤖 | 100 estrelas! | `conquistas/cem_estrelas.mp3` |  |
+| 🤖 | Conquista nova! | `conquistas/nova_conquista.mp3` |  |
 
-## Números falados (contagem) (0/21)
+## Coleção e calendário (5/5)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | zero | `numeros/00.mp3` |  |
-| ⏳ | um | `numeros/01.mp3` |  |
-| ⏳ | dois | `numeros/02.mp3` |  |
-| ⏳ | três | `numeros/03.mp3` |  |
-| ⏳ | quatro | `numeros/04.mp3` |  |
-| ⏳ | cinco | `numeros/05.mp3` |  |
-| ⏳ | seis | `numeros/06.mp3` |  |
-| ⏳ | sete | `numeros/07.mp3` |  |
-| ⏳ | oito | `numeros/08.mp3` |  |
-| ⏳ | nove | `numeros/09.mp3` |  |
-| ⏳ | dez | `numeros/10.mp3` |  |
-| ⏳ | onze | `numeros/11.mp3` |  |
-| ⏳ | doze | `numeros/12.mp3` |  |
-| ⏳ | treze | `numeros/13.mp3` |  |
+| 🤖 | Brinque para ganhar mais! | `colecao/brinque_para_ganhar.mp3` |  |
+| 🤖 | Você brincou em | `colecao/voce_brincou_em.mp3` |  |
+| 🤖 | dias! | `colecao/dias.mp3` |  |
+| 🤖 | Você brincou 1 dia! | `colecao/um_dia.mp3` |  |
+| 🤖 | Minhas estrelas! | `colecao/minhas_estrelas.mp3` |  |
+
+## Números falados (contagem) (14/21)
+
+| | Texto | Arquivo | Obs. |
+|---|---|---|---|
+| 🤖 | zero | `numeros/00.mp3` |  |
+| 🤖 | um | `numeros/01.mp3` |  |
+| 🤖 | dois | `numeros/02.mp3` |  |
+| 🤖 | três | `numeros/03.mp3` |  |
+| 🤖 | quatro | `numeros/04.mp3` |  |
+| 🤖 | cinco | `numeros/05.mp3` |  |
+| 🤖 | seis | `numeros/06.mp3` |  |
+| 🤖 | sete | `numeros/07.mp3` |  |
+| 🤖 | oito | `numeros/08.mp3` |  |
+| 🤖 | nove | `numeros/09.mp3` |  |
+| 🤖 | dez | `numeros/10.mp3` |  |
+| 🤖 | onze | `numeros/11.mp3` |  |
+| 🤖 | doze | `numeros/12.mp3` |  |
+| 🤖 | treze | `numeros/13.mp3` |  |
 | ⏳ | catorze | `numeros/14.mp3` |  |
 | ⏳ | quinze | `numeros/15.mp3` |  |
 | ⏳ | dezesseis | `numeros/16.mp3` |  |
@@ -229,18 +229,18 @@ com licença clara e registrada.
 | ⏳ | Lua | `figurinhas/fig-lua.mp3` |  |
 | ⏳ | Cofrinho | `figurinhas/fig-cofrinho.mp3` |  |
 
-## Palavras (vocabulário) (0/82)
+## Palavras (vocabulário) (8/82)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
-| ⏳ | Cachorro! | `palavras/cachorro.mp3` |  |
-| ⏳ | Gato! | `palavras/gato.mp3` |  |
-| ⏳ | Peixe! | `palavras/peixe.mp3` |  |
-| ⏳ | Passarinho! | `palavras/passarinho.mp3` |  |
-| ⏳ | Vaca! | `palavras/vaca.mp3` |  |
-| ⏳ | Cavalo! | `palavras/cavalo.mp3` |  |
-| ⏳ | Porco! | `palavras/porco.mp3` |  |
-| ⏳ | Galinha! | `palavras/galinha.mp3` |  |
+| 🤖 | Cachorro! | `palavras/cachorro.mp3` |  |
+| 🤖 | Gato! | `palavras/gato.mp3` |  |
+| 🤖 | Peixe! | `palavras/peixe.mp3` |  |
+| 🤖 | Passarinho! | `palavras/passarinho.mp3` |  |
+| 🤖 | Vaca! | `palavras/vaca.mp3` |  |
+| 🤖 | Cavalo! | `palavras/cavalo.mp3` |  |
+| 🤖 | Porco! | `palavras/porco.mp3` |  |
+| 🤖 | Galinha! | `palavras/galinha.mp3` |  |
 | ⏳ | Pato! | `palavras/pato.mp3` |  |
 | ⏳ | Macaco! | `palavras/macaco.mp3` |  |
 | ⏳ | Sapo! | `palavras/sapo.mp3` |  |
