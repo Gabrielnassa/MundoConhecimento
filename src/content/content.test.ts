@@ -1,3 +1,4 @@
+import { strokesFor } from '@/activities/trace/glyphs';
 import { Activity, ACTIVITY_TYPES, TRAIL_IDS } from './schema';
 import { ACTIVITIES, RAW_ACTIVITY_FILES, TRAILS, activitiesOfTrail } from './index';
 
@@ -52,5 +53,12 @@ describe('conteúdo', () => {
   it('figurinhas com ids únicos', () => {
     const ids = TRAILS.flatMap((t) => t.phases.map((p) => p.sticker.id));
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('toda letra/número de traçar tem traços desenhados', () => {
+    for (const a of ACTIVITIES) {
+      if (a.type !== 'trace') continue;
+      expect(strokesFor(a.trace.glyph).strokes.length, a.id).toBeGreaterThan(0);
+    }
   });
 });

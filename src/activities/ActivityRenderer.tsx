@@ -2,6 +2,10 @@ import type { ComponentType } from 'react';
 import type { ActivityType } from '@/content/schema';
 import { ChooseActivity } from './ChooseActivity';
 import { CountTapActivity } from './CountTapActivity';
+import { DragDropActivity } from './DragDropActivity';
+import { FreeTapActivity } from './FreeTapActivity';
+import { SequenceActivity } from './SequenceActivity';
+import { TraceActivity } from './trace/TraceActivity';
 import type { ActivityProps } from './types';
 
 /**
@@ -14,6 +18,10 @@ const REGISTRY: Partial<Record<ActivityType, ComponentType<ActivityProps>>> = {
   emotion: ChooseActivity as ComponentType<ActivityProps>,
   'word-read': ChooseActivity as ComponentType<ActivityProps>,
   'count-tap': CountTapActivity as ComponentType<ActivityProps>,
+  trace: TraceActivity as ComponentType<ActivityProps>,
+  'drag-drop': DragDropActivity as ComponentType<ActivityProps>,
+  sequence: SequenceActivity as ComponentType<ActivityProps>,
+  'free-tap': FreeTapActivity as ComponentType<ActivityProps>,
 };
 
 export function ActivityRenderer(props: ActivityProps) {
