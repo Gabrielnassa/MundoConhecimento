@@ -23,7 +23,7 @@ Como os dados de uso viram resultados para o TCC. Código: `src/engine/research.
 | `faixa_idade`           | 4-5, 6-7, 8-10 ou outra                                                                                                                                             |
 | `sessao`                | S001, S002… (ordem de início, por criança)                                                                                                                          |
 | `data`                  | AAAA-MM-DD                                                                                                                                                          |
-| `trilha`                | nomes, primeiros-passos, letras, numeros, dia-a-dia                                                                                                                 |
+| `trilha`                | nomes, primeiros-passos, letras, numeros, dia-a-dia, brincar                                                                                                        |
 | `habilidade`            | ex.: cores, vogais, contar-ate-5                                                                                                                                    |
 | `atividade`             | id da atividade no conteúdo (`src/content/atividades/*.json`; `no-…` = trilha Nomes)                                                                                |
 | `tipo`                  | choose-image, match, count-tap, trace, drag-drop, sequence, emotion, word-read, free-tap, say-word, sort, memory, body-tap, puzzle, hide, clip, scene, dance, dress |
