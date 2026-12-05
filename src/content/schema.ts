@@ -4,8 +4,17 @@
  * Regras de linguagem também são checadas aqui (ex.: nada de "errado").
  */
 import { z } from 'zod';
+import { SOM_IDS } from './sons';
 
-export const TRAIL_IDS = ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia', 'brincar'] as const;
+export const TRAIL_IDS = [
+  'falar',
+  'nomes',
+  'primeiros-passos',
+  'letras',
+  'numeros',
+  'dia-a-dia',
+  'brincar',
+] as const;
 export const TrailId = z.enum(TRAIL_IDS);
 export type TrailId = z.infer<typeof TrailId>;
 
@@ -29,6 +38,11 @@ export const ACTIVITY_TYPES = [
   'scene',
   'dance',
   'dress',
+  'mouth',
+  'blow',
+  'sound',
+  'syllables',
+  'phrase',
 ] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
@@ -85,6 +99,8 @@ const base = {
   celebrateAudio: z.string().optional(),
   /** Palavra do vocabulário que a atividade ensina (trilha "Nomes das coisas"). */
   word: z.string().optional(),
+  /** Sons da fala treinados (ver `sons.ts`); a fono escolhe quais ficam em foco. */
+  phonemes: z.array(z.string()).optional(),
 };
 
 const withOptions = {
@@ -323,6 +339,81 @@ const Dress = z.object({
   dress: z.object({ pieces: z.array(z.enum(DRESS_PIECES)).min(2).max(5) }),
 });
 
+// ---------- Fala (inspirada no SofiaFala/USP) ----------
+
+export const MOUTH_MOVES = [
+  'beijo',
+  'sorriso',
+  'lingua-fora',
+  'lingua-cima',
+  'lingua-lados',
+  'bochecha',
+  'estalo',
+  'boca-aberta',
+] as const;
+export type MouthMove = (typeof MOUTH_MOVES)[number];
+
+/** Boca esperta (praxias): imitar o movimento da boca do Biju. Não é avaliada. */
+const Mouth = z.object({
+  type: z.literal('mouth'),
+  ...base,
+  answer: z.string().optional(),
+  mouth: z.object({ moves: z.array(z.enum(MOUTH_MOVES)).min(1).max(3) }),
+});
+
+export const BLOW_TOYS = ['vela', 'barco', 'bolhas', 'catavento', 'pena'] as const;
+export type BlowToy = (typeof BLOW_TOYS)[number];
+
+/** Soprar: o sopro (percebido pelo microfone, no aparelho) apaga a vela, leva o barco… */
+const Blow = z.object({
+  type: z.literal('blow'),
+  ...base,
+  answer: z.string().optional(),
+  blow: z.object({ toy: z.enum(BLOW_TOYS) }),
+});
+
+export const SOUND_TOYS = ['balao', 'carro', 'foguete'] as const;
+export type SoundToy = (typeof SOUND_TOYS)[number];
+
+/** Som comprido ("aaa", "mmm", "zzz"): o balão enche enquanto o som dura. */
+const Sound = z.object({
+  type: z.literal('sound'),
+  ...base,
+  prompt: Prompt.extend({ image: Picture }),
+  answer: z.string().optional(),
+  sound: z.object({
+    /** Como o som aparece escrito (ex.: "aaa", "zzz"). */
+    text: z.string().min(1).max(8),
+    toy: z.enum(SOUND_TOYS).default('balao'),
+    /** voz (vogal, mmm, zzz), sopro (sss, fff) ou som (qualquer um). */
+    accept: z.enum(['voz', 'sopro', 'som']).default('som'),
+  }),
+});
+
+/** Sílabas: repetir "pa, pa, pa"; o sapo pula uma pedra a cada "pa". */
+const Syllables = z.object({
+  type: z.literal('syllables'),
+  ...base,
+  answer: z.string().optional(),
+  syllables: z.object({
+    syllable: z.string().min(1).max(6),
+    image: Picture.optional(),
+  }),
+});
+
+/** Frase de 2 a 4 palavras com figuras: a criança repete a frase. */
+const Phrase = z.object({
+  type: z.literal('phrase'),
+  ...base,
+  answer: z.string().optional(),
+  phrase: z.object({
+    words: z
+      .array(z.object({ text: z.string().min(1).max(14), image: Picture.optional() }))
+      .min(2)
+      .max(4),
+  }),
+});
+
 export const Activity = z
   .discriminatedUnion('type', [
     ChooseImage,
@@ -344,8 +435,18 @@ export const Activity = z
     Scene,
     Dance,
     Dress,
+    Mouth,
+    Blow,
+    Sound,
+    Syllables,
+    Phrase,
   ])
   .superRefine((a, ctx) => {
+    for (const f of a.phonemes ?? [])
+      if (!SOM_IDS.includes(f))
+        ctx.addIssue({ code: 'custom', message: `${a.id}: som "${f}" não está em sons.ts` });
+    if (a.type === 'mouth' && new Set(a.mouth.moves).size !== a.mouth.moves.length)
+      ctx.addIssue({ code: 'custom', message: `${a.id}: movimento de boca repetido` });
     if ('options' in a && a.options) {
       const ids = new Set(a.options.map((o) => o.id));
       if (ids.size !== a.options.length)
@@ -444,8 +545,8 @@ export const Trail = z.object({
   name: Texto,
   /** Frase falada quando a criança toca no lugar. */
   speak: Texto,
-  mascot: z.enum(['leo', 'tuca', 'lila', 'pingo', 'nina', 'bia']),
-  color: z.enum(['verde', 'lilas', 'pessego', 'azul', 'rosa', 'amarelo']),
+  mascot: z.enum(['leo', 'tuca', 'lila', 'pingo', 'nina', 'bia', 'biju']),
+  color: z.enum(['verde', 'lilas', 'pessego', 'azul', 'rosa', 'amarelo', 'coral']),
   icon: Picture,
   phases: z.array(Phase).min(1),
 });

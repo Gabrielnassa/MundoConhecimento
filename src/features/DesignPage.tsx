@@ -83,7 +83,7 @@ export function DesignPage() {
             ))}
           </div>
           <div className="flex flex-wrap gap-6">
-            {['leo', 'tuca', 'lila', 'pingo', 'nina', 'bia'].map((id) => (
+            {['leo', 'tuca', 'lila', 'pingo', 'nina', 'bia', 'biju'].map((id) => (
               <Mascot key={id} id={id} mood={mood} pulse={pulse} className="h-36 w-36" />
             ))}
           </div>

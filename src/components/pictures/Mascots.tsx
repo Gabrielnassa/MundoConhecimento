@@ -6,8 +6,9 @@
  *  - Pingo, o polvo: Números (8 braços para contar!).
  *  - Nina, a gatinha: Meu dia a dia.
  *  - Bia, a abelha: Brincar e pensar (sempre zumbindo e dançando).
+ *  - Biju, o papagaio: Vamos falar (papagaio repete tudo o que ouve!).
  */
-export type MascotId = 'leo' | 'tuca' | 'lila' | 'pingo' | 'nina' | 'bia';
+export type MascotId = 'leo' | 'tuca' | 'lila' | 'pingo' | 'nina' | 'bia' | 'biju';
 export type MascotMood = 'feliz' | 'hmm' | 'festa' | 'dormindo';
 
 const INK = '#1F2A44';
@@ -19,6 +20,7 @@ function Face({
   my,
   mood,
   eyeR = 9,
+  semBoca = false,
 }: {
   cx: number;
   ey: number;
@@ -26,6 +28,8 @@ function Face({
   my: number;
   mood: MascotMood;
   eyeR?: number;
+  /** O bico faz o papel da boca (papagaio). */
+  semBoca?: boolean;
 }) {
   const eyes = (() => {
     if (mood === 'festa')
@@ -116,7 +120,7 @@ function Face({
   return (
     <g>
       {eyes}
-      {mouth}
+      {!semBoca && mouth}
       {mood === 'dormindo' && (
         <text
           x={cx + 40}
@@ -367,6 +371,79 @@ function Bia({ mood }: { mood: MascotMood }) {
   );
 }
 
+function Biju({ mood }: { mood: MascotMood }) {
+  const bicoAberto = mood === 'festa';
+  return (
+    <>
+      {/* rabo */}
+      <path d="M88 168 L76 198 L98 186 Z" fill="#1F6FB2" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path
+        d="M104 168 L112 200 L124 182 Z"
+        fill="#E5484D"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      {/* topete */}
+      <path
+        d="M84 44 Q78 16 92 8 Q96 26 100 36 Q102 12 118 8 Q116 30 112 44 Z"
+        fill="#E5484D"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      {/* corpo */}
+      <ellipse cx="100" cy="112" rx="60" ry="70" fill="#3DBB6B" stroke={INK} strokeWidth={4} />
+      <ellipse cx="100" cy="146" rx="34" ry="32" fill="#FFE27A" />
+      {/* asas */}
+      <path
+        d="M44 104 Q22 138 50 170 Q62 140 58 110 Z"
+        fill="#2A9154"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M156 104 Q178 138 150 170 Q138 140 142 110 Z"
+        fill="#2A9154"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path d="M50 160 Q52 168 50 170 M150 160 Q148 168 150 170" stroke="#1F6FB2" strokeWidth={6} />
+      {/* rosto claro em volta dos olhos */}
+      <circle cx="76" cy="84" r="20" fill="#fff" stroke={INK} strokeWidth={3} />
+      <circle cx="124" cy="84" r="20" fill="#fff" stroke={INK} strokeWidth={3} />
+      {/* bico curvo */}
+      <path
+        d={bicoAberto ? 'M86 100 Q100 90 114 100 Q114 112 100 116 Q90 110 86 100 Z' : 'M86 100 Q100 90 114 100 Q116 118 100 126 Q92 116 86 100 Z'}
+        fill="#F5A623"
+        stroke={INK}
+        strokeWidth={3.5}
+        strokeLinejoin="round"
+      />
+      {bicoAberto && (
+        <path
+          d="M90 118 Q100 134 110 118 Z"
+          fill="#E08E0B"
+          stroke={INK}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+      )}
+      <circle cx="60" cy="104" r="8" fill="#F59BA0" opacity={0.8} />
+      <circle cx="140" cy="104" r="8" fill="#F59BA0" opacity={0.8} />
+      <path
+        d="M86 180 L86 190 M94 180 L94 190 M106 180 L106 190 M114 180 L114 190"
+        stroke="#8D8D8D"
+        strokeWidth={5}
+        strokeLinecap="round"
+      />
+      <Face cx={100} ey={84} dx={24} my={120} mood={mood} eyeR={9} semBoca />
+    </>
+  );
+}
+
 export function MascotSvg({ id, mood = 'feliz' }: { id: string; mood?: MascotMood }) {
   const body = (() => {
     switch (id as MascotId) {
@@ -380,6 +457,8 @@ export function MascotSvg({ id, mood = 'feliz' }: { id: string; mood?: MascotMoo
         return <Nina mood={mood} />;
       case 'bia':
         return <Bia mood={mood} />;
+      case 'biju':
+        return <Biju mood={mood} />;
       default:
         return <Leo mood={mood} />;
     }

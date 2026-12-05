@@ -88,6 +88,32 @@ export const FRASES = {
 
 export type PhraseKey = keyof typeof FRASES;
 
+/** Fala (lugar "Vamos falar" e "Agora fale!"). */
+export const FALA = {
+  suaVez: p('Sua vez!', 'fala/sua_vez.mp3'),
+  escuto: p('Estou ouvindo!', 'fala/estou_ouvindo.mp3'),
+  maisUmPouco: p('Isso! Mais um pouquinho!', 'fala/mais_um_pouco.mp3'),
+  agoraFale: p('Agora fale comigo!', 'fala/agora_fale.mp3'),
+  euFiz: p('Eu fiz!', 'fala/eu_fiz.mp3'),
+  euFalei: p('Eu falei!', 'fala/eu_falei.mp3'),
+  pular: p('Depois', 'fala/depois.mp3'),
+  conseguiu: p('Conseguiu', 'fala/conseguiu.mp3'),
+  comAjuda: p('Com ajuda', 'fala/com_ajuda.mp3'),
+  aindaNao: p('Ainda não', 'fala/ainda_nao.mp3'),
+} as const satisfies Record<string, Phrase>;
+
+/** Boca esperta: como o app pede cada movimento da boca. */
+export const BOCA = {
+  beijo: p('Beijo!', 'fala/boca_beijo.mp3'),
+  sorriso: p('Sorriso!', 'fala/boca_sorriso.mp3'),
+  'lingua-fora': p('Língua para fora!', 'fala/boca_lingua_fora.mp3'),
+  'lingua-cima': p('Língua para cima!', 'fala/boca_lingua_cima.mp3'),
+  'lingua-lados': p('Língua para os lados!', 'fala/boca_lingua_lados.mp3'),
+  bochecha: p('Bochecha cheia de ar!', 'fala/boca_bochecha.mp3'),
+  estalo: p('Cloc, cloc!', 'fala/boca_estalo.mp3'),
+  'boca-aberta': p('Boca bem aberta!', 'fala/boca_aberta.mp3'),
+} as const satisfies Record<string, Phrase>;
+
 /** Movimentos da música e dança (a criança imita o que a Bia faz). */
 export const DANCA = {
   palmas: p('Bata palmas!', 'atividades/danca_palmas.mp3'),

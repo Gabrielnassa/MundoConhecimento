@@ -5,6 +5,7 @@
  */
 import brincar from './atividades/brincar.json';
 import diaADia from './atividades/dia-a-dia.json';
+import falar from './atividades/falar.json';
 import letras from './atividades/letras.json';
 import numeros from './atividades/numeros.json';
 import primeirosPassos from './atividades/primeiros-passos.json';
@@ -17,6 +18,7 @@ import { Activity, TrailsFile, type Phase, type Trail, type TrailId } from './sc
 const nomes = gerarNomes(vocabulario);
 
 export const RAW_ACTIVITY_FILES: Record<TrailId, unknown[]> = {
+  falar,
   nomes: nomes.atividades,
   'primeiros-passos': primeirosPassos,
   letras,

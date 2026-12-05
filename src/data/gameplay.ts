@@ -4,7 +4,7 @@
  */
 import type { Phase, SupportLevel, TrailId } from '@/content/schema';
 import { applyAttempt, closeSession, type LevelChange } from '@/engine/adaptation';
-import { isScored, type Outcome, type PlannedActivity } from '@/engine/types';
+import { isScored, type Outcome, type PlannedActivity, type SpeechOutcome } from '@/engine/types';
 import { uid } from '@/lib/random';
 import { repo } from './repo';
 import type { Session } from './types';
@@ -40,6 +40,8 @@ export async function recordAttempt(input: {
   planned: PlannedActivity;
   outcome: Outcome;
   maxLevel: SupportLevel;
+  /** O microfone estava ligado (vai junto da tentativa de fala). */
+  micOn?: boolean;
 }): Promise<{ session: Session; change: LevelChange }> {
   const { session, planned, outcome, maxLevel } = input;
   const a = planned.activity;
@@ -56,6 +58,7 @@ export async function recordAttempt(input: {
     responseTimeMs: Math.round(outcome.responseTimeMs),
     review: planned.review,
   });
+  if (outcome.speech) await recordSpeech(session, planned, outcome.speech, a.type, input.micOn ?? false);
   let change: LevelChange = null;
   if (isScored(a.type)) {
     const prev = await repo.getProgress(session.childId, a.skill);
@@ -66,6 +69,28 @@ export async function recordAttempt(input: {
   const updated: Session = { ...session, completedCount: session.completedCount + 1 };
   await repo.saveSession(updated);
   return { session: updated, change };
+}
+
+/** Tentativa de fala: só o alvo e os números medidos no aparelho. */
+export function recordSpeech(
+  session: Session,
+  planned: PlannedActivity,
+  speech: SpeechOutcome,
+  kind: string,
+  micOn: boolean,
+) {
+  const a = planned.activity;
+  return repo.addSpeechTrial({
+    ...speech,
+    sessionId: session.id,
+    childId: session.childId,
+    activityId: a.id,
+    kind,
+    skill: a.skill,
+    trail: a.trail,
+    supportLevel: planned.supportLevel,
+    micOn,
+  });
 }
 
 /** Fecha a sessão. Devolve a figurinha ganha (1ª vez que a fase é concluída). */

@@ -12,17 +12,20 @@ import type {
   Consent,
   Reward,
   Session,
+  SpeechTrial,
   SusResponse,
 } from './types';
 
 export const DB_NAME = 'mundo-do-conhecimento';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export interface MundoDB extends DBSchema {
   children: { key: string; value: Child };
   settings: { key: string; value: ChildSettings };
   sessions: { key: string; value: Session; indexes: { childId: string; synced: number } };
   attempts: { key: string; value: Attempt; indexes: { childId: string; sessionId: string; synced: number } };
+  /** Tentativas de fala (versão 2 do banco). */
+  speech: { key: string; value: SpeechTrial; indexes: { childId: string; sessionId: string; synced: number } };
   skillProgress: { key: [string, string]; value: SkillProgress; indexes: { childId: string } };
   rewards: { key: string; value: Reward; indexes: { childId: string } };
   consents: { key: string; value: Consent };
@@ -36,6 +39,7 @@ export type StoreName =
   | 'settings'
   | 'sessions'
   | 'attempts'
+  | 'speech'
   | 'skillProgress'
   | 'rewards'
   | 'consents'
@@ -48,24 +52,32 @@ let dbPromise: Promise<IDBPDatabase<MundoDB>> | null = null;
 export function getDB(): Promise<IDBPDatabase<MundoDB>> {
   if (!dbPromise) {
     dbPromise = openDB<MundoDB>(DB_NAME, DB_VERSION, {
-      upgrade(db) {
-        db.createObjectStore('children', { keyPath: 'id' });
-        db.createObjectStore('settings', { keyPath: 'childId' });
-        const sessions = db.createObjectStore('sessions', { keyPath: 'id' });
-        sessions.createIndex('childId', 'childId');
-        sessions.createIndex('synced', 'synced');
-        const attempts = db.createObjectStore('attempts', { keyPath: 'id' });
-        attempts.createIndex('childId', 'childId');
-        attempts.createIndex('sessionId', 'sessionId');
-        attempts.createIndex('synced', 'synced');
-        const sp = db.createObjectStore('skillProgress', { keyPath: ['childId', 'skill'] });
-        sp.createIndex('childId', 'childId');
-        const rewards = db.createObjectStore('rewards', { keyPath: 'id' });
-        rewards.createIndex('childId', 'childId');
-        db.createObjectStore('consents', { keyPath: 'id' });
-        db.createObjectStore('classrooms', { keyPath: 'id' });
-        db.createObjectStore('sus', { keyPath: 'id' });
-        db.createObjectStore('meta', { keyPath: 'key' });
+      upgrade(db, oldVersion) {
+        if (oldVersion < 1) {
+          db.createObjectStore('children', { keyPath: 'id' });
+          db.createObjectStore('settings', { keyPath: 'childId' });
+          const sessions = db.createObjectStore('sessions', { keyPath: 'id' });
+          sessions.createIndex('childId', 'childId');
+          sessions.createIndex('synced', 'synced');
+          const attempts = db.createObjectStore('attempts', { keyPath: 'id' });
+          attempts.createIndex('childId', 'childId');
+          attempts.createIndex('sessionId', 'sessionId');
+          attempts.createIndex('synced', 'synced');
+          const sp = db.createObjectStore('skillProgress', { keyPath: ['childId', 'skill'] });
+          sp.createIndex('childId', 'childId');
+          const rewards = db.createObjectStore('rewards', { keyPath: 'id' });
+          rewards.createIndex('childId', 'childId');
+          db.createObjectStore('consents', { keyPath: 'id' });
+          db.createObjectStore('classrooms', { keyPath: 'id' });
+          db.createObjectStore('sus', { keyPath: 'id' });
+          db.createObjectStore('meta', { keyPath: 'key' });
+        }
+        if (oldVersion < 2) {
+          const speech = db.createObjectStore('speech', { keyPath: 'id' });
+          speech.createIndex('childId', 'childId');
+          speech.createIndex('sessionId', 'sessionId');
+          speech.createIndex('synced', 'synced');
+        }
       },
     });
   }

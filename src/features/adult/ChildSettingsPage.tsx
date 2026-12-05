@@ -13,6 +13,7 @@ import type { Child, ChildSettings } from '@/data/types';
 import { useApp } from '@/store/appStore';
 import { requestSync } from '@/store/syncStore';
 import { ClassroomJoin } from './ClassroomJoin';
+import { SpeechSettings } from './SpeechSettings';
 
 /** Configurações da criança (seção 9.2 do SPEC). Tudo pode mudar a qualquer hora. */
 export function ChildSettingsPage() {
@@ -191,6 +192,8 @@ function SettingsForm({ child, initial }: { child: Child; initial: ChildSettings
             onChange={(v) => set('musicOn', v)}
           />
         </Card>
+
+        <SpeechSettings childId={child.id} s={s} set={set} />
 
         <Card className="flex flex-col gap-4">
           <CardTitle>Tela</CardTitle>

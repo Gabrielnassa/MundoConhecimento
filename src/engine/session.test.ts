@@ -142,3 +142,61 @@ describe('montagem da sessão', () => {
     expect(s.some((p) => p.activity.id === 'dificil')).toBe(false);
   });
 });
+
+describe('fala: foco da fono e nível pela prática', () => {
+  const sons: Phase = { ...phase, skills: ['sons'] };
+  const som = (id: string, phonemes: string[], minSupportLevel?: 1 | 2 | 3 | 4) =>
+    ({
+      id,
+      trail: 'falar',
+      skill: 'sons',
+      type: 'sound',
+      phonemes,
+      prompt: { text: 'Faça', image: 'emoji:🐝' },
+      sound: { text: 'zzz', toy: 'balao', accept: 'som' },
+      ...(minSupportLevel ? { minSupportLevel } : {}),
+    }) as Activity;
+  const acts = [som('s-a', ['a']), som('s-m', ['m']), som('s-z', ['z']), som('s-p', ['p'], 3)];
+
+  it('com sons em foco, só vêm atividades desses sons', () => {
+    for (let s = 0; s < 10; s++) {
+      const plan = buildSession({
+        phase: sons,
+        trailActivities: acts,
+        progress: {},
+        size: 5,
+        maxLevel: 4,
+        focus: ['m', 'z'],
+        rng: seeded(s),
+      });
+      expect(new Set(plan.map((p) => p.activity.id))).toEqual(new Set(['s-m', 's-z']));
+    }
+  });
+
+  it('foco sem atividade na fase não esvazia a sessão', () => {
+    const plan = buildSession({
+      phase: sons,
+      trailActivities: acts,
+      progress: {},
+      size: 3,
+      maxLevel: 4,
+      focus: ['lh'],
+      rng: seeded(1),
+    });
+    expect(plan).toHaveLength(3);
+  });
+
+  it('o nível da fala vem de fora (prática), não do progresso dos acertos', () => {
+    const plan = buildSession({
+      phase: sons,
+      trailActivities: acts,
+      progress: {},
+      size: 6,
+      maxLevel: 2,
+      levels: { sons: 3 },
+      rng: seeded(2),
+    });
+    expect(plan.every((p) => p.supportLevel === 3)).toBe(true);
+    expect(plan.some((p) => p.activity.id === 's-p')).toBe(true);
+  });
+});

@@ -18,7 +18,7 @@ const nomes = gerarNomes(JSON.parse(readFileSync(`${content}vocabulario.json`, '
 export const ACTIVITIES: Record<string, RawActivity> = Object.fromEntries(
   [
     ...(nomes.atividades as RawActivity[]),
-    ...['primeiros-passos', 'letras', 'numeros', 'dia-a-dia', 'brincar'].flatMap(
+    ...['falar', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia', 'brincar'].flatMap(
       (t) => JSON.parse(readFileSync(`${content}atividades/${t}.json`, 'utf8')) as RawActivity[],
     ),
   ].map((a) => [a.id, a]),
@@ -50,6 +50,16 @@ export async function solveCurrent(page: Page) {
   }
   if (act.type === 'say-word') {
     await page.getByTestId('eu-falei').click();
+  } else if (FALA_TIPOS.has(act.type)) {
+    // Sem microfone, "Eu fiz!" / "Eu falei!" (boca: um toque por movimento; sapo: um por pulo).
+    const fiz = page.locator('[data-testid=eu-fiz], [data-testid=eu-falei]');
+    for (let k = 0; k < 8 && (await fiz.count()); k++) {
+      await fiz
+        .first()
+        .click({ timeout: 2000 })
+        .catch(() => {});
+      await page.waitForTimeout(150);
+    }
   } else if (act.type === 'sort') {
     const objeto = page.getByTestId('objeto-separar');
     while (await objeto.count()) {
@@ -136,18 +146,40 @@ export async function solveCurrent(page: Page) {
   return act;
 }
 
+const FALA_TIPOS = new Set(['mouth', 'blow', 'sound', 'syllables', 'phrase']);
+
+/**
+ * Depois do acerto: espera a próxima atividade (ou o fim). Se vier o
+ * "Agora fale!", toca em "Eu falei!" (ou em "Depois", com `pular`).
+ * Devolve se o "Agora fale!" apareceu.
+ */
+export async function afterSolve(page: Page, { pular = false } = {}) {
+  const pronto = () =>
+    page.waitForFunction(
+      () =>
+        document.querySelector('[data-testid=fim-sessao]') ||
+        document.querySelector('[data-testid=fale-agora]') ||
+        document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
+      null,
+      { timeout: 20_000 },
+    );
+  await pronto();
+  const fale = page.getByTestId('fale-agora');
+  const apareceu = (await fale.count()) > 0;
+  if (apareceu) {
+    await fale.getByTestId(pular ? 'fale-depois' : 'eu-falei').click();
+    await fale.waitFor({ state: 'detached' });
+    await pronto();
+  }
+  return apareceu;
+}
+
 /** Joga a sessão inteira até a tela de fim. */
 export async function playSession(page: Page) {
   for (let i = 0; i < 12; i++) {
     if (await page.getByTestId('fim-sessao').count()) return;
     await solveCurrent(page);
-    await page.waitForFunction(
-      () =>
-        document.querySelector('[data-testid=fim-sessao]') ||
-        document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
-      null,
-      { timeout: 20_000 },
-    );
+    await afterSolve(page);
     // Uma frutinha acesa por atividade terminada (nunca duas).
     if (!(await page.getByTestId('fim-sessao').count()))
       expect(await page.locator('[data-testid=progresso-frutas] [data-cheia=true]').count()).toBe(i + 1);

@@ -39,6 +39,8 @@
   --color-rosa: #a3326b;
   --color-amarelo-claro: #fff3c4;
   --color-amarelo: #8a5a00;
+  --color-coral-claro: #ffdcd3;
+  --color-coral: #a3341f;
   /* Gráficos da área do adulto (paleta validada: série azul, trilho do mesmo tom). */
   --color-grafico: #257de0;
   --color-grafico-trilho: #cce3fd;
@@ -168,6 +170,7 @@ body {
   --color-azul-claro: #ffffff;
   --color-rosa-claro: #ffffff;
   --color-amarelo-claro: #ffffff;
+  --color-coral-claro: #ffffff;
 }
 
 .alto-contraste .borda-crianca {

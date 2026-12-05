@@ -3,28 +3,31 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { ActivityRenderer } from '@/activities/ActivityRenderer';
 import { promptPhrase } from '@/activities/prompt';
-import { CONQUISTAS, FRASES } from '@/audio/phrases';
+import { CONQUISTAS, FALA, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
-import { celebrateSpeech } from '@/audio/recordings';
+import { celebrateSpeech, nameSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
 import { BigButton } from '@/components/child/BigButton';
 import { Mascot } from '@/components/child/Mascot';
 import { ProgressFruits } from '@/components/child/ProgressFruits';
 import { TopBar } from '@/components/child/TopBar';
 import { activitiesOfTrail, getPhase, getTrail } from '@/content';
+import { alvoFala, type AlvoFala } from '@/content/falaAlvo';
 import { takeNewAchievements } from '@/data/achievements';
 import { requestSync } from '@/store/syncStore';
-import { abandonSession, finishSession, recordAttempt, startSession } from '@/data/gameplay';
+import { abandonSession, finishSession, recordAttempt, recordSpeech, startSession } from '@/data/gameplay';
 import { repo } from '@/data/repo';
 import { isStreakCelebration, nextSuccessPhrase } from '@/engine/feedback';
 import { buildSession } from '@/engine/session';
+import { speechLevels } from '@/engine/speech';
 import { maxLevelFor } from '@/engine/support';
-import type { ErrorStage, Outcome } from '@/engine/types';
+import type { ErrorStage, Outcome, SpeechOutcome } from '@/engine/types';
 import { soltarConfete } from '@/lib/confetti';
 import { sleep } from '@/lib/random';
 import { useApp } from '@/store/appStore';
 import { useSessionStore } from '@/store/sessionStore';
 import { Despedida } from './Despedida';
+import { FaleAgora } from './FaleAgora';
 import { SessionEnd } from './SessionEnd';
 
 /**
@@ -45,18 +48,28 @@ export function SessionPage() {
   const started = useRef(false);
   const [flyingStar, setFlyingStar] = useState(0);
   const [descansando, setDescansando] = useState(false);
+  /** "Agora fale!" aberto: a palavra e quem espera a resposta. */
+  const [fala, setFala] = useState<{ alvo: AlvoFala; resolve: (s: SpeechOutcome | null) => void } | null>(null);
   const reduced = !!settings?.reducedMotion;
 
   const begin = useCallback(async () => {
     if (!child || !settings || !trail || !phase) return;
     useSessionStore.getState().reset();
     const progress = await repo.getProgressMap(child.id);
+    // Fala: o nível vem da prática (tentativas de fala), não dos acertos.
+    const levels =
+      trail.id === 'falar'
+        ? speechLevels((await repo.listSpeechTrials(child.id)).filter((t) => t.trail === 'falar'))
+        : {};
     const planned = buildSession({
       phase,
       trailActivities: activitiesOfTrail(trail.id),
       progress,
       size: settings.activitiesPerSession,
       maxLevel: maxLevelFor(settings.maxOptions),
+      levels,
+      // Os sons escolhidos pela fono só filtram o lugar "Falar".
+      focus: trail.id === 'falar' ? (settings.speechTargets ?? []) : [],
     });
     const session = await startSession({
       childId: child.id,
@@ -135,6 +148,7 @@ export function SessionPage() {
         planned,
         outcome,
         maxLevel: maxLevelFor(settings.maxOptions),
+        micOn: settings.micOn ?? false,
       });
       await Promise.all([speech, sleep(1300)]);
       try {
@@ -144,6 +158,21 @@ export function SessionPage() {
         console.error('Falha ao salvar tentativa', e);
       }
       if (useSessionStore.getState().status !== 'comemorando') return;
+      // "Agora fale!": a criança é convidada a dizer a palavra do acerto.
+      const alvo = (settings.speechFollowUp ?? true) ? alvoFala(planned.activity) : null;
+      if (alvo) {
+        const antes = replay.current;
+        replay.current = () => void voice.sequence([FALA.agoraFale, nameSpeech(alvo.texto)]);
+        const fez = await new Promise<SpeechOutcome | null>((resolve) => setFala({ alvo, resolve }));
+        setFala(null);
+        replay.current = antes;
+        const sess = useSessionStore.getState().session;
+        if (fez && sess)
+          await recordSpeech(sess, planned, fez, 'fale-agora', settings.micOn ?? false).catch((e: unknown) =>
+            console.error('Falha ao salvar fala', e),
+          );
+        if (useSessionStore.getState().status !== 'comemorando') return;
+      }
       if (settings.requireNextTap) useSessionStore.getState().waitNext();
       else goNext();
     },
@@ -209,6 +238,14 @@ export function SessionPage() {
           </div>
         )}
         {st.status === 'comemorando' && <div className="absolute inset-0 z-20" aria-hidden="true" />}
+        {fala && (
+          <FaleAgora
+            key={fala.alvo.texto + st.index}
+            alvo={fala.alvo}
+            fonoMode={settings?.fonoMode ?? false}
+            onDone={fala.resolve}
+          />
+        )}
       </main>
 
       <div className="pointer-events-none fixed bottom-2 left-2 h-24 w-24 max-sm:hidden sm:h-28 sm:w-28">

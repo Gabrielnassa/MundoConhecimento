@@ -10,4 +10,5 @@ export const MASCOT_NAMES: Record<MascotId, string> = {
   pingo: 'Pingo',
   nina: 'Nina',
   bia: 'Bia',
+  biju: 'Biju',
 };

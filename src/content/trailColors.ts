@@ -8,6 +8,7 @@ export const TRAIL_BG: Record<Trail['color'], string> = {
   azul: 'bg-azul-claro',
   rosa: 'bg-rosa-claro',
   amarelo: 'bg-amarelo-claro',
+  coral: 'bg-coral-claro',
 };
 
 export const TRAIL_INK: Record<Trail['color'], string> = {
@@ -17,4 +18,5 @@ export const TRAIL_INK: Record<Trail['color'], string> = {
   azul: 'var(--color-azul)',
   rosa: 'var(--color-rosa)',
   amarelo: 'var(--color-amarelo)',
+  coral: 'var(--color-coral)',
 };

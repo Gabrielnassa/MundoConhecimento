@@ -15,6 +15,7 @@ const phrases = await import(ROOT + 'src/audio/phrases.ts');
 const rec = await import(ROOT + 'src/audio/recordings.ts');
 const { gerarNomes } = await import(ROOT + 'src/content/nomes.ts');
 const { ROUPAS } = await import(ROOT + 'src/content/roupas.ts');
+const { alvoFala } = await import(ROOT + 'src/content/falaAlvo.ts');
 
 /** Arquivos que existem em public/audio/ (manifest) e quais deles são voz sintética. */
 export function audioStatus() {
@@ -51,6 +52,8 @@ export function listarFalas() {
   for (const p of phrases.ERRO_1) add('Frases de acolhimento (1º erro)', p.text, p.file);
   for (const p of Object.values(phrases.FRASES))
     add('Frases do app', semNome(p.text), p.file, p.text.includes('{nome}') ? 'gravar SEM o nome' : '');
+  for (const p of Object.values(phrases.FALA)) add('Fala (exercícios de fala)', p.text, p.file);
+  for (const p of Object.values(phrases.BOCA)) add('Fala (boca esperta)', p.text, p.file);
   for (const p of Object.values(phrases.DANCA)) add('Música e dança (movimentos)', p.text, p.file);
   for (const p of Object.values(phrases.CONQUISTAS)) add('Conquistas', p.text, p.file);
   for (const p of Object.values(phrases.COLECAO)) add('Coleção e calendário', p.text, p.file);
@@ -92,6 +95,12 @@ export function listarFalas() {
     if (a.celebrate) {
       const c = rec.celebrateSpeech(a);
       add(`Comemorações — ${a.trail}`, c.text, c.file, a.id);
+    }
+    // "Agora fale!": a palavra do acerto, dita sozinha ("Nariz!").
+    const alvo = alvoFala(a);
+    if (alvo) {
+      const w = rec.nameSpeech(alvo.texto);
+      add('Palavras (Agora fale!)', w.text, w.file);
     }
     if (a.type === 'sequence')
       for (const o of a.options) {

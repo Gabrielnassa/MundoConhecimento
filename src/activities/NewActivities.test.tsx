@@ -40,7 +40,15 @@ describe('Fale comigo', () => {
     );
     expect(screen.getByTestId('ouvir-palavra').textContent).toContain('ga');
     await userEvent.click(screen.getByTestId('eu-falei'));
-    expect(onSolved).toHaveBeenCalledWith(expect.objectContaining({ result: 'correct', errors: 0 }));
+    await waitFor(() =>
+      expect(onSolved).toHaveBeenCalledWith(
+        expect.objectContaining({
+          result: 'correct',
+          errors: 0,
+          speech: expect.objectContaining({ target: 'gato', source: 'toque', rating: null }),
+        }),
+      ),
+    );
   });
 });
 

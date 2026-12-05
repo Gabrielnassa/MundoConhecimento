@@ -42,15 +42,15 @@ export function WorldPage() {
         </div>
       </TopBar>
       <main className="flex min-h-0 flex-1 flex-col items-center justify-center-safe gap-6 overflow-y-auto p-4">
-        {/* Até 3 por linha, a última linha centralizada (5 lugares = 3 + 2). */}
+        {/* 2, 3 ou 4 por linha (pela largura), a última linha centralizada (7 lugares = 4 + 3). */}
         <ul
-          className="flex w-full max-w-4xl flex-wrap justify-center gap-4 sm:gap-6"
+          className="flex w-full max-w-5xl flex-wrap justify-center gap-4 sm:gap-6"
           aria-label="Lugares para brincar"
         >
           {trails.map((t, i) => (
             <motion.li
               key={t.id}
-              className="min-w-0 basis-[calc(50%-0.5rem)] sm:basis-[calc(33.333%-1rem)]"
+              className="min-w-0 basis-[calc(50%-0.5rem)] sm:basis-[calc(33.333%-1rem)] lg:basis-[calc(25%-1.125rem)]"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.08 * i }}
@@ -64,7 +64,7 @@ export function WorldPage() {
                   navigate(`/trilha/${t.id}`);
                 }}
                 className={cn(
-                  'borda-crianca flex w-full flex-col items-center gap-2 rounded-[2.5rem] p-4 shadow-[0_8px_0_0_var(--color-borda)] active:translate-y-1 active:shadow-[0_3px_0_0_var(--color-borda)] sm:p-6',
+                  'borda-crianca flex h-full w-full flex-col items-center gap-2 rounded-[2.5rem] p-4 shadow-[0_8px_0_0_var(--color-borda)] active:translate-y-1 active:shadow-[0_3px_0_0_var(--color-borda)] sm:p-6',
                   TRAIL_BG[t.color],
                 )}
               >

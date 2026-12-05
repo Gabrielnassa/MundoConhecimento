@@ -1,0 +1,1238 @@
+[
+  {
+    "trail": "falar",
+    "id": "fa-boca-beijo",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Mande um beijo!",
+      "image": "emoji:😘"
+    },
+    "mouth": {
+      "moves": [
+        "beijo",
+        "sorriso"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-sorriso",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Faça um sorriso bem grande!",
+      "image": "emoji:😁"
+    },
+    "mouth": {
+      "moves": [
+        "sorriso",
+        "beijo"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-lingua",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Mostre a língua!",
+      "image": "emoji:😛"
+    },
+    "mouth": {
+      "moves": [
+        "lingua-fora",
+        "lingua-cima"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-lados",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Língua para um lado e para o outro!",
+      "image": "emoji:👅"
+    },
+    "mouth": {
+      "moves": [
+        "lingua-lados",
+        "lingua-fora"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-bochecha",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Encha as bochechas de ar!",
+      "image": "emoji:🐡"
+    },
+    "mouth": {
+      "moves": [
+        "bochecha",
+        "beijo"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-estalo",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Estale a língua: cloc, cloc!",
+      "image": "emoji:🐴"
+    },
+    "mouth": {
+      "moves": [
+        "estalo",
+        "boca-aberta"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-boca-boca-aberta",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Abra a boca bem grande!",
+      "image": "emoji:🦁"
+    },
+    "mouth": {
+      "moves": [
+        "boca-aberta",
+        "sorriso",
+        "beijo"
+      ]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-sopro-vela",
+    "type": "blow",
+    "skill": "sopro",
+    "prompt": {
+      "text": "Sopre a vela!"
+    },
+    "blow": {
+      "toy": "vela"
+    },
+    "celebrate": "Apagou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-sopro-barco",
+    "type": "blow",
+    "skill": "sopro",
+    "prompt": {
+      "text": "Sopre o barquinho!"
+    },
+    "blow": {
+      "toy": "barco"
+    },
+    "celebrate": "O barco andou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-sopro-bolhas",
+    "type": "blow",
+    "skill": "sopro",
+    "prompt": {
+      "text": "Sopre as bolhas!"
+    },
+    "blow": {
+      "toy": "bolhas"
+    },
+    "celebrate": "Quanta bolha!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-sopro-catavento",
+    "type": "blow",
+    "skill": "sopro",
+    "prompt": {
+      "text": "Sopre o catavento!"
+    },
+    "blow": {
+      "toy": "catavento"
+    },
+    "celebrate": "Girou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-sopro-pena",
+    "type": "blow",
+    "skill": "sopro",
+    "prompt": {
+      "text": "Sopre a pena para cima!"
+    },
+    "blow": {
+      "toy": "pena"
+    },
+    "celebrate": "A pena voou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-a",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Abra a boca e faça: aaa!",
+      "image": "text:A"
+    },
+    "sound": {
+      "text": "aaa",
+      "toy": "balao",
+      "accept": "som"
+    },
+    "phonemes": [
+      "a"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-o",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Boca de roda: ooo!",
+      "image": "text:O"
+    },
+    "sound": {
+      "text": "ooo",
+      "toy": "carro",
+      "accept": "som"
+    },
+    "phonemes": [
+      "o"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-u",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como o lobo: uuu!",
+      "image": "emoji:🐺"
+    },
+    "sound": {
+      "text": "uuu",
+      "toy": "foguete",
+      "accept": "som"
+    },
+    "phonemes": [
+      "u"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-i",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Sorria e faça: iii!",
+      "image": "text:I"
+    },
+    "sound": {
+      "text": "iii",
+      "toy": "balao",
+      "accept": "som"
+    },
+    "phonemes": [
+      "i"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-e",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça comigo: eee!",
+      "image": "text:E"
+    },
+    "sound": {
+      "text": "eee",
+      "toy": "carro",
+      "accept": "som"
+    },
+    "phonemes": [
+      "e"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-m",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Que gostoso! Faça: mmm!",
+      "image": "emoji:😋"
+    },
+    "sound": {
+      "text": "mmm",
+      "toy": "balao",
+      "accept": "som"
+    },
+    "phonemes": [
+      "m"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-z",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como a abelha: zzz!",
+      "image": "emoji:🐝"
+    },
+    "sound": {
+      "text": "zzz",
+      "toy": "foguete",
+      "accept": "som"
+    },
+    "phonemes": [
+      "z"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-s",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como a cobra: sss!",
+      "image": "emoji:🐍"
+    },
+    "sound": {
+      "text": "sss",
+      "toy": "carro",
+      "accept": "som"
+    },
+    "phonemes": [
+      "s"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-f",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como o vento: fff!",
+      "image": "emoji:🍃"
+    },
+    "sound": {
+      "text": "fff",
+      "toy": "balao",
+      "accept": "som"
+    },
+    "phonemes": [
+      "f"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-v",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como o avião: vvv!",
+      "image": "emoji:✈️"
+    },
+    "sound": {
+      "text": "vvv",
+      "toy": "foguete",
+      "accept": "som"
+    },
+    "phonemes": [
+      "v"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-x",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Peça silêncio: xxx!",
+      "image": "emoji:🤫"
+    },
+    "sound": {
+      "text": "xxx",
+      "toy": "carro",
+      "accept": "som"
+    },
+    "phonemes": [
+      "x"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-som-r",
+    "type": "sound",
+    "skill": "sons",
+    "prompt": {
+      "text": "Faça como a moto: rrr!",
+      "image": "emoji:🏍️"
+    },
+    "sound": {
+      "text": "rrr",
+      "toy": "foguete",
+      "accept": "som"
+    },
+    "phonemes": [
+      "r"
+    ],
+    "celebrate": "Que som comprido!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-pa",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: pa, pa, pa!"
+    },
+    "syllables": {
+      "syllable": "pa",
+      "image": "emoji:🦆"
+    },
+    "phonemes": [
+      "p"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-ba",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: ba, ba, ba!"
+    },
+    "syllables": {
+      "syllable": "ba",
+      "image": "emoji:🍌"
+    },
+    "phonemes": [
+      "b"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-ma",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: ma, ma, ma!"
+    },
+    "syllables": {
+      "syllable": "ma",
+      "image": "emoji:🍎"
+    },
+    "phonemes": [
+      "m"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-mu",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: mu, mu, mu!"
+    },
+    "syllables": {
+      "syllable": "mu",
+      "image": "emoji:🐮"
+    },
+    "phonemes": [
+      "m"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-piu",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: piu, piu, piu!"
+    },
+    "syllables": {
+      "syllable": "piu",
+      "image": "emoji:🐤"
+    },
+    "phonemes": [
+      "p"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-bo",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: bo, bo, bo!"
+    },
+    "syllables": {
+      "syllable": "bo",
+      "image": "emoji:⚽"
+    },
+    "phonemes": [
+      "b"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-to",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: to, to, to!"
+    },
+    "syllables": {
+      "syllable": "to",
+      "image": "emoji:🍅"
+    },
+    "phonemes": [
+      "t"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-da",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: da, da, da!"
+    },
+    "syllables": {
+      "syllable": "da",
+      "image": "emoji:🎲"
+    },
+    "phonemes": [
+      "d"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-na",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: na, na, na!"
+    },
+    "syllables": {
+      "syllable": "na",
+      "image": "emoji:👃"
+    },
+    "phonemes": [
+      "n"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-ca",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: ca, ca, ca!"
+    },
+    "syllables": {
+      "syllable": "ca",
+      "image": "emoji:🏠"
+    },
+    "phonemes": [
+      "k"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-ga",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: ga, ga, ga!"
+    },
+    "syllables": {
+      "syllable": "ga",
+      "image": "emoji:🐱"
+    },
+    "phonemes": [
+      "g"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-fa",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: fa, fa, fa!"
+    },
+    "syllables": {
+      "syllable": "fa",
+      "image": "emoji:🧚"
+    },
+    "phonemes": [
+      "f"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-va",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: va, va, va!"
+    },
+    "syllables": {
+      "syllable": "va",
+      "image": "emoji:🐄"
+    },
+    "phonemes": [
+      "v"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-la",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: la, la, la!"
+    },
+    "syllables": {
+      "syllable": "la",
+      "image": "emoji:🍊"
+    },
+    "phonemes": [
+      "l"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-silaba-sa",
+    "type": "syllables",
+    "skill": "silabas",
+    "prompt": {
+      "text": "Pule com o sapo: sa, sa, sa!"
+    },
+    "syllables": {
+      "syllable": "sa",
+      "image": "emoji:🐸"
+    },
+    "phonemes": [
+      "s"
+    ],
+    "celebrate": "O sapo pulou!"
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-oi",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: oi!",
+      "image": "emoji:👋"
+    },
+    "say": {
+      "word": "oi",
+      "syllables": [
+        "oi"
+      ]
+    },
+    "phonemes": [
+      "o"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-tchau",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: tchau!",
+      "image": "emoji:🙋"
+    },
+    "say": {
+      "word": "tchau",
+      "syllables": [
+        "tchau"
+      ]
+    },
+    "phonemes": [
+      "x"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-mais",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: mais!",
+      "image": "emoji:➕"
+    },
+    "say": {
+      "word": "mais",
+      "syllables": [
+        "mais"
+      ]
+    },
+    "phonemes": [
+      "m"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-quero",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: quero!",
+      "image": "emoji:🤲"
+    },
+    "say": {
+      "word": "quero",
+      "syllables": [
+        "que",
+        "ro"
+      ]
+    },
+    "phonemes": [
+      "k"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-da",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: dá!",
+      "image": "emoji:🎁"
+    },
+    "say": {
+      "word": "dá",
+      "syllables": [
+        "dá"
+      ]
+    },
+    "phonemes": [
+      "d"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-acabou",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: acabou!",
+      "image": "emoji:🍽️"
+    },
+    "say": {
+      "word": "acabou",
+      "syllables": [
+        "a",
+        "ca",
+        "bou"
+      ]
+    },
+    "phonemes": [
+      "a",
+      "k"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-sim",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: sim!",
+      "image": "emoji:👍"
+    },
+    "say": {
+      "word": "sim",
+      "syllables": [
+        "sim"
+      ]
+    },
+    "phonemes": [
+      "s"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-nao",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: não!",
+      "image": "emoji:🙅"
+    },
+    "say": {
+      "word": "não",
+      "syllables": [
+        "não"
+      ]
+    },
+    "phonemes": [
+      "n"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-agua",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: água!",
+      "image": "emoji:💧"
+    },
+    "say": {
+      "word": "água",
+      "syllables": [
+        "á",
+        "gua"
+      ]
+    },
+    "phonemes": [
+      "a",
+      "g"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-mamae",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: mamãe!",
+      "image": "emoji:👩"
+    },
+    "say": {
+      "word": "mamãe",
+      "syllables": [
+        "ma",
+        "mãe"
+      ]
+    },
+    "phonemes": [
+      "m"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-papai",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: papai!",
+      "image": "emoji:👨"
+    },
+    "say": {
+      "word": "papai",
+      "syllables": [
+        "pa",
+        "pai"
+      ]
+    },
+    "phonemes": [
+      "p"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-bola",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: bola!",
+      "image": "emoji:⚽"
+    },
+    "say": {
+      "word": "bola",
+      "syllables": [
+        "bo",
+        "la"
+      ]
+    },
+    "phonemes": [
+      "b",
+      "l"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-pao",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: pão!",
+      "image": "emoji:🍞"
+    },
+    "say": {
+      "word": "pão",
+      "syllables": [
+        "pão"
+      ]
+    },
+    "phonemes": [
+      "p"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-leite",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: leite!",
+      "image": "emoji:🥛"
+    },
+    "say": {
+      "word": "leite",
+      "syllables": [
+        "lei",
+        "te"
+      ]
+    },
+    "phonemes": [
+      "l",
+      "t"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-palavra-vovo",
+    "type": "say-word",
+    "skill": "palavras",
+    "prompt": {
+      "text": "Fale comigo: vovó!",
+      "image": "emoji:👵"
+    },
+    "say": {
+      "word": "vovó",
+      "syllables": [
+        "vo",
+        "vó"
+      ]
+    },
+    "phonemes": [
+      "v"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-quero-agua",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Quero água!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Quero",
+          "image": "emoji:🤲"
+        },
+        {
+          "text": "água",
+          "image": "emoji:💧"
+        }
+      ]
+    },
+    "phonemes": [
+      "k",
+      "a"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-mais-bola",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Mais bola!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Mais",
+          "image": "emoji:➕"
+        },
+        {
+          "text": "bola",
+          "image": "emoji:⚽"
+        }
+      ]
+    },
+    "phonemes": [
+      "m",
+      "b"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-oi-mamae",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Oi, mamãe!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Oi,",
+          "image": "emoji:👋"
+        },
+        {
+          "text": "mamãe",
+          "image": "emoji:👩"
+        }
+      ]
+    },
+    "phonemes": [
+      "m"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-tchau-papai",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Tchau, papai!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Tchau,",
+          "image": "emoji:🙋"
+        },
+        {
+          "text": "papai",
+          "image": "emoji:👨"
+        }
+      ]
+    },
+    "phonemes": [
+      "x",
+      "p"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-da-carro",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Dá o carro!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Dá",
+          "image": "emoji:🤲"
+        },
+        {
+          "text": "o"
+        },
+        {
+          "text": "carro",
+          "image": "emoji:🚗"
+        }
+      ]
+    },
+    "phonemes": [
+      "d",
+      "k"
+    ],
+    "minSupportLevel": 3
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-acabou-leite",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Acabou o leite!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Acabou",
+          "image": "emoji:🍽️"
+        },
+        {
+          "text": "o"
+        },
+        {
+          "text": "leite",
+          "image": "emoji:🥛"
+        }
+      ]
+    },
+    "phonemes": [
+      "a",
+      "l"
+    ],
+    "minSupportLevel": 3
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-gato-dorme",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: O gato dorme!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "O"
+        },
+        {
+          "text": "gato",
+          "image": "emoji:🐱"
+        },
+        {
+          "text": "dorme",
+          "image": "emoji:😴"
+        }
+      ]
+    },
+    "phonemes": [
+      "g",
+      "d"
+    ],
+    "minSupportLevel": 3
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-eu-quero-mais",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Eu quero mais!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Eu",
+          "image": "emoji:🧒"
+        },
+        {
+          "text": "quero",
+          "image": "emoji:🤲"
+        },
+        {
+          "text": "mais",
+          "image": "emoji:➕"
+        }
+      ]
+    },
+    "phonemes": [
+      "k",
+      "m"
+    ],
+    "minSupportLevel": 3
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-quero-pao",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Quero pão!"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Quero",
+          "image": "emoji:🤲"
+        },
+        {
+          "text": "pão",
+          "image": "emoji:🍞"
+        }
+      ]
+    },
+    "phonemes": [
+      "k",
+      "p"
+    ]
+  },
+  {
+    "trail": "falar",
+    "id": "fa-frase-cade-bola",
+    "type": "phrase",
+    "skill": "frases",
+    "prompt": {
+      "text": "Fale comigo: Cadê a bola?"
+    },
+    "phrase": {
+      "words": [
+        {
+          "text": "Cadê",
+          "image": "emoji:🔎"
+        },
+        {
+          "text": "a"
+        },
+        {
+          "text": "bola?",
+          "image": "emoji:⚽"
+        }
+      ]
+    },
+    "phonemes": [
+      "k",
+      "b"
+    ],
+    "minSupportLevel": 3
+  }
+]

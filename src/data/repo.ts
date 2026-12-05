@@ -15,6 +15,7 @@ import {
   type Consent,
   type Reward,
   type Session,
+  type SpeechTrial,
   type SusResponse,
 } from './types';
 
@@ -86,12 +87,12 @@ export const repo = {
   async deleteChild(childId: string): Promise<void> {
     const db = await getDB();
     const tx = db.transaction(
-      ['children', 'settings', 'sessions', 'attempts', 'skillProgress', 'rewards', 'classrooms'],
+      ['children', 'settings', 'sessions', 'attempts', 'speech', 'skillProgress', 'rewards', 'classrooms'],
       'readwrite',
     );
     await tx.objectStore('children').delete(childId);
     await tx.objectStore('settings').delete(childId);
-    for (const store of ['sessions', 'attempts', 'skillProgress', 'rewards'] as const) {
+    for (const store of ['sessions', 'attempts', 'speech', 'skillProgress', 'rewards'] as const) {
       const idx = tx.objectStore(store).index('childId');
       let cursor = await idx.openCursor(IDBKeyRange.only(childId));
       while (cursor) {
@@ -179,6 +180,22 @@ export const repo = {
 
   async listAllAttempts(): Promise<Attempt[]> {
     return (await getDB()).getAll('attempts');
+  },
+
+  // ---------- Fala (só números; nenhum som é gravado) ----------
+  async addSpeechTrial(t: Omit<SpeechTrial, 'id' | 'createdAt' | 'synced'>): Promise<SpeechTrial> {
+    const trial: SpeechTrial = { ...t, id: uid(), createdAt: now(), synced: 0 };
+    await (await getDB()).put('speech', trial);
+    return trial;
+  },
+
+  async listSpeechTrials(childId: string): Promise<SpeechTrial[]> {
+    const list = await (await getDB()).getAllFromIndex('speech', 'childId', childId);
+    return list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  },
+
+  async listAllSpeechTrials(): Promise<SpeechTrial[]> {
+    return (await getDB()).getAll('speech');
   },
 
   // ---------- Progresso por habilidade ----------

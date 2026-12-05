@@ -91,3 +91,6 @@ export const DANCE_MOVES_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 
 
 /** Vista-se: quantas peças aparecem para escolher de cada vez (0 = todas as que faltam). */
 export const DRESS_CHOICES_BY_LEVEL: Record<SupportLevel, number> = { 1: 2, 2: 2, 3: 3, 4: 0 };
+
+/** Boca esperta: quantos movimentos da boca em sequência. */
+export const MOUTH_MOVES_BY_LEVEL: Record<SupportLevel, number> = { 1: 1, 2: 2, 3: 3, 4: 3 };

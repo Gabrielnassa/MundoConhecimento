@@ -1,6 +1,6 @@
 import { TRAIL_IDS, type TrailId } from '@/content/schema';
 import type { Tratamento } from '@/engine/feedback';
-import type { AttemptResult } from '@/engine/types';
+import type { AttemptResult, SpeechOutcome } from '@/engine/types';
 
 export type { SkillProgress } from '@/engine/adaptation';
 
@@ -49,6 +49,17 @@ export type ChildSettings = {
   requireNextTap: boolean;
   /** Libera todas as fases do mapa (útil para o professor). */
   unlockAllPhases: boolean;
+  /**
+   * Microfone SÓ no aparelho (sopro, volume e duração do som; nada é gravado
+   * nem enviado). Desligado até o adulto ligar e o navegador autorizar.
+   */
+  micOn?: boolean;
+  /** "Agora fale!" depois dos acertos nos outros lugares. */
+  speechFollowUp?: boolean;
+  /** Modo fono: o adulto marca como foi cada tentativa de fala. */
+  fonoMode?: boolean;
+  /** Sons em foco escolhidos pela fono (ex.: ["p", "m", "a"]). Vazio = sequência padrão. */
+  speechTargets?: string[];
   updatedAt: string;
   synced: Synced;
 };
@@ -85,6 +96,26 @@ export type Attempt = {
   errorsBeforeCorrect: number;
   responseTimeMs: number;
   review: boolean;
+  createdAt: string;
+  synced: Synced;
+};
+
+/**
+ * Tentativa de fala (exercícios do lugar "Falar" e "Agora fale!").
+ * Guarda só números e o alvo do treino: nenhum som é gravado.
+ */
+export type SpeechTrial = SpeechOutcome & {
+  id: string;
+  sessionId: string;
+  childId: string;
+  activityId: string;
+  /** Tipo do exercício (blow, sound, syllables, say-word, phrase, mouth) ou "fale-agora". */
+  kind: string;
+  skill: string;
+  trail: TrailId;
+  supportLevel: number;
+  /** O microfone estava ligado nas configurações? */
+  micOn: boolean;
   createdAt: string;
   synced: Synced;
 };
@@ -147,6 +178,10 @@ export function defaultSettings(childId: string): ChildSettings {
     reducedMotion: false,
     requireNextTap: false,
     unlockAllPhases: false,
+    micOn: false,
+    speechFollowUp: true,
+    fonoMode: false,
+    speechTargets: [],
     updatedAt: new Date().toISOString(),
     synced: 0,
   };

@@ -8,9 +8,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const MIGRATION = readFileSync(
-  fileURLToPath(new URL('../migrations/0001_schema.sql', import.meta.url)),
-  'utf8',
+const MIGRATIONS = ['0001_schema.sql', '0002_fala.sql'].map((f) =>
+  readFileSync(fileURLToPath(new URL(`../migrations/${f}`, import.meta.url)), 'utf8'),
 );
 
 const SHIM = `
@@ -53,7 +52,7 @@ const child = (id: string, nick: string, pseudo: string) =>
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(SHIM);
-  await db.exec(MIGRATION);
+  for (const m of MIGRATIONS) await db.exec(m);
   await db.exec(`insert into auth.users (id, raw_user_meta_data) values
     ('${MAE}', '{}'), ('${PAI}', '{}'), ('${PROF}', '{"role":"professor"}')`);
   await as(MAE, child(GABI, 'Gabi', 'C-GAB1'));
@@ -126,6 +125,13 @@ describe('RLS do Supabase', () => {
     );
     const mine = await as(MAE, 'select id from public.attempts');
     expect(mine).toHaveLength(1);
+    // Fala: só números e o alvo do treino (nenhum áudio).
+    await as(
+      PROF,
+      `insert into public.speech_trials (id, session_id, child_id, activity_id, kind, skill, trail, support_level, target, phonemes, source, mic_on, sound_ms, created_at)
+       values (gen_random_uuid(), '${SESSAO}', '${GABI}', 'fa-som-a', 'sound', 'sons', 'falar', 1, 'aaa', '{a}', 'microfone', true, 1200, now())`,
+    );
+    expect(await as(MAE, 'select target from public.speech_trials')).toEqual([{ target: 'aaa' }]);
     // mas não para a criança de fora da turma
     await expect(
       as(
@@ -138,7 +144,15 @@ describe('RLS do Supabase', () => {
 
   it('outro responsável não vê tentativas nem a turma', async () => {
     expect(await as(PAI, 'select id from public.attempts')).toEqual([]);
+    expect(await as(PAI, 'select id from public.speech_trials')).toEqual([]);
     expect(await as(PAI, 'select id from public.classrooms')).toEqual([]);
+    await expect(
+      as(
+        PAI,
+        `insert into public.speech_trials (id, session_id, child_id, activity_id, kind, skill, trail, support_level, target, source, created_at)
+         values (gen_random_uuid(), '${SESSAO}', '${GABI}', 'x', 'sound', 'sons', 'falar', 1, 'aaa', 'toque', now())`,
+      ),
+    ).rejects.toThrow(/row-level security/);
   });
 
   it('configurações: só o responsável muda', async () => {
@@ -157,6 +171,7 @@ describe('RLS do Supabase', () => {
     await db.exec('reset role');
     const left = await db.query<{ n: number }>(
       `select (select count(*) from public.attempts)::int + (select count(*) from public.sessions)::int
+        + (select count(*) from public.speech_trials)::int
         + (select count(*) from public.classroom_children)::int + (select count(*) from public.child_settings)::int as n`,
     );
     expect(left.rows[0]?.n).toBe(0);

@@ -11,6 +11,7 @@ import type {
   Consent,
   Reward,
   Session,
+  SpeechTrial,
   SusResponse,
 } from './types';
 
@@ -117,6 +118,51 @@ export const attemptFromRow = (r: Row): Attempt => ({
   errorsBeforeCorrect: Number(r.errors_before_correct),
   responseTimeMs: Number(r.response_time_ms),
   review: Boolean(r.review),
+  createdAt: String(r.created_at),
+  synced: 1,
+});
+
+export const speechToRow = (t: SpeechTrial): Row => ({
+  id: t.id,
+  session_id: t.sessionId,
+  child_id: t.childId,
+  activity_id: t.activityId,
+  kind: t.kind,
+  skill: t.skill,
+  trail: t.trail,
+  support_level: t.supportLevel,
+  target: t.target,
+  phonemes: t.phonemes,
+  source: t.source,
+  mic_on: t.micOn,
+  sound_ms: t.soundMs,
+  longest_ms: t.longestMs,
+  voiced_ms: t.voicedMs,
+  bursts: t.bursts,
+  rating: t.rating,
+  created_at: t.createdAt,
+});
+
+const numOrNull = (v: unknown) => (v === null || v === undefined ? null : Number(v));
+
+export const speechFromRow = (r: Row): SpeechTrial => ({
+  id: String(r.id),
+  sessionId: String(r.session_id),
+  childId: String(r.child_id),
+  activityId: String(r.activity_id),
+  kind: String(r.kind),
+  skill: String(r.skill),
+  trail: r.trail as SpeechTrial['trail'],
+  supportLevel: Number(r.support_level),
+  target: String(r.target),
+  phonemes: Array.isArray(r.phonemes) ? r.phonemes.map(String) : [],
+  source: r.source === 'microfone' ? 'microfone' : 'toque',
+  micOn: Boolean(r.mic_on),
+  soundMs: numOrNull(r.sound_ms),
+  longestMs: numOrNull(r.longest_ms),
+  voicedMs: numOrNull(r.voiced_ms),
+  bursts: numOrNull(r.bursts),
+  rating: (r.rating as SpeechTrial['rating']) ?? null,
   createdAt: String(r.created_at),
   synced: 1,
 });

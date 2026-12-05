@@ -42,6 +42,7 @@ export async function pendingCount(): Promise<number> {
     'settings',
     'sessions',
     'attempts',
+    'speech',
     'skillProgress',
     'rewards',
     'consents',
@@ -167,6 +168,13 @@ export async function syncNow(client?: SupabaseClient | null): Promise<SyncResul
     (a) => a.id,
   );
   await push(
+    'speech_trials',
+    'speech',
+    dirty(await db.getAll('speech')).filter((t) => known.has(t.childId)),
+    m.speechToRow,
+    (t) => t.id,
+  );
+  await push(
     'skill_progress',
     'skillProgress',
     dirty(await db.getAll('skillProgress')).filter((p) => known.has(p.childId)),
@@ -234,6 +242,13 @@ export async function syncNow(client?: SupabaseClient | null): Promise<SyncResul
         const remote = m.attemptFromRow(r);
         if (!(await db.get('attempts', remote.id))) {
           await db.put('attempts', remote);
+          received++;
+        }
+      }
+      for (const r of await selectAll(byChild('speech_trials'))) {
+        const remote = m.speechFromRow(r);
+        if (!(await db.get('speech', remote.id))) {
+          await db.put('speech', remote);
           received++;
         }
       }

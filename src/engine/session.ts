@@ -23,10 +23,14 @@ export type BuildSessionInput = {
   progress: Record<string, SkillProgress | undefined>;
   size: number;
   maxLevel: SupportLevel;
+  /** Nível já decidido por habilidade (exercícios de fala: pela prática). */
+  levels?: Record<string, SupportLevel>;
+  /** Sons em foco escolhidos pela fono: atividades com esses sons vêm primeiro. */
+  focus?: string[];
   rng?: Rng;
 };
 
-function levelOf(
+function progressLevel(
   progress: BuildSessionInput['progress'],
   skill: string,
   maxLevel: SupportLevel,
@@ -121,11 +125,20 @@ export function buildSession({
   progress,
   size,
   maxLevel,
+  levels = {},
+  focus = [],
   rng = Math.random,
 }: BuildSessionInput): PlannedActivity[] {
   const n = Math.max(1, Math.min(10, size));
-  const phaseActs = trailActivities.filter((a) => phase.skills.includes(a.skill));
+  const levelOf = (p: BuildSessionInput['progress'], skill: string, max: SupportLevel) =>
+    levels[skill] ?? progressLevel(p, skill, max);
+  let phaseActs = trailActivities.filter((a) => phase.skills.includes(a.skill));
   if (!phaseActs.length) return [];
+  // Treino da fono: se a fase tem atividades com os sons em foco, ficam só elas.
+  if (focus.length) {
+    const comFoco = phaseActs.filter((a) => a.phonemes?.some((f) => focus.includes(f)));
+    if (comFoco.length) phaseActs = comFoco;
+  }
 
   let pool = phaseActs.filter((a) => suitable(a, levelOf(progress, a.skill, maxLevel)));
   if (!pool.length) pool = phaseActs;

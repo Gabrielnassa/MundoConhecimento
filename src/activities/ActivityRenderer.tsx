@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { ActivityType } from '@/content/schema';
+import { BlowActivity } from './BlowActivity';
 import { BodyTapActivity } from './BodyTapActivity';
 import { ChooseActivity } from './ChooseActivity';
 import { ClipActivity } from './ClipActivity';
@@ -10,11 +11,15 @@ import { DressActivity } from './DressActivity';
 import { FreeTapActivity } from './FreeTapActivity';
 import { HideActivity } from './HideActivity';
 import { MemoryActivity } from './MemoryActivity';
+import { MouthActivity } from './MouthActivity';
+import { PhraseActivity } from './PhraseActivity';
 import { PuzzleActivity } from './PuzzleActivity';
 import { SayWordActivity } from './SayWordActivity';
 import { SceneActivity } from './SceneActivity';
 import { SequenceActivity } from './SequenceActivity';
 import { SortActivity } from './SortActivity';
+import { SoundActivity } from './SoundActivity';
+import { SyllablesActivity } from './SyllablesActivity';
 import { TraceActivity } from './trace/TraceActivity';
 import type { ActivityProps } from './types';
 
@@ -42,6 +47,11 @@ const REGISTRY: Partial<Record<ActivityType, ComponentType<ActivityProps>>> = {
   scene: SceneActivity as ComponentType<ActivityProps>,
   dance: DanceActivity as ComponentType<ActivityProps>,
   dress: DressActivity as ComponentType<ActivityProps>,
+  mouth: MouthActivity as ComponentType<ActivityProps>,
+  blow: BlowActivity as ComponentType<ActivityProps>,
+  sound: SoundActivity as ComponentType<ActivityProps>,
+  syllables: SyllablesActivity as ComponentType<ActivityProps>,
+  phrase: PhraseActivity as ComponentType<ActivityProps>,
 };
 
 export function ActivityRenderer(props: ActivityProps) {

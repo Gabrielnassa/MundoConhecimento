@@ -103,16 +103,16 @@ describe('tipos não avaliados', () => {
 describe('configurações de versões antigas', () => {
   it('trilha nova entra ligada; as desligadas pelo adulto continuam desligadas', () => {
     const s = migrateSettings('c', { trailsEnabled: ['letras', 'numeros'] });
-    expect(s.trailsEnabled).toEqual(['nomes', 'letras', 'numeros', 'brincar']);
+    expect(s.trailsEnabled).toEqual(['falar', 'nomes', 'letras', 'numeros', 'brincar']);
     expect(s.trailsKnown).toContain('nomes');
   });
 
-  it('quem já tinha "Nomes das coisas" ganha "Brincadeiras" ligada', () => {
+  it('quem já tinha "Nomes das coisas" ganha "Brincadeiras" e "Vamos falar" ligadas', () => {
     const s = migrateSettings('c', {
       trailsEnabled: ['letras'],
       trailsKnown: ['nomes', 'primeiros-passos', 'letras', 'numeros', 'dia-a-dia'],
     });
-    expect(s.trailsEnabled).toEqual(['letras', 'brincar']);
+    expect(s.trailsEnabled).toEqual(['falar', 'letras', 'brincar']);
   });
 
   it('depois de conhecer a trilha, desligar vale', () => {

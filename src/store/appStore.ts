@@ -4,6 +4,7 @@
  */
 import { create } from 'zustand';
 import { configureAudio } from '@/audio/context';
+import { mic } from '@/audio/mic';
 import { music } from '@/audio/music';
 import type { Child, ChildSettings } from '@/data/types';
 
@@ -31,6 +32,7 @@ function applyAudio(child: Child | null, s: ChildSettings | null) {
     voiceRate: s?.voiceRate ?? 1,
     musicOn: s?.musicOn ?? false,
   });
+  mic.configure(s?.micOn ?? false);
   music.sync();
 }
 
@@ -50,6 +52,7 @@ export const useApp = create<AppState>((set, get) => ({
   clearChild: () => {
     sessionStorage.removeItem(CHILD_KEY);
     configureAudio({ musicOn: false, childName: '' });
+    mic.configure(false);
     music.stop();
     set({ child: null, settings: null });
   },

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ACTIVITIES, passGate, playSession, smallTargets, solveCurrent } from './helpers';
+import { ACTIVITIES, afterSolve, passGate, playSession, smallTargets, solveCurrent } from './helpers';
 
 const TRACKERS =
   /facebook|fbcdn|google-analytics|googletagmanager|doubleclick|googlesyndication|hotjar|segment|mixpanel|amplitude|tiktok|clarity\.ms/i;
@@ -106,13 +106,7 @@ test.describe('Mundo do Conhecimento', () => {
       expect(await smallTargets(page), 'alvos de toque < 64 px').toEqual([]);
       await expect(page.locator('body')).not.toContainText(/errad|incorret/i);
       tipos.add((await solveCurrent(page)).type);
-      await page.waitForFunction(
-        () =>
-          document.querySelector('[data-testid=fim-sessao]') ||
-          document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
-        null,
-        { timeout: 20_000 },
-      );
+      await afterSolve(page);
     }
     await expect(page.getByTestId('fim-sessao')).toBeVisible();
     // Nível 1: parear igual → apontar → falar (See and Learn).
@@ -143,13 +137,7 @@ test.describe('Mundo do Conhecimento', () => {
         expect(await smallTargets(page), `${url}: alvos de toque < 64 px`).toEqual([]);
         await expect(page.locator('body')).not.toContainText(/errad|incorret/i);
         tipos.add((await solveCurrent(page)).type);
-        await page.waitForFunction(
-          () =>
-            document.querySelector('[data-testid=fim-sessao]') ||
-            document.querySelector('[data-testid=sessao]')?.getAttribute('data-status') === 'jogando',
-          null,
-          { timeout: 20_000 },
-        );
+        await afterSolve(page);
       }
     }
     for (const t of ['puzzle', 'hide', 'clip', 'scene', 'dance', 'memory', 'dress'])
