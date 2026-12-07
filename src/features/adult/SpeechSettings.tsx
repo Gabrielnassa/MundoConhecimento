@@ -55,6 +55,17 @@ export function SpeechSettings({ childId, s, set }: Props) {
         )}
       </div>
       <Switch
+        id="espelho"
+        label="Espelho na boca esperta"
+        description="A câmera da frente mostra a criança ao lado do rosto do app, como um espelho, para ela ver a própria boca."
+        checked={s.mirrorOn ?? false}
+        onChange={(v) => set('mirrorOn', v)}
+      />
+      <Hint>
+        A imagem só aparece na tela: nada é gravado, fotografado, analisado ou enviado, e a câmera desliga
+        quando o exercício termina.
+      </Hint>
+      <Switch
         id="agoraFale"
         label='"Agora fale!" depois dos acertos'
         description="Nos outros lugares, depois de acertar, a criança é convidada a dizer o nome da figura. Sempre dá para pular."
@@ -69,7 +80,7 @@ export function SpeechSettings({ childId, s, set }: Props) {
         onChange={(v) => set('fonoMode', v)}
       />
       <Link to={`/adulto/crianca/${childId}/fala`} className="text-base font-bold text-azul underline">
-        Escolher os sons do treino e ver a evolução da fala
+        Montar o treino da fono e ver a evolução da fala
       </Link>
     </Card>
   );

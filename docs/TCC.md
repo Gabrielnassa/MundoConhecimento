@@ -13,12 +13,12 @@ para escrever a monografia e para responder à banca.
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Lugares (trilhas) no mundo               | 7: Primeiros passos, Letras, Números, Dia a dia, Nomes das coisas, Brincar e pensar, Vamos falar               |
 | Fases                                    | 47                                                                                                             |
-| Atividades                               | 681 (24 tipos diferentes)                                                                                      |
+| Atividades                               | 682 (24 tipos diferentes)                                                                                      |
 | Habilidades acompanhadas                 | 47                                                                                                             |
 | Palavras do banco de vocabulário         | 82, em 7 temas                                                                                                 |
 | Lugares livres (sem pontos)              | Desenhar, Cantar (6 cantigas), Falar com figuras (6 grupos), Meus amigos (24 bichos), Minha rotina (19 passos) |
 | Falas com voz gravada/sintética          | ~915 arquivos (voz natural, gerada offline, sem nuvem)                                                         |
-| Testes unitários e de componente         | 252, em 31 arquivos (Vitest)                                                                                   |
+| Testes unitários e de componente         | 261, em 33 arquivos (Vitest)                                                                                   |
 | Testes de ponta a ponta                  | 7 cenários (Playwright, tablet)                                                                                |
 | Rastreadores, anúncios, scripts externos | **0** (verificado em todo teste de ponta a ponta)                                                              |
 
@@ -78,6 +78,17 @@ vocabulário ("Nomes das coisas"), estimulação cognitiva ("Brincar e pensar") 
 - Efeitos sintetizados (Web Audio), música opcional que abaixa durante a fala,
   `prefers-reduced-motion` e "Modo calmo" (desliga festa, confete, música e movimento).
 
+### 2.6.1 Treino da fono (comparado ao SofiaFala/USP)
+
+A fono monta o treino de cada criança como no SofiaFala: exercícios (boca, sopro,
+sons, sílabas, palavras, frases), **palavras próprias** com a voz do adulto gravada
+no aparelho, **repetições** ("1 de 3") e **dias da semana**; a criança vê "⭐ Treino
+de hoje" e a fono vê os dias feitos na semana. Diferença de projeto: aqui nada da
+criança é gravado (a câmera, se ligada, é só espelho). Evidência: `engine/treino.test.ts`,
+`Espelho.test.tsx` e o e2e `fala.spec.ts` (monta o treino, grava a voz com o
+microfone falso, joga o treino e confere a semana). Comparativo completo em
+`docs/pesquisa-atividades.md`.
+
 ### 2.7 Arquitetura (SPEC §9)
 
 React + TypeScript estrito + Vite + Tailwind, Zustand, TanStack Query, Zod, Howler,
@@ -129,6 +140,7 @@ Registrados em `docs/PLANO.md`, todos por pedido do usuário ou por acessibilida
 - **🏠 Voltar com um toque** (o SPEC pedia segurar): nada se perde ao sair.
 - **Bolinhas por sílaba** no lugar de "Eu falei!": imitação e segmentação silábica têm
   evidência na síndrome de Down.
+- **Câmera só como espelho** (opcional): a imagem não é gravada nem analisada; o SofiaFala filma.
 - **Microfone opcional**: só no aparelho; o som vira números (volume, clareza) e é
   descartado na hora. Nada é gravado ou enviado.
 
@@ -179,7 +191,7 @@ criança (linha de base → intervenção) é mais honesto que médias de grupo.
 
 ```bash
 npm install
-npm run check      # lint + tipos + 252 testes
+npm run check      # lint + tipos + 261 testes
 npm run e2e        # fluxo completo no navegador, sem rastreadores
 npm run dev        # http://localhost:5173
 ```

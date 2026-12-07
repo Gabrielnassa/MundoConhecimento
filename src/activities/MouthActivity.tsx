@@ -5,7 +5,9 @@ import { voice } from '@/audio/voice';
 import { MouthFace } from '@/components/pictures/MouthFace';
 import { MOUTH_MOVES_BY_LEVEL } from '@/engine/support';
 import { cn } from '@/lib/cn';
+import { useApp } from '@/store/appStore';
 import { ActivityFrame } from './ActivityFrame';
+import { Espelho } from './Espelho';
 import { promptPhrase } from './prompt';
 import { SpeakControls } from './SpeakControls';
 import type { ActivityProps } from './types';
@@ -17,11 +19,13 @@ const TROCA_MS = 1100;
 /**
  * Boca esperta (praxias orofaciais, base da fala): o rosto mostra um
  * movimento por vez (beijo, sorriso, língua…) e a criança imita, de
- * preferência diante de um espelho ou do adulto. O app não vê a criança
- * (sem câmera): ela ou o adulto toca em "Eu fiz!". Não é avaliada.
+ * preferência diante de um espelho ou do adulto. Com o "Espelho" ligado, a
+ * câmera da frente aparece ao lado, só na tela (nada é gravado nem analisado):
+ * o app não avalia o movimento; ela ou o adulto toca em "Eu fiz!". Não é avaliada.
  */
 export function MouthActivity({ activity, planned, onSolved, setReplay }: ActivityProps<'mouth'>) {
   const reduce = useReducedMotion();
+  const espelho = useApp((s) => !!s.settings?.mirrorOn);
   const moves = activity.mouth.moves.slice(0, MOUTH_MOVES_BY_LEVEL[planned.supportLevel]);
   const [i, setI] = useState(0);
   const [mostra, setMostra] = useState(true);
@@ -60,20 +64,23 @@ export function MouthActivity({ activity, planned, onSolved, setReplay }: Activi
     turn.complete('toque');
   };
 
-  // Língua para os lados: a língua vai de um lado para o outro (sem parar no meio).
-  const lados = move === 'lingua-lados';
+  // Língua para os lados e bico-sorriso: alternam sem parar no rosto parado.
+  const lados = move === 'lingua-lados' || move === 'bico-sorriso';
   const pose = reduce || mostra || lados || turn.fase === 'feito' ? move : 'neutro';
   return (
     <ActivityFrame text={i === 0 ? activity.prompt.text : BOCA[move].text}>
       <div className="flex w-full flex-col items-center gap-4" data-testid="boca" data-move={move}>
-        <motion.div
-          key={`${i}-${turn.fase}`}
-          className="h-[clamp(9rem,32dvh,16rem)] w-[clamp(9rem,32dvh,16rem)]"
-          initial={reduce ? false : { scale: 0.9 }}
-          animate={reduce ? undefined : { scale: turn.fase === 'feito' ? [1, 1.12, 1] : 1 }}
-        >
-          <MouthFace pose={pose} lado={mostra ? 'esquerda' : 'direita'} />
-        </motion.div>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <motion.div
+            key={`${i}-${turn.fase}`}
+            className="h-[clamp(9rem,32dvh,16rem)] w-[clamp(9rem,32dvh,16rem)]"
+            initial={reduce ? false : { scale: 0.9 }}
+            animate={reduce ? undefined : { scale: turn.fase === 'feito' ? [1, 1.12, 1] : 1 }}
+          >
+            <MouthFace pose={pose} lado={mostra ? 'esquerda' : 'direita'} />
+          </motion.div>
+          {espelho && <Espelho />}
+        </div>
 
         {moves.length > 1 && (
           <ol className="flex gap-3" aria-label={`Movimento ${i + 1} de ${moves.length}`}>

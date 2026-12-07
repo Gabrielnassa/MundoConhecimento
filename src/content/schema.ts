@@ -350,6 +350,8 @@ export const MOUTH_MOVES = [
   'bochecha',
   'estalo',
   'boca-aberta',
+  /** Bico e sorriso alternados (como no SofiaFala). */
+  'bico-sorriso',
 ] as const;
 export type MouthMove = (typeof MOUTH_MOVES)[number];
 

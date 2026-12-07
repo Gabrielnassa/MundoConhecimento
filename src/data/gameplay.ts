@@ -4,6 +4,7 @@
  */
 import type { Phase, SupportLevel, TrailId } from '@/content/schema';
 import { applyAttempt, closeSession, type LevelChange } from '@/engine/adaptation';
+import { FASE_TREINO } from '@/engine/treino';
 import { isScored, type Outcome, type PlannedActivity, type SpeechOutcome } from '@/engine/types';
 import { uid } from '@/lib/random';
 import { repo } from './repo';
@@ -112,7 +113,8 @@ export async function finishSession(
     await repo.saveProgress(closeSession(prev, session.id, results));
   }
 
-  const newSticker = !alreadyDone.has(phase.id);
+  // O treino da fono não tem figurinha própria.
+  const newSticker = phase.id !== FASE_TREINO && !alreadyDone.has(phase.id);
   if (newSticker)
     await repo.addReward({ childId: session.childId, kind: 'figurinha', ref: phase.sticker.id });
   return { session: done, newSticker };

@@ -57,6 +57,9 @@ export function MouthFace({ pose, lado = 'esquerda' }: { pose: MouthPose; lado?:
 function Boca({ pose, lado }: { pose: MouthPose; lado: 'esquerda' | 'direita' }) {
   const s = { stroke: INK, strokeWidth: 4, strokeLinejoin: 'round' as const };
   switch (pose) {
+    // Bico e sorriso: alterna no ritmo do rosto (lado esquerda = bico).
+    case 'bico-sorriso':
+      return <Boca pose={lado === 'esquerda' ? 'beijo' : 'sorriso'} lado={lado} />;
     case 'beijo':
       return (
         <g data-pose="beijo">

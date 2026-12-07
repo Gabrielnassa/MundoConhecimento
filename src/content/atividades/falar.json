@@ -29,6 +29,20 @@
   },
   {
     "trail": "falar",
+    "id": "fa-boca-bico-sorriso",
+    "type": "mouth",
+    "skill": "boca",
+    "prompt": {
+      "text": "Faça bico e sorriso!",
+      "image": "emoji:😗"
+    },
+    "mouth": {
+      "moves": ["bico-sorriso", "beijo"]
+    },
+    "celebrate": "Que boca esperta!"
+  },
+  {
+    "trail": "falar",
     "id": "fa-boca-lingua",
     "type": "mouth",
     "skill": "boca",

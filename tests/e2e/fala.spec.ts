@@ -72,5 +72,38 @@ test('Vamos falar: microfone no aparelho, "Agora fale!" e evolução para a fono
   await page.locator('[data-som-alvo=s]').check();
   await expect(page.getByTestId('sons-treino')).toContainText('1 som(ns) em foco');
 
+  // Treino da fono (como no SofiaFala): exercício + palavra própria com a voz do adulto,
+  // 2 vezes cada, todo dia.
+  const treino = page.getByTestId('treino-fono');
+  const diasMarcados = treino.locator('[data-dia][aria-pressed=true]');
+  for (let k = 0; k < 7 && (await diasMarcados.count()); k++) await diasMarcados.first().click();
+  await expect(diasMarcados).toHaveCount(0);
+  await treino.locator('[data-grupo=boca-esperta]').click();
+  await treino.locator('[data-exercicio=fa-boca-beijo]').check();
+  await treino.locator('[data-repeticoes="2"]').click();
+  await page.fill('#nova-palavra', 'boneca');
+  await treino.getByTestId('adicionar-palavra').click();
+  await treino.locator('[data-palavra=boneca]').getByTestId('gravar-voz').click();
+  await expect(treino.locator('[data-palavra=boneca]')).toContainText('Gravar de novo', { timeout: 15_000 });
+  await expect(treino.getByTestId('treino-resumo')).toContainText('4 passos');
+
+  // Criança: "Treino de hoje" no lugar "Vamos falar", com "1 de 2".
+  await page.goto('/mundo');
+  await page.getByTestId('trilha-falar').click();
+  await page.getByTestId('treino-hoje').click();
+  await expect(page.locator('[data-activity=fa-boca-beijo]')).toBeVisible();
+  await expect(page.getByTestId('repeticao')).toHaveText(/1 de 2/);
+  expect(await smallTargets(page), 'alvos < 64 px no treino').toEqual([]);
+  await playSession(page);
+  await expect(page.getByTestId('fim-sessao')).toBeVisible();
+  await page.goto('/trilha/falar');
+  await expect(page.getByTestId('treino-hoje')).toHaveAttribute('data-feito', 'true');
+
+  // A fono vê o dia de hoje feito na semana do treino.
+  await page.goto('/adulto');
+  await page.getByRole('link', { name: /Ver evolução/ }).click();
+  await page.getByRole('button', { name: /Fala/ }).click();
+  await expect(page.getByTestId('treino-fono').locator('[data-feito=true]')).toHaveCount(1);
+
   expect(externas, 'requisições externas').toEqual([]);
 });

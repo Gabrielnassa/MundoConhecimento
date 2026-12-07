@@ -11,6 +11,7 @@ import type { Child, ChildSettings, SpeechTrial } from '@/data/types';
 import { speechBySkill, speechBySound, speechSummary } from '@/engine/speechReport';
 import { cn } from '@/lib/cn';
 import { useApp } from '@/store/appStore';
+import { TreinoEditor } from './TreinoEditor';
 import { requestSync } from '@/store/syncStore';
 
 const NIVEL_FALA: Record<number, string> = {
@@ -114,6 +115,7 @@ function SpeechView({
         </Link>
       </div>
 
+      <TreinoEditor settings={settings} />
       <SonsDoTreino settings={settings} />
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo da fala">
@@ -273,7 +275,7 @@ function SonsDoTreino({ settings }: { settings: ChildSettings }) {
   const grupos = Object.entries(GRUPOS_SOM) as [keyof typeof GRUPOS_SOM, string][];
   return (
     <Card className="flex flex-col gap-3" data-testid="sons-treino">
-      <CardTitle>Sons do treino</CardTitle>
+      <CardTitle>Sons em foco</CardTitle>
       <CardDescription>
         Marque os sons que a fono quer treinar agora. No lugar "Vamos falar", cada fase mostra primeiro os
         exercícios desses sons. Sem nenhum marcado, o treino segue a ordem padrão: boca, sopro, sons, sílabas,

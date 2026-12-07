@@ -12,21 +12,22 @@ supervisão pelos responsáveis).
 
 ## O que é coletado
 
-| Dado                                                        | Por quê                            | Onde                                 |
-| ----------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
-| Apelido da criança (até 20 letras)                          | A voz chama a criança pelo apelido | Aparelho (e nuvem, se houver login)  |
-| Avatar (desenho de bicho)                                   | A criança se reconhece sem ler     | Idem                                 |
-| Faixa de idade (4–5, 6–7, 8–10, outra)                      | Painel e pesquisa                  | Idem                                 |
-| Como a voz fala ("esperta"/"esperto"/neutro)                | Concordância das frases            | Idem                                 |
-| Brincadeiras: atividade, resultado, tempo, nível de apoio   | Adaptação e evolução               | Idem                                 |
-| Fala: alvo treinado, duração do som (ms), nota do adulto    | Evolução da fala (fono)            | Idem                                 |
-| Desenhos feitos no lugar "Desenhar" (imagem, até 30)        | A criança rever o que fez          | **Só no aparelho** (não vai à nuvem) |
-| Rotina do dia (passos escolhidos e o que já foi feito hoje) | Agenda visual "Minha rotina"       | **Só no aparelho** (não vai à nuvem) |
-| Código pseudônimo (ex.: C-7F3K)                             | Substitui o apelido na pesquisa    | Idem                                 |
-| E-mail e senha do **adulto** (só com Supabase)              | Login                              | Supabase Auth                        |
-| Aceite do termo (versão, data, sim/não para pesquisa)       | Prova do consentimento             | Aparelho (e nuvem)                   |
+| Dado                                                            | Por quê                            | Onde                                 |
+| --------------------------------------------------------------- | ---------------------------------- | ------------------------------------ |
+| Apelido da criança (até 20 letras)                              | A voz chama a criança pelo apelido | Aparelho (e nuvem, se houver login)  |
+| Avatar (desenho de bicho)                                       | A criança se reconhece sem ler     | Idem                                 |
+| Faixa de idade (4–5, 6–7, 8–10, outra)                          | Painel e pesquisa                  | Idem                                 |
+| Como a voz fala ("esperta"/"esperto"/neutro)                    | Concordância das frases            | Idem                                 |
+| Brincadeiras: atividade, resultado, tempo, nível de apoio       | Adaptação e evolução               | Idem                                 |
+| Fala: alvo treinado, duração do som (ms), nota do adulto        | Evolução da fala (fono)            | Idem                                 |
+| Desenhos feitos no lugar "Desenhar" (imagem, até 30)            | A criança rever o que fez          | **Só no aparelho** (não vai à nuvem) |
+| Rotina do dia (passos escolhidos e o que já foi feito hoje)     | Agenda visual "Minha rotina"       | **Só no aparelho** (não vai à nuvem) |
+| Voz do **adulto** dizendo palavras do treino da fono (opcional) | A criança ouvir uma voz conhecida  | **Só no aparelho** (não vai à nuvem) |
+| Código pseudônimo (ex.: C-7F3K)                                 | Substitui o apelido na pesquisa    | Idem                                 |
+| E-mail e senha do **adulto** (só com Supabase)                  | Login                              | Supabase Auth                        |
+| Aceite do termo (versão, data, sim/não para pesquisa)           | Prova do consentimento             | Aparelho (e nuvem)                   |
 
-**Não coletamos:** nome completo, foto, gravação de voz, vídeo, endereço, escola, CPF,
+**Não coletamos:** nome completo, foto, gravação da voz da criança, vídeo, endereço, escola, CPF,
 localização, contatos, identificadores de publicidade, dados do aparelho para
 rastreamento.
 
@@ -60,7 +61,13 @@ rastreamento.
 Não há links para fora, compras, chat, anúncios nem contato com outras
 pessoas. A criança não digita nada.
 
-O app **não usa a câmera**. O **microfone é opcional** e vem desligado: só
+A **câmera só é usada no "Espelho"** (opcional, desligado, o adulto liga em
+Configurações → Fala): nos exercícios de boca a imagem da câmera da frente
+aparece na tela, espelhada, para a criança ver a própria boca. Ela **não é
+gravada, fotografada, analisada nem enviada**, e a câmera desliga quando o
+exercício termina (`src/activities/Espelho.tsx`).
+
+O **microfone é opcional** e vem desligado: só
 o adulto liga, nas configurações da criança (o navegador pede a permissão
 nesse toque). Quando ligado, nos exercícios de fala:
 
@@ -76,6 +83,12 @@ nesse toque). Quando ligado, nos exercícios de fala:
 
 Sem microfone, tudo funciona: a criança ou o adulto toca em "Eu fiz!" /
 "Eu falei!". O app não entende palavras; quem diz como foi é o adulto.
+
+No **treino da fono**, o **adulto** pode gravar a própria voz dizendo uma
+palavra do treino ("boneca"), na área dos pais. A gravação fica só neste
+aparelho (IndexedDB), nunca vai para a nuvem, pode ser apagada a qualquer
+momento e some junto com a criança (`src/data/vozAdulto.ts`). A voz da
+criança nunca é gravada.
 
 A voz do app são arquivos de áudio que vêm junto com o app (`docs/voz.md`):
 nenhum texto é enviado a serviço de voz na internet.

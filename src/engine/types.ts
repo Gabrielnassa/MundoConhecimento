@@ -53,6 +53,8 @@ export type PlannedActivity = {
   delayedHint: boolean;
   /** Veio da revisão espaçada (habilidade com acertos com ajuda). */
   review: boolean;
+  /** Treino da fono: repetição do mesmo exercício ("1 de 3"). */
+  repeticao?: { vez: number; vezes: number };
 };
 
 export type { SupportLevel };

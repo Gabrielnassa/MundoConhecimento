@@ -331,6 +331,10 @@ export const repo = {
     await (await getDB()).put('meta', { key, value });
   },
 
+  async deleteMeta(key: string): Promise<void> {
+    await (await getDB()).delete('meta', key);
+  },
+
   /** Exclusões que ainda precisam ser repetidas no Supabase. */
   async queueDeletion(kind: 'child' | 'classroom', id: string): Promise<void> {
     const list = (await repo.getMeta<{ kind: string; id: string }[]>('pendingDeletes')) ?? [];

@@ -34,6 +34,8 @@ let indicePacotes: IndicePacotes | null = null;
 const pacotes = new Map<number, Promise<ArrayBuffer | null>>();
 const urlsDePacote = new Map<string, Promise<string | null>>();
 const EM_PACOTES = import.meta.env.MODE === 'demo';
+/** Gravações feitas no aparelho (voz do adulto no treino da fono): arquivo → endereço e formato. */
+const locais = new Map<string, { url: string; formato: string }>();
 
 /** Lê a lista de áudios gravados disponíveis (gerada por `npm run audio:manifest`). */
 export function loadAudioManifest(): Promise<void> {
@@ -78,6 +80,8 @@ function lerPacote(i: number): Promise<ArrayBuffer | null> {
 
 /** Endereço tocável do arquivo: o próprio caminho ou um pedaço do pacote (demonstração). */
 function enderecoDe(file: string): Promise<string | null> {
+  const local = locais.get(file);
+  if (local) return Promise.resolve(local.url);
   const pos = indicePacotes?.arquivos[file];
   if (!pos) return Promise.resolve(asset(`audio/${file}`));
   let u = urlsDePacote.get(file);
@@ -95,7 +99,33 @@ function enderecoDe(file: string): Promise<string | null> {
 }
 
 export function hasRecording(file?: string): boolean {
-  return !!file && manifest.has(file);
+  return !!file && (manifest.has(file) || locais.has(file));
+}
+
+/** Formato para o Howler a partir do tipo do arquivo gravado ("audio/webm;codecs=opus" → "webm"). */
+export function formatoDoTipo(tipo: string): string {
+  const sub = tipo.split(';')[0]?.split('/')[1]?.toLowerCase() ?? '';
+  if (sub === 'mpeg') return 'mp3';
+  if (sub === 'x-m4a' || sub === 'aac') return 'm4a';
+  return sub || 'webm';
+}
+
+/**
+ * Usa uma gravação feita no aparelho (ex.: a voz da mamãe dizendo "boneca")
+ * no lugar do arquivo `file`. Sem blob, esquece a gravação.
+ */
+export function usarGravacaoLocal(file: string, blob: Blob | null): void {
+  const antiga = locais.get(file);
+  if (antiga) {
+    URL.revokeObjectURL(antiga.url);
+    for (const [k, h] of howls)
+      if (k.startsWith(`${file}|`)) {
+        h.unload();
+        howls.delete(k);
+      }
+    locais.delete(file);
+  }
+  if (blob) locais.set(file, { url: URL.createObjectURL(blob), formato: formatoDoTipo(blob.type) });
 }
 
 // ---------- Síntese de fala (TTS) ----------
@@ -168,7 +198,7 @@ function getHowl(file: string, src: string): Howl {
   const key = `${file}|${html5 ? 'h' : 'w'}`;
   let h = howls.get(key);
   if (!h) {
-    h = new Howl({ src: [src], format: ['mp3'], preload: true, html5 });
+    h = new Howl({ src: [src], format: [locais.get(file)?.formato ?? 'mp3'], preload: true, html5 });
     howls.set(key, h);
   }
   return h;

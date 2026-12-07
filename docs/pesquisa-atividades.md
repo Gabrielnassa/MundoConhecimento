@@ -150,13 +150,33 @@ de Ribeirão Preto para crianças com síndrome de Down
 monta o treino de cada criança e acompanha os números, e o app capta a voz e a
 imagem da criança para comparar com um modelo de fala.
 
-| No SofiaFala                               | Aqui                                                                                                                                                          |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A fono monta o treino de cada criança      | "Sons do treino" na área do adulto: a fono marca os sons (P, S, R…) e as fases do lugar "Vamos falar" mostram primeiro esses exercícios                       |
-| Capta voz e imagem e compara com um modelo | **Microfone opcional, só no aparelho**: mede se houve som ou sopro, quanto durou e quantos pedacinhos teve. Sem câmera, sem gravação, sem reconhecer palavras |
-| A fono acompanha a evolução                | Página "Fala" (por etapa, por som e últimas tentativas), "modo fono" com as notas Conseguiu / Com ajuda / Ainda não, e `fala.csv` na pesquisa                 |
+Em dezembro de 2026 olhamos o site atual do projeto
+([sites.usp.br/sofiafala](https://sites.usp.br/sofiafala/)) e os dois vídeos de
+demonstração (app da fono e app do paciente). O que eles mostram:
 
-Por que sem câmera e sem reconhecimento: as regras do projeto (só apelido,
+- **App da fono:** lista de pacientes; para cada um, "Novo treino" com o tipo
+  (**não articulatório**: beijo, estalo, bico-sorriso, sopro; **articulatório**:
+  palavras), número de sessões, **quantidade de movimentos** (repetições) e
+  **dias da semana**. No treino de palavras a fono digita a palavra e, se ela
+  não existe no banco, escolhe uma imagem e **grava um áudio**. Um treino pode
+  ser **reaproveitado** em outro paciente.
+- **App do paciente:** treinos por dia da semana; em cada exercício, um
+  **vídeo de lábios reais** mostra o movimento e a criança grava (microfone ou,
+  no bico-sorriso, câmera), com contador "1 de 3". Nas palavras: foto, áudio e
+  texto, e a criança grava a fala. O sistema analisa som e imagem e devolve um
+  retorno lúdico à criança e números à fono.
+
+| No SofiaFala                                        | Aqui                                                                                                                                                                              |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A fono monta o treino: exercícios, repetições, dias | **Treino da fono** (página "Fala" do adulto): exercícios do "Vamos falar", palavras próprias, vezes seguidas (1–5, "1 de 3") e dias da semana. A criança vê **⭐ Treino de hoje** |
+| Palavra nova com imagem e áudio gravado pela fono   | Palavra própria com figura (emoji; vem do banco se a palavra existir) e **a voz do adulto gravada no aparelho** (mamãe, papai ou fono): voz conhecida, nada vai para a nuvem      |
+| Reaproveitar o treino em outro paciente             | "Usar o treino de outra criança" (copia sem as gravações)                                                                                                                         |
+| Beijo, estalo, bico-sorriso, sopro                  | Boca esperta (beijo, sorriso, **bico-sorriso**, língua, bochechas, estalo, boca aberta) e Soprar                                                                                  |
+| Vídeo de lábios reais + câmera filmando a criança   | Rosto desenhado mostrando o movimento + **Espelho opcional**: a câmera da frente aparece na tela (como o espelho da terapia), sem gravar, fotografar nem analisar                 |
+| Capta voz e compara com um modelo                   | **Microfone opcional, só no aparelho**: mede se houve som ou sopro, quanto durou e quantos pedacinhos teve. Sem gravação da criança e sem reconhecer palavras                     |
+| A fono acompanha a evolução                         | Página "Fala" (por etapa, por som, últimas tentativas, **dias do treino feitos na semana**), "modo fono" com Conseguiu / Com ajuda / Ainda não, e `fala.csv` na pesquisa          |
+
+Por que sem filmar e sem reconhecimento: as regras do projeto (só apelido,
 avatar e faixa de idade; zero terceiros) e o acolhimento. Reconhecer a fala de
 criança pequena com SD sem internet exige um modelo grande que erra muito; com
 internet, a voz da criança iria para outra empresa. Por isso o app nunca diz

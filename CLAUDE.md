@@ -74,7 +74,12 @@ npm run voz:gerar       # gera a voz sintética offline das falas sem arquivo (d
   `engine/parentReport.ts` (semana, palavras faladas) + dicas para casa em `content/dicasCasa.ts`.
 - Fala de palavras e frases: bolinhas por sílaba (`activities/SyllableBubbles.tsx`, sílabas de
   `content/silabas.ts`); a criança fala e toca cada bolinha (ou o microfone acende). Sem botão "Eu falei!".
-  Página da fono: `/adulto/crianca/:id/fala` (sons do treino = `settings.speechTargets`, só filtra o lugar "Falar").
+  Página da fono: `/adulto/crianca/:id/fala` (sons em foco = `settings.speechTargets`, só filtra o lugar "Falar").
+  Treino da fono (estilo SofiaFala): `settings.speechPlan` (`engine/treino.ts`: exercícios, palavras próprias,
+  repetições "1 de 3", dias), editor `features/adult/TreinoEditor.tsx`, a criança joga em `/jogar/falar/treino`
+  (cartão "⭐ Treino de hoje" no mapa, sem figurinha). Voz do adulto para palavras próprias: `audio/gravador.ts` +
+  `data/vozAdulto.ts` (só no aparelho, `meta` `vozAdulto:<id>:<childId>`, tocada por `usarGravacaoLocal`).
+  Espelho opcional na boca esperta (`activities/Espelho.tsx`, `settings.mirrorOn`): câmera só na tela, nunca gravada.
 
 - Lugares livres (sem pontos, ficam no mundo, rotas lazy): `/desenhar` (`DesenharPage`, contornos e cores em
   `content/desenhos.ts`, balde em `features/child/desenho/floodFill.ts`; desenhos só no aparelho, store `drawings`

@@ -114,6 +114,7 @@ export const BOCA = {
   bochecha: p('Bochecha cheia de ar!', 'fala/boca_bochecha.mp3'),
   estalo: p('Cloc, cloc!', 'fala/boca_estalo.mp3'),
   'boca-aberta': p('Boca bem aberta!', 'fala/boca_aberta.mp3'),
+  'bico-sorriso': p('Bico, sorriso!', 'fala/boca_bico_sorriso.mp3'),
 } as const satisfies Record<string, Phrase>;
 
 /** Movimentos da música e dança (a criança imita o que a Bia faz). */
@@ -144,6 +145,7 @@ export const CONQUISTAS = {
 /** Frases da coleção e do calendário. */
 /** Baú de surpresas, fazendinha, desenho, músicas e prancha (lugares extras). */
 export const EXTRAS = {
+  treinoHoje: p('Treino de hoje!', 'extras/treino_hoje.mp3'),
   temBau: p('Tem um baú para você!', 'extras/tem_bau.mp3'),
   toqueBau: p('Toque no baú!', 'extras/toque_bau.mp3'),
   amigoNovo: p('Um amigo novo!', 'extras/amigo_novo.mp3'),

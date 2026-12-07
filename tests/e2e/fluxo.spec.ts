@@ -40,6 +40,8 @@ test.describe('Mundo do Conhecimento', () => {
 
     // Área da criança: mundo → Números → Contar até 5
     await expect(page).toHaveURL(/\/mundo$/);
+    await expect(page.getByTestId('trilha-numeros')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Adicionar criança/ })).toHaveCount(0);
     expect(await smallTargets(page), 'alvos de toque < 64 px no mundo').toEqual([]);
     await page.getByTestId('trilha-numeros').click();
     await page.locator('[data-testid=fase-contar-5]').click({ force: true });

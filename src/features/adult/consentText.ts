@@ -1,5 +1,5 @@
 /** Versão do termo. Mudou o texto? Mude a versão: o adulto aceita de novo. */
-export const CONSENT_VERSION = '2026-12-v2';
+export const CONSENT_VERSION = '2026-12-v3';
 
 /** Termo em linguagem simples (LGPD art. 14 + ECA Digital). */
 export const CONSENT_SECTIONS: { title: string; body: string }[] = [
@@ -12,8 +12,12 @@ export const CONSENT_SECTIONS: { title: string; body: string }[] = [
     body: 'Só o apelido, o desenho (avatar) e a faixa de idade da criança. Também guardamos como ela brinca: quais atividades fez, quanto tempo levou e se precisou de ajuda. Nos exercícios de fala, guardamos só a palavra treinada, quanto tempo o som durou e, se você marcar, como foi. Não pedimos nome completo, foto, endereço, localização nem contatos.',
   },
   {
-    title: 'Microfone (opcional)',
-    body: 'Nos exercícios de fala, você pode ligar o microfone. Ele só mede, aqui no aparelho, se houve som ou sopro e quanto tempo durou. A voz da criança NÃO é gravada, não é guardada e não é enviada para lugar nenhum. O app não usa a câmera. Sem microfone, tudo funciona com o botão "Eu fiz!".',
+    title: 'Microfone e câmera (opcionais)',
+    body: 'Nos exercícios de fala, você pode ligar o microfone. Ele só mede, aqui no aparelho, se houve som ou sopro e quanto tempo durou. A voz da criança NÃO é gravada, não é guardada e não é enviada para lugar nenhum. Você também pode ligar o "Espelho": a câmera mostra a criança na tela, como um espelho, sem gravar, fotografar nem enviar nada. Sem microfone e sem câmera, tudo funciona com o botão "Eu fiz!".',
+  },
+  {
+    title: 'Sua voz no treino (opcional)',
+    body: 'No treino da fono, você pode gravar a SUA voz dizendo uma palavra, para a criança ouvir uma voz conhecida. A gravação fica só neste aparelho, não vai para a nuvem e você pode apagar quando quiser.',
   },
   {
     title: 'Onde fica',

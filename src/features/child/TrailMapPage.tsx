@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
-import { FRASES } from '@/audio/phrases';
+import { EXTRAS, FRASES } from '@/audio/phrases';
 import { sfx } from '@/audio/sfx';
 import { phaseSpeech } from '@/audio/recordings';
 import { voice } from '@/audio/voice';
@@ -12,6 +12,7 @@ import { Picture } from '@/components/pictures/Picture';
 import { getTrail } from '@/content';
 import { TRAIL_BG, TRAIL_INK } from '@/content/trailColors';
 import { repo } from '@/data/repo';
+import { FASE_TREINO, diasComTreino, ehDiaDeTreino, hojeLocal, temTreino } from '@/engine/treino';
 import { cn } from '@/lib/cn';
 import { useApp } from '@/store/appStore';
 import { RestScreen } from './RestScreen';
@@ -36,6 +37,13 @@ export function TrailMapPage() {
     enabled: !!child,
     staleTime: 0,
   });
+  const plano = trailId === 'falar' ? settings?.speechPlan : undefined;
+  const { data: diasTreino } = useQuery({
+    queryKey: ['diasTreino', child?.id],
+    queryFn: async () => diasComTreino(await repo.listSessions(child!.id)),
+    enabled: !!child && temTreino(plano),
+    staleTime: 0,
+  });
 
   if (!trail) return <Navigate to="/mundo" replace />;
   if (!child || !settings || !done) return null;
@@ -55,6 +63,17 @@ export function TrailMapPage() {
         <h1 className="text-center text-[1.2em] font-semibold">{trail.name}</h1>
       </TopBar>
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-28">
+        {temTreino(plano) && (
+          <TreinoDeHoje
+            feito={!!diasTreino?.has(hojeLocal())}
+            diaDeTreino={ehDiaDeTreino(plano)}
+            onClick={() => {
+              sfx.play('pop');
+              void voice.speak(EXTRAS.treinoHoje);
+              navigate(`/jogar/falar/${FASE_TREINO}`);
+            }}
+          />
+        )}
         <ol className="relative mx-auto flex max-w-xl flex-col gap-2" aria-label="Paradas da trilha">
           {/* Caminho tracejado atrás das paradas */}
           <svg
@@ -142,6 +161,45 @@ export function TrailMapPage() {
           })}
         </ol>
       </main>
+    </div>
+  );
+}
+
+/** Treino montado pela fono: fica no topo do lugar "Vamos falar". */
+function TreinoDeHoje({
+  feito,
+  diaDeTreino,
+  onClick,
+}: {
+  feito: boolean;
+  diaDeTreino: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <div className="mx-auto mb-4 flex max-w-xl justify-center">
+      <button
+        type="button"
+        onClick={onClick}
+        data-testid="treino-hoje"
+        data-feito={feito || undefined}
+        className={cn(
+          'borda-crianca relative flex min-h-24 items-center gap-3 rounded-[2rem] bg-estrela-claro px-6 py-3 shadow-[0_6px_0_0_var(--color-borda)] active:translate-y-1 active:shadow-[0_2px_0_0_var(--color-borda)]',
+          diaDeTreino && !feito && 'ring-8 ring-brilho',
+        )}
+      >
+        <span
+          className={cn('text-[2.6rem] leading-none', diaDeTreino && !feito && 'animate-pulsar')}
+          aria-hidden="true"
+        >
+          ⭐
+        </span>
+        <span className="text-[1.1em] font-semibold">{diaDeTreino ? 'Treino de hoje' : 'Meu treino'}</span>
+        {feito && (
+          <span className="absolute -top-3 -right-3 text-[1.6rem]" aria-label="feito hoje">
+            ✅
+          </span>
+        )}
+      </button>
     </div>
   );
 }

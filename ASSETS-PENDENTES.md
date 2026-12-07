@@ -11,8 +11,8 @@ com licença clara e registrada.
 
 | Item | Situação |
 |---|---|
-| Áudios | **1485 de 1485** com arquivo: 0 gravados por pessoa, 1485 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
-| Ilustrações | 178 emojis provisórios para trocar por desenhos próprios (SVG) |
+| Áudios | **1489 de 1489** com arquivo: 0 gravados por pessoa, 1489 com voz sintética provisória (`docs/voz.md`). O resto usa a voz do aparelho. |
+| Ilustrações | 179 emojis provisórios para trocar por desenhos próprios (SVG) |
 | Mascotes (Leo, Tuca, Lila, Pingo, Nina, Bia) e avatares | SVG próprios feitos no código — podem ser refinados por um ilustrador |
 | Efeitos sonoros | Sintetizados no aparelho (Web Audio, `src/audio/sfx.ts`) — nenhum arquivo necessário |
 | Música de fundo | Sintetizada (`src/audio/music.ts`), desligada por padrão |
@@ -120,7 +120,7 @@ com licença clara e registrada.
 | 🤖 | Com ajuda | `fala/com_ajuda.mp3` |  |
 | 🤖 | Ainda não | `fala/ainda_nao.mp3` |  |
 
-## Fala (boca esperta) (8/8)
+## Fala (boca esperta) (9/9)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
@@ -132,6 +132,7 @@ com licença clara e registrada.
 | 🤖 | Bochecha cheia de ar! | `fala/boca_bochecha.mp3` |  |
 | 🤖 | Cloc, cloc! | `fala/boca_estalo.mp3` |  |
 | 🤖 | Boca bem aberta! | `fala/boca_aberta.mp3` |  |
+| 🤖 | Bico, sorriso! | `fala/boca_bico_sorriso.mp3` |  |
 
 ## Música e dança (movimentos) (7/7)
 
@@ -160,10 +161,11 @@ com licença clara e registrada.
 | 🤖 | 100 estrelas! | `conquistas/cem_estrelas.mp3` |  |
 | 🤖 | Conquista nova! | `conquistas/nova_conquista.mp3` |  |
 
-## Lugares extras (baú, desenho, músicas, prancha) (47/47)
+## Lugares extras (baú, desenho, músicas, prancha) (48/48)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
+| 🤖 | Treino de hoje! | `extras/treino_hoje.mp3` |  |
 | 🤖 | Tem um baú para você! | `extras/tem_bau.mp3` |  |
 | 🤖 | Toque no baú! | `extras/toque_bau.mp3` |  |
 | 🤖 | Um amigo novo! | `extras/amigo_novo.mp3` |  |
@@ -494,12 +496,13 @@ com licença clara e registrada.
 | 🤖 | Tambor | `figurinhas/fig-tambor.mp3` |  |
 | 🤖 | Cartas | `figurinhas/fig-cartas.mp3` |  |
 
-## Enunciados — falar (64/64)
+## Enunciados — falar (65/65)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
 | 🤖 | Mande um beijo! | `atividades/fa-boca-beijo.mp3` | fa-boca-beijo |
 | 🤖 | Faça um sorriso bem grande! | `atividades/fa-boca-sorriso.mp3` | fa-boca-sorriso |
+| 🤖 | Faça bico e sorriso! | `atividades/fa-boca-bico-sorriso.mp3` | fa-boca-bico-sorriso |
 | 🤖 | Mostre a língua! | `atividades/fa-boca-lingua.mp3` | fa-boca-lingua |
 | 🤖 | Língua para um lado e para o outro! | `atividades/fa-boca-lados.mp3` | fa-boca-lados |
 | 🤖 | Encha as bochechas de ar! | `atividades/fa-boca-bochecha.mp3` | fa-boca-bochecha |
@@ -563,12 +566,13 @@ com licença clara e registrada.
 | 🤖 | Fale comigo: Quero pão! | `atividades/fa-frase-quero-pao.mp3` | fa-frase-quero-pao |
 | 🤖 | Fale comigo: Cadê a bola? | `atividades/fa-frase-cade-bola.mp3` | fa-frase-cade-bola |
 
-## Comemorações — falar (39/39)
+## Comemorações — falar (40/40)
 
 | | Texto | Arquivo | Obs. |
 |---|---|---|---|
 | 🤖 | Que boca esperta! | `atividades/fa-boca-beijo_comemora.mp3` | fa-boca-beijo |
 | 🤖 | Que boca esperta! | `atividades/fa-boca-sorriso_comemora.mp3` | fa-boca-sorriso |
+| 🤖 | Que boca esperta! | `atividades/fa-boca-bico-sorriso_comemora.mp3` | fa-boca-bico-sorriso |
 | 🤖 | Que boca esperta! | `atividades/fa-boca-lingua_comemora.mp3` | fa-boca-lingua |
 | 🤖 | Que boca esperta! | `atividades/fa-boca-lados_comemora.mp3` | fa-boca-lados |
 | 🤖 | Que boca esperta! | `atividades/fa-boca-bochecha_comemora.mp3` | fa-boca-bochecha |
@@ -1776,6 +1780,7 @@ Salvar em `public/img/` e trocar no JSON `emoji:🍎` por `img:/img/maca.svg`.
 | 🧹 | dia-a-dia, dia-a-dia (figurinha) |
 | 🙈 | brincar, brincar (figurinha) |
 | 😁 | falar |
+| 😗 | falar |
 | 😛 | falar |
 | 👅 | falar |
 | 🐡 | falar |

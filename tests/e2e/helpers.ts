@@ -31,7 +31,8 @@ export async function solveCurrent(page: Page) {
   const el = page.locator('[data-activity]');
   await el.waitFor();
   const id = (await el.getAttribute('data-activity'))!;
-  const act = ACTIVITIES[id]!;
+  // Palavras próprias do treino da fono não estão nos JSON: o tipo vem da tela.
+  const act = ACTIVITIES[id] ?? ({ id, type: (await el.getAttribute('data-type'))! } as RawActivity);
   if (act.type === 'count-tap') {
     const objs = page.locator('[data-objeto]:not([disabled])');
     const n = await objs.count();

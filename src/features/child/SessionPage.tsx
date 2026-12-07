@@ -20,7 +20,9 @@ import { repo } from '@/data/repo';
 import { isStreakCelebration, nextSuccessPhrase } from '@/engine/feedback';
 import { buildSession } from '@/engine/session';
 import { speechLevels } from '@/engine/speech';
-import { maxLevelFor } from '@/engine/support';
+import { maxLevelFor, prepareOptions } from '@/engine/support';
+import { FASE_TREINO, faseDoTreino, montarTreino, temTreino } from '@/engine/treino';
+import { carregarVozesDoTreino } from '@/data/vozAdulto';
 import type { ErrorStage, Outcome, SpeechOutcome } from '@/engine/types';
 import { soltarConfete } from '@/lib/confetti';
 import { sleep } from '@/lib/random';
@@ -42,7 +44,8 @@ export function SessionPage() {
   const child = useApp((s) => s.child);
   const settings = useApp((s) => s.settings);
   const trail = getTrail(trailId);
-  const phase = getPhase(trailId, phaseId);
+  const ehTreino = trailId === 'falar' && phaseId === FASE_TREINO;
+  const phase = ehTreino ? faseDoTreino() : getPhase(trailId, phaseId);
   const st = useSessionStore();
   const replay = useRef<() => void>(() => {});
   const started = useRef(false);
@@ -63,16 +66,38 @@ export function SessionPage() {
       trail.id === 'falar'
         ? speechLevels((await repo.listSpeechTrials(child.id)).filter((t) => t.trail === 'falar'))
         : {};
-    const planned = buildSession({
-      phase,
-      trailActivities: activitiesOfTrail(trail.id),
-      progress,
-      size: settings.activitiesPerSession,
-      maxLevel: maxLevelFor(settings.maxOptions),
-      levels,
-      // Os sons escolhidos pela fono só filtram o lugar "Falar".
-      focus: trail.id === 'falar' ? (settings.speechTargets ?? []) : [],
-    });
+    let planned;
+    if (ehTreino) {
+      // Treino da fono: os exercícios dela, na ordem, cada um N vezes ("1 de 3").
+      const plano = settings.speechPlan;
+      if (!temTreino(plano)) return navigate('/trilha/falar', { replace: true });
+      await carregarVozesDoTreino(child.id, plano);
+      planned = montarTreino(plano, activitiesOfTrail('falar'), child.id).map(
+        ({ activity, vez, vezes }, i) => {
+          const level = levels[activity.skill] ?? 1;
+          return {
+            key: `${i}-${activity.id}`,
+            activity,
+            supportLevel: level,
+            options: prepareOptions(activity, level, Math.random),
+            delayedHint: false,
+            review: false,
+            ...(vezes > 1 ? { repeticao: { vez, vezes } } : {}),
+          };
+        },
+      );
+    } else {
+      planned = buildSession({
+        phase,
+        trailActivities: activitiesOfTrail(trail.id),
+        progress,
+        size: settings.activitiesPerSession,
+        maxLevel: maxLevelFor(settings.maxOptions),
+        levels,
+        // Os sons escolhidos pela fono só filtram o lugar "Falar".
+        focus: trail.id === 'falar' ? (settings.speechTargets ?? []) : [],
+      });
+    }
     const session = await startSession({
       childId: child.id,
       trail: trail.id,
@@ -81,7 +106,7 @@ export function SessionPage() {
     });
     voice.preload(planned.map((p) => promptPhrase(p.activity).file));
     useSessionStore.getState().start(session, planned);
-  }, [child, settings, trail, phase]);
+  }, [child, settings, trail, phase, ehTreino, navigate]);
 
   useEffect(() => {
     if (started.current) return;
@@ -236,11 +261,18 @@ export function SessionPage() {
   return (
     <div className="flex h-full flex-col" data-testid="sessao" data-status={st.status}>
       <TopBar onListen={() => replay.current()} onHome={goHome}>
-        <ProgressFruits
-          total={st.planned.length || 5}
-          done={done}
-          ultima={st.planned.length > 2 && st.index === st.planned.length - 1}
-        />
+        <div className="flex flex-col items-center">
+          <ProgressFruits
+            total={st.planned.length || 5}
+            done={done}
+            ultima={st.planned.length > 2 && st.index === st.planned.length - 1}
+          />
+          {current?.repeticao && (
+            <p className="text-[0.9em] font-semibold text-tinta-suave" data-testid="repeticao">
+              <span aria-hidden="true">🔁</span> {current.repeticao.vez} de {current.repeticao.vezes}
+            </p>
+          )}
+        </div>
       </TopBar>
 
       <main className="relative min-h-0 flex-1 pt-2">

@@ -1,5 +1,6 @@
 import { TRAIL_IDS, type TrailId } from '@/content/schema';
 import type { Tratamento } from '@/engine/feedback';
+import type { PlanoFala } from '@/engine/treino';
 import type { AttemptResult, SpeechOutcome } from '@/engine/types';
 
 export type { SkillProgress } from '@/engine/adaptation';
@@ -60,12 +61,16 @@ export type ChildSettings = {
   micOn?: boolean;
   /** "Agora fale!" depois dos acertos nos outros lugares. */
   speechFollowUp?: boolean;
+  /** Espelho nos exercícios de boca: câmera da frente só na tela (nada é gravado). */
+  mirrorOn?: boolean;
   /** Modo fono: o adulto marca como foi cada tentativa de fala. */
   fonoMode?: boolean;
   /** Sons em foco escolhidos pela fono (ex.: ["p", "m", "a"]). Vazio = sequência padrão. */
   speechTargets?: string[];
   /** Passos da "Minha rotina" (ids de `content/rotina.ts`), escolhidos pelo adulto. */
   routine?: string[];
+  /** Treino da fono: exercícios, palavras próprias, repetições e dias (`engine/treino.ts`). */
+  speechPlan?: PlanoFala;
   updatedAt: string;
   synced: Synced;
 };
